@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2026-11-22-v199-wordmatch -->
+<!DOCTYPE html><!-- build: 2026-11-22-v200-wordmatch-10sets -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -3040,7 +3040,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v199</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v200</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -3886,6 +3886,7 @@
 ((currentGameMode === 'memory') ? (level === 1 ? 3 : (level === 2 ? 4 : 5)) : 4))))))))))))))))))))));
 
 
+            if (currentGameMode === 'wordmatch') activeGameRounds = WM_WORDS.length;
             let pContainer = get('active-progress-container'); pContainer.innerHTML='';
             for(let i=0;i<activeGameRounds;i++) { let d=D.createElement('div'); d.className='progress-dot'; d.id=`active-progress-container-dot-${i}`; pContainer.appendChild(d); }
             updateProgressUI(); get('game-workspace').innerHTML = '';
@@ -9802,14 +9803,18 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             { img: 'pacifier', word: 'מוצץ' },
             { img: 'fox', word: 'שועל' },
             { img: 'apple', word: 'תפוח' },
-            { img: 'fish', word: 'דג' }
+            { img: 'fish', word: 'דג' },
+            { img: 'dog', word: 'כלב' },
+            { img: 'carrot', word: 'גזר' },
+            { img: 'cat', word: 'חתול' },
+            { img: 'moon', word: 'ירח' }
         ];
         var wmRounds = [];
         // מיקום כפתורי המילים סביב התמונה: [שורה, עמודה] - למעלה, שמאל, ימין, למטה
         var WM_SLOTS = [[1, 2], [2, 1], [2, 3], [3, 2]];
         function initWordMatchGame() {
             get('active-game-title').textContent = 'מה כתוב בתמונה? 🖼️';
-            wmRounds = shuffle(WM_WORDS.slice()).slice(0, 4); // 4 סבבים בכל משחק (ברירת המחדל של מסך ההתקדמות)
+            wmRounds = shuffle(WM_WORDS.slice()); // 10 סטים בכל משחק, בסדר אקראי
             get('game-workspace').innerHTML =
                 '<div id="wm-grid" style="display:grid;grid-template-columns:1fr minmax(0,1.3fr) 1fr;grid-template-rows:auto auto auto;align-items:center;justify-items:center;gap:clamp(8px,2vmin,16px);width:100%;max-width:640px;margin:0 auto;">' +
                     '<div id="wm-img-wrap" style="grid-row:2;grid-column:2;width:clamp(140px,34vmin,240px);height:clamp(140px,34vmin,240px);border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,0.3);">' +

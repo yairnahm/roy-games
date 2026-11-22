@@ -1,0 +1,7 @@
+﻿שם הקובץ: carrot.jpg (512x512)
+מילה: גזר
+תאריך יצירה: 22.11.2026
+כלי: ChatGPT (יצירת תמונה)
+פרומפט:
+Generate an image: a single simple, bright, child-friendly cartoon illustration of one orange carrot (גזר) with green leaves, centered, plain white background, thick outlines, no text, no letters, no words, square format, 1:1.
+

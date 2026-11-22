@@ -598,6 +598,10 @@ WORDMATCH_AUDIO = {
     "wordmatch/word-fox.mp3": "שועל",
     "wordmatch/word-apple.mp3": "תפוח",
     "wordmatch/word-fish.mp3": "דג",
+    "wordmatch/word-dog.mp3": "כלב",
+    "wordmatch/word-carrot.mp3": "גזר",
+    "wordmatch/word-cat.mp3": "חתול",
+    "wordmatch/word-moon.mp3": "ירח",
 }
 
 # First-letter game - English words (proper case, not ALL CAPS)
