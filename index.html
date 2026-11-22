@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2026-09-26-v198-friction-batch8 -->
+<!DOCTYPE html><!-- build: 2026-11-22-v199-wordmatch -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -1046,7 +1046,7 @@
         .sharing-img-btn:hover { transform:scale(1.04); box-shadow:0 12px 28px rgba(0,0,0,0.28); }
         .sharing-img-btn:active { transform:scale(0.96); }
         .sharing-img-btn:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
-        .sharing-img-btn.growth-narrate-active { opacity:1 !important; border-color:#ffc107 !important; box-shadow:0 0 0 6px rgba(255,193,7,0.55), 0 10px 22px rgba(0,0,0,0.3) !important; transform:scale(1.05) !important; }
+        .sharing-img-btn.growth-narrate-active { opacity:0.75 !important; border-color:#ffc107 !important; box-shadow:0 0 0 4px rgba(255,193,7,0.4) !important; }
         .sharing-img-btn.correct-flash { border-color:#4CAF50; box-shadow:0 0 0 6px #4CAF50; }
         .sharing-img-btn.wrong-flash { border-color:#f44336; animation:shake 0.5s ease; }
 
@@ -1809,7 +1809,7 @@
         // ===== STAR WALLET SYSTEM =====
         // Games that give a full star (⭐):
         const fullStarGames = ['gemini','rescue2','inventor','predict','cluegrow','nestfix','carefulfast','bridge','fairswing','stopthink','together2','sequence','memory','missing','diff','chrono',
-            'patterns','shape','diffscene','diffvideo','firstletter',
+            'patterns','shape','diffscene','diffvideo','firstletter','wordmatch',
             'tools','vparts','habitat','origins','families','emotion','emparts','sounds','soundmatch','routine','feelwhen','assemble','store','freeze','rescue','candle','detective',
             'rescue2','inventor','predict','cluegrow','nestfix','carefulfast','bridge',
             'gem_fairswing','gem_cluegrow','gem_carefulfast','gem_nestfix','gem_stopthink','gem_together2','gem_inventor','gem_predict','gem_bridge','gem_rescue2'];
@@ -2829,6 +2829,7 @@
 
             <div class="hub-card" data-cat="create" style="position:relative;" onclick="openMgGame()"><div class="hub-icon">🤸</div><div class="hub-title">מר גמיש</div></div>
             <div class="hub-card" data-cat="lang" onclick="openFirstLetterLangScreen()"><div class="hub-icon">🔡</div><div class="hub-title">באיזו אות מתחיל?</div></div>
+            <div class="hub-card" data-cat="lang" onclick="openDifficultyScreen('wordmatch', '🖼️', 'מה כתוב בתמונה?')"><div class="hub-icon">🖼️</div><div class="hub-title">מה כתוב בתמונה?</div></div>
             <div class="hub-card" data-cat="success" style="position:relative;" onclick="openDifficultyScreen('store', '🏪', 'החנות של רועי')"><span class="star-badge" data-game="store" style="position:absolute;top:-5px;left:-5px;font-size:clamp(16px,3vw,24px);z-index:10;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.3));">⭐</span><div class="hub-icon">🏪</div><div class="hub-title">החנות של רועי</div></div>
             <div class="hub-card" data-cat="success" style="position:relative;" onclick="openDifficultyScreen('freeze', '🕺', 'ריקוד הפסלים')"><span class="star-badge" data-game="freeze" style="position:absolute;top:-5px;left:-5px;font-size:clamp(16px,3vw,24px);z-index:10;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.3));">⭐</span><div class="hub-icon">🕺</div><div class="hub-title">ריקוד הפסלים</div></div>
             <div class="hub-card" data-cat="success" style="position:relative;" onclick="openDifficultyScreen('rescue', '🐢', 'חילוץ החיות')"><span class="star-badge" data-game="rescue" style="position:absolute;top:-5px;left:-5px;font-size:clamp(16px,3vw,24px);z-index:10;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.3));">⭐</span><div class="hub-icon">🐢</div><div class="hub-title">חילוץ החיות</div></div>
@@ -3039,7 +3040,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v198</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v199</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -3798,7 +3799,7 @@
         
         function openDifficultyScreen(gameId, icon, title) {
             playClickSound(); hideAllScreens(); setAppBackground(gameId); currentGameMode = gameId;
-            if(gameId.startsWith('gem_') || gameId.startsWith('gen_') || gameId.startsWith('can_') || gameId.startsWith('sto_') || gameId === 'emotion' || gameId === 'emparts' || gameId === 'sharing' || gameId === 'growth' || gameId === 'goodbad' || gameId === 'towertalk' || gameId === 'cooppuzzle' || gameId === 'tidyup' || gameId === 'whatneeds' || gameId === 'calm' || gameId === 'sounds' || gameId === 'soundmatch' || gameId === 'feelwhen' || gameId === 'store' || gameId === 'freeze' || gameId === 'rescue' || gameId === 'candle' || gameId === 'detective' || gameId === 'towertalk' || gameId === 'path' || gameId === 'museum' || gameId === 'bridge' || gameId === 'key' || gameId === 'rescue2' || gameId === 'inventor' || gameId === 'predict' || gameId === 'cluegrow' || gameId === 'nestfix' || gameId === 'fairswing' || gameId === 'carefulfast' || gameId === 'stopthink' || gameId === 'together2') {
+            if(gameId.startsWith('gem_') || gameId.startsWith('gen_') || gameId.startsWith('can_') || gameId.startsWith('sto_') || gameId === 'emotion' || gameId === 'emparts' || gameId === 'sharing' || gameId === 'growth' || gameId === 'goodbad' || gameId === 'towertalk' || gameId === 'cooppuzzle' || gameId === 'tidyup' || gameId === 'whatneeds' || gameId === 'calm' || gameId === 'sounds' || gameId === 'soundmatch' || gameId === 'feelwhen' || gameId === 'store' || gameId === 'freeze' || gameId === 'rescue' || gameId === 'candle' || gameId === 'detective' || gameId === 'towertalk' || gameId === 'path' || gameId === 'museum' || gameId === 'bridge' || gameId === 'key' || gameId === 'rescue2' || gameId === 'inventor' || gameId === 'predict' || gameId === 'cluegrow' || gameId === 'nestfix' || gameId === 'fairswing' || gameId === 'carefulfast' || gameId === 'stopthink' || gameId === 'together2' || gameId === 'wordmatch') {
                 startGameEngine(1); // עוקף את מסך הרמות
                 return;
             }
@@ -3911,6 +3912,7 @@
                 else if(currentGameMode === 'faces') initFacesGame();
                 else if(currentGameMode === 'mgamish') initMgGame();
                 else if(currentGameMode === 'firstletter') initFirstLetterGame();
+                else if(currentGameMode === 'wordmatch') initWordMatchGame();
                 else if(currentGameMode === 'sharing') initSharingGame();
                 else if(currentGameMode === 'growth') initGrowthGame();
                 else if(currentGameMode === 'goodbad') initGoodBadGame();
@@ -4103,6 +4105,7 @@
             'patterns': { icon: '🔴', title: 'תבניות' },
             
             'firstletter': { icon: '🔡', title: 'באיזו אות מתחיל?' },
+            'wordmatch': { icon: '🖼️', title: 'מה כתוב בתמונה?' },
             'mgamish': { icon: '🧠', title: 'גמישות מחשבתית' },
             'tools': { icon: '🔨', title: 'מה הכלי המתאים?' },
             'context': { icon: '🧩', title: 'מה שייך לכאן?' },
@@ -9789,6 +9792,64 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     }
                 };
                 opts.appendChild(btn);
+            });
+        }
+
+        // ===== מה כתוב בתמונה? - זיהוי המילה הכתובה לפי התמונה (כל האפשרויות באות ראשונה שונה) =====
+        var WM_WORDS = [
+            { img: 'egg', word: 'ביצה' },
+            { img: 'pizza', word: 'פיצה' },
+            { img: 'pacifier', word: 'מוצץ' },
+            { img: 'fox', word: 'שועל' },
+            { img: 'apple', word: 'תפוח' },
+            { img: 'fish', word: 'דג' }
+        ];
+        var wmRounds = [];
+        // מיקום כפתורי המילים סביב התמונה: [שורה, עמודה] - למעלה, שמאל, ימין, למטה
+        var WM_SLOTS = [[1, 2], [2, 1], [2, 3], [3, 2]];
+        function initWordMatchGame() {
+            get('active-game-title').textContent = 'מה כתוב בתמונה? 🖼️';
+            wmRounds = shuffle(WM_WORDS.slice()).slice(0, 4); // 4 סבבים בכל משחק (ברירת המחדל של מסך ההתקדמות)
+            get('game-workspace').innerHTML =
+                '<div id="wm-grid" style="display:grid;grid-template-columns:1fr minmax(0,1.3fr) 1fr;grid-template-rows:auto auto auto;align-items:center;justify-items:center;gap:clamp(8px,2vmin,16px);width:100%;max-width:640px;margin:0 auto;">' +
+                    '<div id="wm-img-wrap" style="grid-row:2;grid-column:2;width:clamp(140px,34vmin,240px);height:clamp(140px,34vmin,240px);border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,0.3);">' +
+                        '<img id="wm-img" style="width:100%;height:100%;object-fit:cover;display:block;">' +
+                    '</div>' +
+                '</div>';
+            loadWordMatchRound();
+        }
+        function loadWordMatchRound() {
+            var round = wmRounds[currentStep];
+            if (!round) return;
+            get('wm-img').src = 'images/wordmatch/' + round.img + '.jpg';
+            setTimeout(function(){
+                // קובץ מוקלט (קול נשי אחיד); נפילה ל-TTS חי רק אם הקובץ חסר
+                playCoopAudio('wordmatch/prompt.mp3', 'איזו מילה כתובה בתמונה?', null, 'he');
+            }, 400);
+            var distractors = shuffle(WM_WORDS.filter(function(w){ return w !== round; })).slice(0, 3);
+            var choices = shuffle([round].concat(distractors));
+            var grid = get('wm-grid');
+            grid.querySelectorAll('.wm-word-btn').forEach(function(b){ b.remove(); });
+            choices.forEach(function(item, i) {
+                var btn = D.createElement('button');
+                btn.className = 'wm-word-btn';
+                btn.style.cssText = 'background:#fff;border:4px solid #ff9800;border-radius:22px;padding:clamp(10px,2.5vmin,16px) clamp(14px,4vmin,26px);min-width:clamp(110px,26vmin,170px);min-height:70px;font-size:clamp(26px,6vmin,44px);font-weight:800;color:#333;font-family:inherit;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,0.18);touch-action:manipulation;';
+                btn.style.gridRow = String(WM_SLOTS[i][0]);
+                btn.style.gridColumn = String(WM_SLOTS[i][1]);
+                btn.textContent = item.word;
+                btn.onclick = function() {
+                    if (isProcessing) return;
+                    if (item === round) {
+                        isProcessing = true;
+                        playCoopAudio('wordmatch/word-' + item.img + '.mp3', item.word, function(){
+                            isProcessing = false;
+                            handleAnswer(true, btn, loadWordMatchRound, null);
+                        }, 'he');
+                    } else {
+                        handleAnswer(false, btn, null, null);
+                    }
+                };
+                grid.appendChild(btn);
             });
         }
 
@@ -15951,7 +16012,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
 
         function initWhatNeedsGame() {
             setAppBackground('whatneeds');
-            get('active-game-title').textContent = '';
+            get('active-game-title').textContent = 'מה צריך? 🤔';
             get('game-workspace').innerHTML = `
                 <div class="wn-cross" id="wn-cross">
                     <div class="wn-cross-top" id="wn-top-wrap"></div>
@@ -17553,9 +17614,9 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🌧️", text: "הציור על הקיר רומז לנו שמים של גשם גורמים לצמח לצמוח." },
-                        { icon: "🎨", text: "הצבע האדום הוא צבע יפה יותר ומושך יותר." },
-                        { icon: "☀️", text: "השמש החזקה תמיד בריאה לצמחים בכל מצב." }
+                        { icon: "🌧️", text: "הציור על הקיר רומז לנו שמים של גשם גורמים לצמח לצמוח.", correct: true },
+                        { icon: "🎨", text: "הצבע האדום הוא צבע יפה יותר ומושך יותר.", correct: false },
+                        { icon: "☀️", text: "השמש החזקה תמיד בריאה לצמחים בכל מצב.", correct: false }
                     ]
                 }
             ]
@@ -17610,9 +17671,9 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🚶", text: "הליכה זהירה ומתונה מאפשרת לנו לשמור על שיווי משקל ולא להרוס חפצים." },
-                        { icon: "⚡", text: "ריצה מהירה תמיד פותרת בעיות בצורה המהירה ביותר." },
-                        { icon: "🎁", text: "הפרס בתיבה כל כך שווה שמותר לשבור הכל בדרך." }
+                        { icon: "🚶", text: "הליכה זהירה ומתונה מאפשרת לנו לשמור על שיווי משקל ולא להרוס חפצים.", correct: true },
+                        { icon: "⚡", text: "ריצה מהירה תמיד פותרת בעיות בצורה המהירה ביותר.", correct: false },
+                        { icon: "🎁", text: "הפרס בתיבה כל כך שווה שמותר לשבור הכל בדרך.", correct: false }
                     ]
                 }
             ]
@@ -17672,9 +17733,9 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🥛", text: "פלסטיק הוא חומר קל שלא נשבר, אטום לחלוטין למים ומגן מפני רטיבות." },
-                        { icon: "🪨", text: "חומרים כבדים וחזקים הם תמיד הבחירה הטובה ביותר לכל בנייה." },
-                        { icon: "🍃", text: "עלים ירוקים גדלים בטבע ולכן הם תמיד הכי מתאימים לציפורים." }
+                        { icon: "🥛", text: "פלסטיק הוא חומר קל שלא נשבר, אטום לחלוטין למים ומגן מפני רטיבות.", correct: true },
+                        { icon: "🪨", text: "חומרים כבדים וחזקים הם תמיד הבחירה הטובה ביותר לכל בנייה.", correct: false },
+                        { icon: "🍃", text: "עלים ירוקים גדלים בטבע ולכן הם תמיד הכי מתאימים לציפורים.", correct: false }
                     ]
                 }
             ]
@@ -17726,9 +17787,9 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "💨", text: "החלון היה פתוח לרווחה והרוח נשבה מספיק חזק כדי להזיז חפצים." },
-                        { icon: "🐶", text: "הכלב מפוחד ומתחבא כי הוא מרגיש אשם על משהו שעשה." },
-                        { icon: "👦", text: "הילד היה הכי קרוב לשולחן ולכן הוא בטוח עשה את זה." }
+                        { icon: "💨", text: "החלון היה פתוח לרווחה והרוח נשבה מספיק חזק כדי להזיז חפצים.", correct: true },
+                        { icon: "🐶", text: "הכלב מפוחד ומתחבא כי הוא מרגיש אשם על משהו שעשה.", correct: false },
+                        { icon: "👦", text: "הילד היה הכי קרוב לשולחן ולכן הוא בטוח עשה את זה.", correct: false }
                     ]
                 }
             ]
@@ -17783,9 +17844,9 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🤝", text: "כשמתחלקים בצורה הוגנת, כולם מקבלים קצת ואף אחד לא נשאר רעב ועצוב." },
-                        { icon: "🐻", text: "מי שעובד קשה צריך תמיד לקבל הכל ואסור לו לחלוק עם אף אחד." },
-                        { icon: "🐿️", text: "מי שקטן ורעב מותר לו לקחת מה שהוא רוצה מאחרים בלי לשאול." }
+                        { icon: "🤝", text: "כשמתחלקים בצורה הוגנת, כולם מקבלים קצת ואף אחד לא נשאר רעב ועצוב.", correct: true },
+                        { icon: "🐻", text: "מי שעובד קשה צריך תמיד לקבל הכל ואסור לו לחלוק עם אף אחד.", correct: false },
+                        { icon: "🐿️", text: "מי שקטן ורעב מותר לו לקחת מה שהוא רוצה מאחרים בלי לשאול.", correct: false }
                     ]
                 }
             ]
@@ -17828,9 +17889,9 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "❄️", text: "בגדים חמים ומגפיים מגנים עלינו מפני הקור והשלג בהרים." },
-                        { icon: "☀️", text: "בגד ים תמיד שימושי כי אולי השלג יימס ויהפוך לבריכה גדולה." },
-                        { icon: "🎒", text: "צריך לארוז את מה שהכי קל ונוח לסחוב על הגב." }
+                        { icon: "❄️", text: "בגדים חמים ומגפיים מגנים עלינו מפני הקור והשלג בהרים.", correct: true },
+                        { icon: "☀️", text: "בגד ים תמיד שימושי כי אולי השלג יימס ויהפוך לבריכה גדולה.", correct: false },
+                        { icon: "🎒", text: "צריך לארוז את מה שהכי קל ונוח לסחוב על הגב.", correct: false }
                     ]
                 }
             ]
@@ -17872,8 +17933,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "📐", text: "למלבנים יש צלעות ישרות שמתאימות בדיוק לרווחים ישרים בשביל." },
-                        { icon: "🟣", text: "עיגולים הם צורה חמודה ויפה יותר לקישוט השביל." }
+                        { icon: "📐", text: "למלבנים יש צלעות ישרות שמתאימות בדיוק לרווחים ישרים בשביל.", correct: true },
+                        { icon: "🟣", text: "עיגולים הם צורה חמודה ויפה יותר לקישוט השביל.", correct: false }
                     ]
                 }
             ]
@@ -17916,8 +17977,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🔢", text: "התבנית חוזרת על עצמה במחזוריות של עיגול אדום ולאחר מכן ריבוע כחול." },
-                        { icon: "🔵", text: "ריבוע כחול מתאים יותר כי הוא בצבע של המים מתחת לגשר." }
+                        { icon: "🔢", text: "התבנית חוזרת על עצמה במחזוריות של עיגול אדום ולאחר מכן ריבוע כחול.", correct: true },
+                        { icon: "🔵", text: "ריבוע כחול מתאים יותר כי הוא בצבע של המים מתחת לגשר.", correct: false }
                     ]
                 }
             ]
@@ -17965,8 +18026,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "💡", text: "טעויות הן הזדמנות מצוינת ללמוד ולגלות איך לעשות דברים טוב יותר." },
-                        { icon: "😭", text: "כשדברים נכשלים עדיף לבכות חזק כדי שמישהו אחר יתקן אותם." }
+                        { icon: "💡", text: "טעויות הן הזדמנות מצוינת ללמוד ולגלות איך לעשות דברים טוב יותר.", correct: true },
+                        { icon: "😭", text: "כשדברים נכשלים עדיף לבכות חזק כדי שמישהו אחר יתקן אותם.", correct: false }
                     ]
                 }
             ]
@@ -18011,8 +18072,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "📝", text: "הפנקס מראה את הסדרה 2, 4, 6, 8, לכן המספר החסר הוא 6." },
-                        { icon: "🔨", text: "שימוש בכוח כמו פטיש עלול להרוס את הכספת והפרס שבתוכה." }
+                        { icon: "📝", text: "הפנקס מראה את הסדרה 2, 4, 6, 8, לכן המספר החסר הוא 6.", correct: true },
+                        { icon: "🔨", text: "שימוש בכוח כמו פטיש עלול להרוס את הכספת והפרס שבתוכה.", correct: false }
                     ]
                 },
                 {
@@ -18043,8 +18104,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🔑", text: "התאמת צורות בין המפתח למנעול היא הדרך היחידה לפתוח אותו." },
-                        { icon: "🐒", text: "הקוף רוצה שנפתח את המנעול כדי שיוכל לשחק בצעצועים." }
+                        { icon: "🔑", text: "התאמת צורות בין המפתח למנעול היא הדרך היחידה לפתוח אותו.", correct: true },
+                        { icon: "🐒", text: "הקוף רוצה שנפתח את המנעול כדי שיוכל לשחק בצעצועים.", correct: false }
                     ]
                 }
             ]
@@ -18089,8 +18150,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🦫", text: "הבונה משתמש בשיניו כדי לכרסם ולכרות עצים למעבר הנהר." },
-                        { icon: "🦒", text: "הג'ירפה עוזרת להגיע לענפים גבוהים, לא לחתוך עצים." }
+                        { icon: "🦫", text: "הבונה משתמש בשיניו כדי לכרסם ולכרות עצים למעבר הנהר.", correct: true },
+                        { icon: "🦒", text: "הג'ירפה עוזרת להגיע לענפים גבוהים, לא לחתוך עצים.", correct: false }
                     ]
                 },
                 {
@@ -18122,8 +18183,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🐒", text: "לקוף יש יכולת טיפוס ושיווי משקל מושלמים על ענפי עצים." },
-                        { icon: "🐘", text: "הפיל חזק ויכול להזיז אבנים כבדות, אך הוא לא יכול לטפס." }
+                        { icon: "🐒", text: "לקוף יש יכולת טיפוס ושיווי משקל מושלמים על ענפי עצים.", correct: true },
+                        { icon: "🐘", text: "הפיל חזק ויכול להזיז אבנים כבדות, אך הוא לא יכול לטפס.", correct: false }
                     ]
                 }
             ]
@@ -18199,8 +18260,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🛑", text: "ברז ראשי (שיבר) סוגר את מעבר המים לכל המערכת מיד." },
-                        { icon: "💦", text: "פתרון זמני כמו סמרטוט לא יעצור זרם מים חזק מצינור שבור." }
+                        { icon: "🛑", text: "ברז ראשי (שיבר) סוגר את מעבר המים לכל המערכת מיד.", correct: true },
+                        { icon: "💦", text: "פתרון זמני כמו סמרטוט לא יעצור זרם מים חזק מצינור שבור.", correct: false }
                     ]
                 }
             ]
@@ -18243,8 +18304,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🦅", text: "שאלת יכולת התעופה מסננת המון חיות יבשה בבת אחת." },
-                        { icon: "💜", text: "פרטים על הסביבה (כמו צבע הווילון) לא מגלים כלום על החיה עצמה." }
+                        { icon: "🦅", text: "שאלת יכולת התעופה מסננת המון חיות יבשה בבת אחת.", correct: true },
+                        { icon: "💜", text: "פרטים על הסביבה (כמו צבע הווילון) לא מגלים כלום על החיה עצמה.", correct: false }
                     ]
                 },
                 {
@@ -18274,8 +18335,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🏎️", text: "צליל של גלגלים מעיד על צעצוע שנוסע כמו מכונית או רכבת." },
-                        { icon: "🍎", text: "צעצועים עשויים מפלסטיק או עץ ולכן שאלת הטעם אינה מועילה." }
+                        { icon: "🏎️", text: "צליל של גלגלים מעיד על צעצוע שנוסע כמו מכונית או רכבת.", correct: true },
+                        { icon: "🍎", text: "צעצועים עשויים מפלסטיק או עץ ולכן שאלת הטעם אינה מועילה.", correct: false }
                     ]
                 }
             ]
@@ -18318,8 +18379,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🛒", text: "המריצה מעוצבת לנשיאת משאות כבדים בבטחה ובנוחות." },
-                        { icon: "🛍️", text: "שקית נייר אינה חזקה מספיק בשביל ארגזי עץ או קרטון כבדים." }
+                        { icon: "🛒", text: "המריצה מעוצבת לנשיאת משאות כבדים בבטחה ובנוחות.", correct: true },
+                        { icon: "🛍️", text: "שקית נייר אינה חזקה מספיק בשביל ארגזי עץ או קרטון כבדים.", correct: false }
                     ]
                 },
                 {
@@ -18350,8 +18411,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🪵", text: "קרשי העץ מגשרים מעל הבוץ ומונעים מגע ישיר של הנעל עם השלולית." },
-                        { icon: "👟", text: "נעליים אינן חסינות בפני בוץ עמוק שמגיע מעל גובה הסוליה." }
+                        { icon: "🪵", text: "קרשי העץ מגשרים מעל הבוץ ומונעים מגע ישיר של הנעל עם השלולית.", correct: true },
+                        { icon: "👟", text: "נעליים אינן חסינות בפני בוץ עמוק שמגיע מעל גובה הסוליה.", correct: false }
                     ]
                 }
             ]
@@ -18430,8 +18491,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🧲", text: "מגנטים נצמדים למתכות ומאפשרים הרמה של חפצים במקומות צרים." },
-                        { icon: "🏜️", text: "מילוי הצינור בחול יסתום אותו ויעלים את המפתח לגמרי." }
+                        { icon: "🧲", text: "מגנטים נצמדים למתכות ומאפשרים הרמה של חפצים במקומות צרים.", correct: true },
+                        { icon: "🏜️", text: "מילוי הצינור בחול יסתום אותו ויעלים את המפתח לגמרי.", correct: false }
                     ]
                 }
             ]
@@ -18471,8 +18532,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🔴", text: "התבנית חוזרת על עצמה במחזוריות קבועה של אדום ואז כחול." },
-                        { icon: "🔒", text: "הכנסת צבע חדש שאינו חלק מהסדרה תשאיר את השער נעול." }
+                        { icon: "🔴", text: "התבנית חוזרת על עצמה במחזוריות קבועה של אדום ואז כחול.", correct: true },
+                        { icon: "🔒", text: "הכנסת צבע חדש שאינו חלק מהסדרה תשאיר את השער נעול.", correct: false }
                     ]
                 },
                 {
@@ -18512,8 +18573,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🌙", text: "הירח מופיע תמיד אחרי צמד כוכבים רצופים בסדרה." },
-                        { icon: "⭐", text: "שלושה כוכבים ברצף יפרו את החוקיות של המשחק של השבלול." }
+                        { icon: "🌙", text: "הירח מופיע תמיד אחרי צמד כוכבים רצופים בסדרה.", correct: true },
+                        { icon: "⭐", text: "שלושה כוכבים ברצף יפרו את החוקיות של המשחק של השבלול.", correct: false }
                     ]
                 }
             ]
@@ -18555,8 +18616,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🌸", text: "שביל הפרחים פנוי ממכשולים ומסכנות ומאפשר מעבר מיידי." },
-                        { icon: "🔥", text: "שבילים עם להבות אש מהווים סכנה בריאותית חמורה לילדים." }
+                        { icon: "🌸", text: "שביל הפרחים פנוי ממכשולים ומסכנות ומאפשר מעבר מיידי.", correct: true },
+                        { icon: "🔥", text: "שבילים עם להבות אש מהווים סכנה בריאותית חמורה לילדים.", correct: false }
                     ]
                 },
                 {
@@ -18593,8 +18654,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🪖", text: "הקדה סופגת את המכה של אבנים קטנות ושומרת על בטיחות הילד." },
-                        { icon: "🕶️", text: "משקפיים מגנים על העיניים מסינוור, לא על הגולגולת מפגיעה פיזית." }
+                        { icon: "🪖", text: "הקדה סופגת את המכה של אבנים קטנות ושומרת על בטיחות הילד.", correct: true },
+                        { icon: "🕶️", text: "משקפיים מגנים על העיניים מסינוור, לא על הגולגולת מפגיעה פיזית.", correct: false }
                     ]
                 }
             ]
@@ -18637,8 +18698,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🚀", text: "כיוון המשגר בזווית גבוהה יותר יוצר קשת מעוף רחבה וארוכה." },
-                        { icon: "❌", text: "לוותר מונע מאיתנו לנסות פתרונות חדשים וללמוד מהניסוי." }
+                        { icon: "🚀", text: "כיוון המשגר בזווית גבוהה יותר יוצר קשת מעוף רחבה וארוכה.", correct: true },
+                        { icon: "❌", text: "לוותר מונע מאיתנו לנסות פתרונות חדשים וללמוד מהניסוי.", correct: false }
                     ]
                 },
                 {
@@ -18677,8 +18738,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🏀", text: "פיצוי על רוח דורש זריקה נגדית לכיוון המנשב." },
-                        { icon: "💨", text: "זריקה עם כיוון הרוח תגרור הטייה קיצונית והחטאה." }
+                        { icon: "🏀", text: "פיצוי על רוח דורש זריקה נגדית לכיוון המנשב.", correct: true },
+                        { icon: "💨", text: "זריקה עם כיוון הרוח תגרור הטייה קיצונית והחטאה.", correct: false }
                     ]
                 }
             ]
@@ -18720,8 +18781,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🪥", text: "הכנת המברשת עם משחה היא תנאי הכרחי לתחילת פעולת הצחצוח." },
-                        { icon: "🥛", text: "שטיפת המים מסלקת את הלכלוך שנשאר בסיום התהליך." }
+                        { icon: "🪥", text: "הכנת המברשת עם משחה היא תנאי הכרחי לתחילת פעולת הצחצוח.", correct: true },
+                        { icon: "🥛", text: "שטיפת המים מסלקת את הלכלוך שנשאר בסיום התהליך.", correct: false }
                     ]
                 },
                 {
@@ -18757,8 +18818,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🕳️", text: "יצירת גומה באדמה היא הצעד הראשון המכין את העציץ לקליטת זרע." },
-                        { icon: "🚿", text: "השקייה של אדמה ללא זרעים לא תגדל לנו שום פרח." }
+                        { icon: "🕳️", text: "יצירת גומה באדמה היא הצעד הראשון המכין את העציץ לקליטת זרע.", correct: true },
+                        { icon: "🚿", text: "השקייה של אדמה ללא זרעים לא תגדל לנו שום פרח.", correct: false }
                     ]
                 }
             ]
@@ -19917,6 +19978,16 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         });
                     } else {
                         text.setAttribute('fill-opacity', '0.85');
+                        group.addEventListener('pointerdown', (e) => {
+                            e.stopPropagation();
+                            if (!gameActive) return;
+                            playErrorSound();
+                            text.style.transition = 'none';
+                            text.setAttribute('fill', '#ff5252');
+                            setTimeout(() => {
+                                text.setAttribute('fill', '#00ff66');
+                            }, 200);
+                        });
                     }
 
                     streamGroup.appendChild(group);

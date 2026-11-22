@@ -1,0 +1,9 @@
+﻿שם הקובץ: fish.jpg (512x512, הומר מ-PNG)
+מילה: דג
+תאריך יצירה: 22.11.2026
+כלי: ChatGPT (יצירת תמונה)
+הערה: נוצרו שתי גרסאות ל-A/B; נבחרה הגרסה הראשונה (שמאל).
+פרומפט:
+Generate an image: a single simple, bright, child-friendly cartoon illustration of one fish (דג), side view, centered, plain white background, thick outlines, no text, no letters, no words, square format, 1:1.
+
+

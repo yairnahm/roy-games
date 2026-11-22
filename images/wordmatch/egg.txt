@@ -1,0 +1,8 @@
+﻿שם הקובץ: egg.jpg (512x512, הומר מ-PNG)
+מילה: ביצה
+תאריך יצירה: 22.11.2026
+כלי: ChatGPT (יצירת תמונה)
+פרומפט:
+Generate an image: a single simple, bright, child-friendly cartoon illustration of one boiled egg (ביצה), centered, plain white background, thick outlines, no text, no letters, no words, square format, 1:1.
+
+

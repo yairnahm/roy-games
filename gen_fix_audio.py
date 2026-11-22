@@ -589,6 +589,17 @@ WINNERS_AUDIO = {
     "winners/key/win.mp3": f"קיבלת את המפתח! {KOL} הכבוד על הבקשה המנומסת!",
 }
 
+# Word-picture game ("מה כתוב בתמונה?") - word audio, keyed by image name
+WORDMATCH_AUDIO = {
+    "wordmatch/prompt.mp3": "איזו מילה כתובה בתמונה? מצא את המילה הנכונה!",
+    "wordmatch/word-egg.mp3": "ביצה",
+    "wordmatch/word-pizza.mp3": "פיצה",
+    "wordmatch/word-pacifier.mp3": "מוצץ",
+    "wordmatch/word-fox.mp3": "שועל",
+    "wordmatch/word-apple.mp3": "תפוח",
+    "wordmatch/word-fish.mp3": "דג",
+}
+
 # First-letter game - English words (proper case, not ALL CAPS)
 FL_EN_WORDS = [
     "house", "door", "dog", "heart", "car", "snake", "elephant", "train", "horse",
@@ -626,6 +637,8 @@ for f, t in TOWER_UPGRADES_AUDIO.items():
 for f, t in DETECTIVE_AUDIO.items():
     JOBS.append((os.path.join(AUDIO, f), t, "iw", False))
 for f, t in WINNERS_AUDIO.items():
+    JOBS.append((os.path.join(AUDIO, f), t, "iw", False))
+for f, t in WORDMATCH_AUDIO.items():
     JOBS.append((os.path.join(AUDIO, f), t, "iw", False))
 for w in FL_EN_WORDS:
     JOBS.append((os.path.join(AUDIO, "firstletter", "en", f"word-{w}.mp3"), w, "en", True))
