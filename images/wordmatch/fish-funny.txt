@@ -1,0 +1,7 @@
+﻿שם הקובץ: fish-funny.jpg (512x512)
+מילה: דג (גרסה מצחיקה)
+תאריך יצירה: 22.11.2026
+כלי: ChatGPT (יצירת תמונה)
+פרומפט:
+Generate an image: a funny, silly, child-friendly cartoon illustration of one fish (דג) wearing a big cowboy hat and a bow tie, blowing huge bubbles with a goofy grin, centered, plain white background, thick outlines, bright colors, no text, no letters, no words, square format, 1:1.
+

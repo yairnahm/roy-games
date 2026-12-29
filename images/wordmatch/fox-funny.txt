@@ -1,0 +1,7 @@
+﻿שם הקובץ: fox-funny.jpg (512x512)
+מילה: שועל (גרסה מצחיקה)
+תאריך יצירה: 22.11.2026
+כלי: ChatGPT (יצירת תמונה)
+פרומפט:
+Generate an image: a funny, silly, child-friendly cartoon illustration of one fox (שועל) wearing a pink ballet tutu and ballet shoes, doing a goofy dance pose, centered, plain white background, thick outlines, bright colors, no text, no letters, no words, square format, 1:1.
+
