@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2026-12-29-v201-ux-all-games -->
+<!DOCTYPE html><!-- build: 2026-12-29-v202-rotate-hint -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -2558,6 +2558,12 @@
 
     </script>
 
+    <div id="rotate-hint">
+        <div class="rotate-phone"></div>
+        <div>סובבו את הטלפון כדי לשחק 😊</div>
+        <button type="button" onclick="document.body.classList.add('rotate-ok')">להמשיך ככה</button>
+    </div>
+
     <div id="start-screen" style="display:flex; flex-direction:column; align-items:center;">
         <div style="font-size: clamp(80px, 20vw, 150px); margin-top: 10vh; animation: superPop 1s ease-out forwards; text-shadow: 0 10px 20px rgba(0,0,0,0.3);">🚀</div>
         <h1 style="font-size: clamp(40px, 8vw, 70px);">מרכז המשחקים!</h1>
@@ -3109,6 +3115,16 @@
         #story-game-container { padding-top: 62px !important; }
         #story-bot-bubble .solve-gemini-bot-icon { font-size: 34px; }
         @media (min-width: 900px) and (min-height: 700px) { .candle-container, .rescue-container { zoom: 1.2; } #freeze-stage-box { zoom: 1.25; } }
+        /* טלפון לרוחב: אין מספיק גובה לרוב המשחקים, מבקשים לסובב */
+        #rotate-hint { display: none; position: fixed; inset: 0; z-index: 9990; background: linear-gradient(135deg, #64b5f6, #7e57c2); color: #fff; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; direction: rtl; font-weight: 900; font-size: 26px; }
+        #rotate-hint .rotate-phone { width: 46px; height: 82px; border: 6px solid #fff; border-radius: 12px; animation: rotatePhone 3s ease-in-out infinite; }
+        #rotate-hint button { min-height: 48px; padding: 6px 22px; border: 3px solid #fff; border-radius: 24px; background: rgba(255,255,255,0.18); color: #fff; font: inherit; font-size: 17px; cursor: pointer; }
+        @keyframes rotatePhone { 0%, 25% { transform: rotate(-90deg); } 65%, 100% { transform: rotate(0deg); } }
+        @media (prefers-reduced-motion: reduce) { #rotate-hint .rotate-phone { animation: none; } }
+        @media (orientation: landscape) and (max-height: 480px) and (max-width: 1000px) {
+            body:not(.rotate-ok):has(#active-game-container:not(.hidden)) #rotate-hint,
+            body:not(.rotate-ok):has(#story-game-container:not(.hidden)) #rotate-hint { display: flex; }
+        }
         #shape-target { max-width: min(420px, 46vh); }
         .dv-frame { height: min(46vh, 60vw); aspect-ratio: 1/1; margin: 0 auto; background: #fff; }
         .dv-frame.wide { aspect-ratio: 16/9; }
@@ -3189,7 +3205,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v201</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v202</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
