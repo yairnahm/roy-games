@@ -573,7 +573,7 @@ WINNERS_AUDIO = {
     "winners/path/win.mp3": "הגעת עד הטירה! איזו הרפתקה!",
     "winners/museum/intro.mp3": "ברוך הבא למוזיאון של רועי! לחץ על כל תערוכה כדי ללמוד עליה, ואז ענה על השאלות.",
     "winners/museum/win.mp3": "למדת על כל התערוכות! אתה מומחה אמיתי!",
-    "winners/museum/fact_dino.mp3": "הטירנוזאור היה אחד הדינוזאורים הכי גדולים וחזקים שחיו על כדור הארץ, לפני יותר ממיליון שנה! היה לו ראש ענק עם שיניים חדות כמו סכינים, אבל הידיים שלו היו קטנות מאוד. הוא אכל בשר של דינוזאורים אחרים.",
+    "winners/museum/fact_dino.mp3": "הטירנוזאור היה אחד הדינוזאורים הכי גדולים וחזקים שחיו על כדור הארץ, לפני יותר משישים מיליון שנה! היה לו ראש ענק עם שיניים חדות כמו סכינים, אבל הידיים שלו היו קטנות מאוד. הוא אכל בשר של דינוזאורים אחרים.",
     "winners/museum/fact_rocket.mp3": "רקטות הן כלי הטיס הכי חזקים שיש! הן טסות כל כך מהר, שהן יכולות לצאת מכדור הארץ ולהגיע לחלל תוך דקות ספורות. בפנים הרקטה יש חלל למדענים אמיצים שנקראים אסטרונאוטים.",
     "winners/museum/fact_car.mp3": "מכוניות מירוץ בנויות במיוחד כדי לנסוע הכי מהר שאפשר! יש להן מנוע חזק וגלגלים מיוחדים שנדבקים חזק לכביש. נהגי מירוץ מתאמנים המון שנים כדי לדעת לנהוג בהן בבטחה.",
     "winners/museum/fact_animals.mp3": "אריה, פיל וג'ירפה הם חברים שחיים יחד בסוואנה הגדולה באפריקה. האריה הוא המלך של החיות כי הוא חזק ואמיץ. לפיל יש חדק ארוך שעוזר לו לשתות מים ולאכול. ולג'ירפה יש צוואר הכי ארוך בעולם, כדי להגיע לעלים הגבוהים בעצים!",
@@ -589,9 +589,9 @@ WINNERS_AUDIO = {
     "winners/key/win.mp3": f"קיבלת את המפתח! {KOL} הכבוד על הבקשה המנומסת!",
 }
 
-# Word-picture game ("מה כתוב בתמונה?") - word audio, keyed by image name
+# Word-picture game ("איזו מילה מתאימה?") - word audio, keyed by image name
 WORDMATCH_AUDIO = {
-    "wordmatch/prompt.mp3": "איזו מילה כתובה בתמונה? מצא את המילה הנכונה!",
+    "wordmatch/prompt.mp3": "איזו מילה מתאימה לתמונה?",
     "wordmatch/word-egg.mp3": "ביצה",
     "wordmatch/word-pizza.mp3": "פיצה",
     "wordmatch/word-pacifier.mp3": "מוצץ",
@@ -647,27 +647,69 @@ for f, t in WORDMATCH_AUDIO.items():
 for w in FL_EN_WORDS:
     JOBS.append((os.path.join(AUDIO, "firstletter", "en", f"word-{w}.mp3"), w, "en", True))
 
+# ── audio/say: כל משפט קבוע שהמשחקים מקריאים דרך speakLetter() ─────────────
+# הרשימה: audio/say/texts.json. שם הקובץ מחושב מהטקסט (אותו חישוב כמו sayKey ב-index.html).
+# הוספת משפט: להוסיף אותו לרשימה ולהריץ  python gen_fix_audio.py say/   (קבצים קיימים מדולגים).
+import json
+import re
+
+
+def say_key(text):
+    s = re.sub(r"[^א-תa-zA-Z0-9]+", " ", text).strip().lower()
+    h = 0x811C9DC5
+    for ch in s:
+        h = ((h ^ ord(ch)) * 0x01000193) & 0xFFFFFFFF
+    return f"{h:08x}-{len(s)}"
+
+
+# ניקוד שמכריח הגייה נכונה בפנייה לילד (זכר)
+SAY_FIX = {
+    "כל": KOL, "לך": "לְךָ", "שלך": "שֶׁלְּךָ", "תורך": "תּוֹרְךָ", "בחר": "בְּחַר", "גרור": "גְּרוֹר",
+    "הבט": "הַבֵּט", "לחץ": "לְחַץ", "נסה": "נַסֵּה", "מצאת": "מָצָאתָ", "הצלחת": "הִצְלַחְתָּ",
+    "קיבלת": "קִבַּלְתָּ", "בנית": "בָּנִיתָ", "בחרת": "בָּחַרְתָּ", "חשבת": "חָשַׁבְתָּ",
+}
+
+
+def say_text(text):
+    text = re.sub(r"[^\u0590-\u05FFa-zA-Z0-9 .,!?:;'\"״׳\-–—()]+", " ", text)
+    for w, r in SAY_FIX.items():
+        text = re.sub(rf"(?<![א-ת]){w}(?![א-ת])", r, text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+with open(os.path.join(AUDIO, "say", "texts.json"), encoding="utf-8") as _f:
+    for t in json.load(_f):
+        path = os.path.join(AUDIO, "say", say_key(t) + ".mp3")
+        if not (os.path.exists(path) and os.path.getsize(path) > 1000):
+            JOBS.append((path, say_text(t), "iw", False))
+
 FILTER = sys.argv[1] if len(sys.argv) > 1 else None
 if FILTER:
     JOBS = [j for j in JOBS
             if FILTER in os.path.relpath(j[0], AUDIO).replace("\\", "/")]
     print(f"filter '{FILTER}': {len(JOBS)} files")
 
-failed = []
-for path, text, lang, slow in JOBS:
+def make(job):
+    path, text, lang, slow = job
     os.makedirs(os.path.dirname(path), exist_ok=True)
     rel = os.path.relpath(path, AUDIO)
     for attempt in range(3):
         try:
-            gTTS(text=text, lang=lang, slow=slow).save(path)
-            print(f"OK  {rel}")
-            break
+            gTTS(text=text, lang=lang, slow=slow).save(path + ".tmp")
+            os.replace(path + ".tmp", path)
+            print(f"OK  {rel}", flush=True)
+            time.sleep(0.4)
+            return None
         except Exception as e:
-            print(f"RETRY {rel}: {e}")
+            print(f"RETRY {rel}: {e}", flush=True)
             time.sleep(3 * (attempt + 1))
-    else:
-        failed.append(rel)
-    time.sleep(0.4)
+    return rel
+
+
+from concurrent.futures import ThreadPoolExecutor
+
+with ThreadPoolExecutor(max_workers=4) as ex:
+    failed = [r for r in ex.map(make, JOBS) if r]
 
 print(f"\nDone. {len(JOBS) - len(failed)}/{len(JOBS)} files generated.")
 if failed:
