@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2026-12-29-v202-rotate-hint -->
+<!DOCTYPE html><!-- build: 2026-12-29-v203-win-timer-guards -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -3205,7 +3205,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v202</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v203</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -12750,7 +12750,9 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                             showKisses();
                             playCoopAudio('coop/coop_puzzle_victory.mp3', victoryMsg);
 
+                            let winRunId = gameRunId;
                             setTimeout(() => {
+                                if (winRunId !== gameRunId) return; // יצאו מהמשחק בינתיים
                                 isProcessing = false;
                                 currentStep = 3; // completion target
                                 handleAnswer(true, null, null, null);
@@ -13233,7 +13235,9 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                             showKisses();
                             playCoopAudio('coop/coop_puzzle_victory.mp3', victoryMsg);
                             
+                            let winRunId = gameRunId;
                             setTimeout(() => {
+                                if (winRunId !== gameRunId) return; // יצאו מהמשחק בינתיים
                                 isProcessing = false;
                                 currentStep = totalPairs;
                                 handleAnswer(true, null, null, null);
@@ -13302,7 +13306,9 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                                 showKisses();
                                 playCoopAudio('coop/coop_puzzle_victory.mp3', victoryMsg);
                                 
+                                let winRunId = gameRunId;
                                 setTimeout(() => {
+                                    if (winRunId !== gameRunId) return; // יצאו מהמשחק בינתיים
                                     isProcessing = false;
                                     currentStep = totalPairs;
                                     handleAnswer(true, null, null, null);
@@ -13728,7 +13734,9 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                                     showKisses();
                                     playCoopAudio('coop/tidy_victory.mp3', victoryMsg);
                                     
+                                    let winRunId = gameRunId;
                                     setTimeout(() => {
+                                        if (winRunId !== gameRunId) return; // יצאו מהמשחק בינתיים
                                         isProcessing = false;
                                         currentStep = activeGameRounds;
                                         handleAnswer(true, null, null, null);
@@ -14528,7 +14536,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 mediaB: 'images/diffvideo/scene10_b.mp4',
                 feedback: 'כל הכבוד! הקובייה הכחולה השתנתה לקובייה אדומה!',
                 choices: [
-                    { text: 'הילד', img: 'images/diffvideo/choice_dog.png', isCorrect: false },
+                    { text: 'הילד', img: 'images/emotions/boy/face-happy.jpg', isCorrect: false },
                     { text: 'השטיח', img: 'images/diffvideo/choice_blanket.png', isCorrect: false },
                     { text: 'הקוביות', img: 'images/diffvideo/choice_blocks.webp', isCorrect: true }
                 ]
