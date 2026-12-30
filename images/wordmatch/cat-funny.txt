@@ -1,0 +1,6 @@
+﻿שם הקובץ: cat-funny.jpg (512x512)
+מילה: חתול (גרסה מצחיקה)
+תאריך יצירה: 30.12.2026
+כלי: ChatGPT (יצירת תמונה)
+פרומפט:
+Generate an image: a funny, silly, child-friendly cartoon illustration of one cat (חתול) wearing a chef hat, mixing a cake with a whisk, centered, plain white background, thick outlines, bright colors, no text, no letters, no words, square format, 1:1.
