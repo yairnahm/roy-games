@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2026-12-31-v209-reading-games -->
+<!DOCTYPE html><!-- build: 2026-12-31-v210-taps-landscape-reading -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -1803,7 +1803,7 @@
         // ===== STAR WALLET SYSTEM =====
         // Games that give a full star (⭐):
         const fullStarGames = ['gemini','rescue2','inventor','predict','cluegrow','nestfix','carefulfast','bridge','fairswing','stopthink','together2','sequence','memory','missing','diff','chrono',
-            'patterns','shape','diffscene','diffvideo','firstletter','wordmatch','phfill','phsound','phsort','phbuild',
+            'patterns','shape','diffscene','diffvideo','firstletter','wordmatch','phfill','phsound','phsort','phbuild','phrhyme','phclap','phread','phswap',
             'tools','vparts','habitat','origins','families','emotion','emparts','sounds','soundmatch','routine','feelwhen','assemble','store','freeze','rescue','candle','detective',
             'rescue2','inventor','predict','cluegrow','nestfix','carefulfast','bridge',
             'gem_fairswing','gem_cluegrow','gem_carefulfast','gem_nestfix','gem_stopthink','gem_together2','gem_inventor','gem_predict','gem_bridge','gem_rescue2'];
@@ -2534,12 +2534,18 @@
                 };
                 audio.onended = safeCallback;
                 audio.onerror = function() {
-                    speakLetter(speakText, lang || 'he', safeCallback);
+                    clearTimeout(startGuard);
+                    if (!finished) speakLetter(speakText, lang || 'he', safeCallback);
                 };
+                // רשת איטית: ההשמעה לא התחילה בזמן - ממשיכים במשחק בלי לחכות לה
+                var startGuard = setTimeout(function() { if (!finished) { try { audio.pause(); } catch(e) {} safeCallback(); } }, 2500);
                 audio.play().then(function() {
+                    clearTimeout(startGuard);
                     // Safety backup: in case onended doesn't fire (e.g. mobile Safari bugs)
-                    setTimeout(safeCallback, (audio.duration || 5) * 1000 + 500);
+                    setTimeout(safeCallback, (isFinite(audio.duration) && audio.duration ? audio.duration : 5) * 1000 + 500);
                 }).catch(function() {
+                    clearTimeout(startGuard);
+                    if (finished) return;
                     // הקראה חדשה כבר התחילה? לא מחזירים את הטקסט הישן מעליה
                     if (_currentAudio !== audio || runId !== gameRunId) { safeCallback(); return; }
                     speakLetter(speakText, lang || 'he', safeCallback);
@@ -2551,11 +2557,6 @@
 
     </script>
 
-    <div id="rotate-hint">
-        <div class="rotate-phone"></div>
-        <div>סובבו את הטלפון כדי לשחק 😊</div>
-        <button type="button" onclick="document.body.classList.add('rotate-ok')">להמשיך ככה</button>
-    </div>
 
     <div id="start-screen" style="display:flex; flex-direction:column; align-items:center;">
         <div style="font-size: clamp(80px, 20vw, 150px); margin-top: 10vh; animation: superPop 1s ease-out forwards; text-shadow: 0 10px 20px rgba(0,0,0,0.3);">🚀</div>
@@ -2841,6 +2842,10 @@
             <div class="hub-card" data-cat="lang" onclick="openDifficultyScreen('phsort', '🚂', 'רכבת הצלילים')"><div class="hub-icon">🚂</div><div class="hub-title">רכבת הצלילים</div></div>
             <div class="hub-card" data-cat="lang" onclick="openDifficultyScreen('phfill', '✏️', 'השלם את המילה')"><div class="hub-icon">✏️</div><div class="hub-title">השלם את המילה</div></div>
             <div class="hub-card" data-cat="lang" onclick="openDifficultyScreen('phbuild', '🧱', 'בונים מילה')"><div class="hub-icon">🧱</div><div class="hub-title">בונים מילה</div></div>
+            <div class="hub-card" data-cat="lang" onclick="openDifficultyScreen('phrhyme', '🎶', 'מי מתחרז?')"><div class="hub-icon">🎶</div><div class="hub-title">מי מתחרז?</div></div>
+            <div class="hub-card" data-cat="lang" onclick="openDifficultyScreen('phclap', '👏', 'כמה הברות?')"><div class="hub-icon">👏</div><div class="hub-title">כמה הברות?</div></div>
+            <div class="hub-card" data-cat="lang" onclick="openDifficultyScreen('phread', '📖', 'קוראים ומוצאים')"><div class="hub-icon">📖</div><div class="hub-title">קוראים ומוצאים</div></div>
+            <div class="hub-card" data-cat="lang" onclick="openDifficultyScreen('phswap', '🔄', 'מחליפים צליל')"><div class="hub-icon">🔄</div><div class="hub-title">מחליפים צליל</div></div>
             <div class="hub-card" data-cat="success" style="position:relative;" onclick="openDifficultyScreen('store', '🏪', 'החנות של רועי')"><span class="star-badge" data-game="store" style="position:absolute;top:-5px;left:-5px;font-size:clamp(16px,3vw,24px);z-index:10;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.3));">⭐</span><div class="hub-icon">🏪</div><div class="hub-title">החנות של רועי</div></div>
             <div class="hub-card" data-cat="success" style="position:relative;" onclick="openDifficultyScreen('freeze', '🕺', 'ריקוד הפסלים')"><span class="star-badge" data-game="freeze" style="position:absolute;top:-5px;left:-5px;font-size:clamp(16px,3vw,24px);z-index:10;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.3));">⭐</span><div class="hub-icon">🕺</div><div class="hub-title">ריקוד הפסלים</div></div>
             <div class="hub-card" data-cat="success" style="position:relative;" onclick="openDifficultyScreen('rescue', '🐢', 'חילוץ החיות')"><span class="star-badge" data-game="rescue" style="position:absolute;top:-5px;left:-5px;font-size:clamp(16px,3vw,24px);z-index:10;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.3));">⭐</span><div class="hub-icon">🐢</div><div class="hub-title">חילוץ החיות</div></div>
@@ -3113,16 +3118,6 @@
         #story-game-container { padding-top: 62px !important; }
         #story-bot-bubble .solve-gemini-bot-icon { font-size: 34px; }
         @media (min-width: 900px) and (min-height: 700px) { .candle-container, .rescue-container { zoom: 1.2; } #freeze-stage-box { zoom: 1.25; } }
-        /* טלפון לרוחב: אין מספיק גובה לרוב המשחקים, מבקשים לסובב */
-        #rotate-hint { display: none; position: fixed; inset: 0; z-index: 9990; background: linear-gradient(135deg, #64b5f6, #7e57c2); color: #fff; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; direction: rtl; font-weight: 900; font-size: 26px; }
-        #rotate-hint .rotate-phone { width: 46px; height: 82px; border: 6px solid #fff; border-radius: 12px; animation: rotatePhone 3s ease-in-out infinite; }
-        #rotate-hint button { min-height: 48px; padding: 6px 22px; border: 3px solid #fff; border-radius: 24px; background: rgba(255,255,255,0.18); color: #fff; font: inherit; font-size: 17px; cursor: pointer; }
-        @keyframes rotatePhone { 0%, 25% { transform: rotate(-90deg); } 65%, 100% { transform: rotate(0deg); } }
-        @media (prefers-reduced-motion: reduce) { #rotate-hint .rotate-phone { animation: none; } }
-        @media (orientation: landscape) and (max-height: 480px) and (max-width: 1000px) {
-            body:not(.rotate-ok):has(#active-game-container:not(.hidden)) #rotate-hint,
-            body:not(.rotate-ok):has(#story-game-container:not(.hidden)) #rotate-hint { display: flex; }
-        }
         #shape-target { max-width: min(420px, 46vh); }
         .dv-frame { height: min(46vh, 60vw); aspect-ratio: 1/1; margin: 0 auto; background: #fff; }
         .dv-frame.wide { aspect-ratio: 16/9; }
@@ -3323,7 +3318,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v209</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v210</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -3590,8 +3585,10 @@
                 audio.onended = done;
                 audio.onerror = done;
                 
+                let startGuard = setTimeout(done, 2500); // לא התחיל להתנגן: לא מחכים
                 audio.play().then(() => {
-                    setTimeout(done, (audio.duration || 2) * 1000 + 200);
+                    clearTimeout(startGuard);
+                    setTimeout(done, (isFinite(audio.duration) && audio.duration ? audio.duration : 2) * 1000 + 200);
                 }).catch(() => {
                     done();
                 });
@@ -3932,6 +3929,7 @@
 
         function hideAllScreens() {
             gameRunId++;
+            isProcessing = false; // יציאה באמצע תשובה לא תשאיר את המשחק הבא נעול
             stopAllSpeech(); // Stop all audio when switching screens
             hide('feedback-layer');
             if (typeof hideGamePrompt === 'function') hideGamePrompt();
@@ -4440,6 +4438,10 @@
             'phsound': { icon: '🎈', title: 'תופסים את הצליל' },
             'phsort': { icon: '🚂', title: 'רכבת הצלילים' },
             'phbuild': { icon: '🧱', title: 'בונים מילה' },
+            'phrhyme': { icon: '🎶', title: 'מי מתחרז?' },
+            'phclap': { icon: '👏', title: 'כמה הברות?' },
+            'phread': { icon: '📖', title: 'קוראים ומוצאים' },
+            'phswap': { icon: '🔄', title: 'מחליפים צליל' },
             'mgamish': { icon: '🧠', title: 'גמישות מחשבתית' },
             'tools': { icon: '🔨', title: 'מה הכלי המתאים?' },
             'context': { icon: '🧩', title: 'מה שייך לכאן?' },
@@ -6840,7 +6842,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         currentX = moveEv.clientX - startX;
                         currentY = moveEv.clientY - startY;
 
-                        if (Math.abs(currentX) > 8 || Math.abs(currentY) > 8) {
+                        if (Math.abs(currentX) > 26 || Math.abs(currentY) > 26) {
                             hasMoved = true;
                         }
 
@@ -7259,7 +7261,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     currentX = moveEv.clientX - startX;
                     currentY = moveEv.clientY - startY;
 
-                    if (Math.abs(currentX) > 8 || Math.abs(currentY) > 8) {
+                    if (Math.abs(currentX) > 26 || Math.abs(currentY) > 26) {
                         hasMoved = true;
                     }
                     token.style.transform = `scale(1.15) translate3d(${currentX}px, ${currentY}px, 0)`;
@@ -10042,10 +10044,10 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             function playOnline() {
                 // Google Translate TTS - קול נשי
                 var tlCode = lang === 'he' ? 'iw' : 'en';
-                playSource('https://translate.google.com/translate_tts?ie=UTF-8&tl=' + tlCode + '&client=tw-ob&q=' + encodeURIComponent(text), 2500, useNativeSpeechSynthesis);
+                playSource('https://translate.google.com/translate_tts?ie=UTF-8&tl=' + tlCode + '&client=tw-ob&q=' + encodeURIComponent(text), 1500, useNativeSpeechSynthesis);
             }
             try {
-                if (localKey) playSource('audio/say/' + localKey + '.mp3', 4000, playOnline);
+                if (localKey) playSource('audio/say/' + localKey + '.mp3', 2500, playOnline);
                 else playOnline();
             } catch(e) {
                 useNativeSpeechSynthesis();
@@ -10697,6 +10699,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     }
                     if (onEnd) {
                         var fb = setTimeout(function(){ if(!settled){ settled=true; safeOnEnd(); } }, 8000);
+                        setTimeout(function(){ if(!settled && !a.currentTime){ settled=true; clearTimeout(fb); try { a.pause(); } catch(e) {} safeOnEnd(); } }, 2500); // לא התחיל להתנגן
                         a.onended = function(){ if(!settled){ settled=true; clearTimeout(fb); safeOnEnd(); } };
                         a.onerror  = function(){ clearTimeout(fb); useTts(); };
                     } else {
@@ -11689,6 +11692,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     }
                     if (onEnd) {
                         var fb = setTimeout(function(){ if(!settled){ settled=true; safeOnEnd(); } }, 8000);
+                        setTimeout(function(){ if(!settled && !a.currentTime){ settled=true; clearTimeout(fb); try { a.pause(); } catch(e) {} safeOnEnd(); } }, 2500); // לא התחיל להתנגן
                         a.onended = function(){ if(!settled){ settled=true; clearTimeout(fb); safeOnEnd(); } };
                         a.onerror  = function(){ clearTimeout(fb); useTts(); };
                     } else {
@@ -17048,7 +17052,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 b.onpointermove = (e) => {
                     if (!dragging) return;
                     let dx = e.clientX - startX, dy = e.clientY - startY;
-                    if (Math.abs(dx) > 8 || Math.abs(dy) > 8) moved = true;
+                    if (Math.abs(dx) > 26 || Math.abs(dy) > 26) moved = true;
                     if (moved) {
                         b.style.transform = `translate(${dx}px, ${dy}px)`;
                         let br = b.getBoundingClientRect();
@@ -20615,6 +20619,13 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         #ph .ph-wagon.eng.has { width:clamp(138px,34vmin,280px); aspect-ratio:1.75; justify-content:flex-start; padding-inline-start:9%; font-size:clamp(38px,9.4vmin,80px); }
         @media (max-width:520px) { #ph .ph-cards4 { max-width:290px; } }
         #ph .ph-wagon.eng small img { width:100%; height:100%; object-fit:cover; display:block; }
+        #ph .ph-pic.sm { width:clamp(84px,20vmin,170px); }
+        #ph .ph-word.sm { padding:clamp(6px,1.4vmin,12px) clamp(10px,2.4vmin,22px); } #ph .ph-word.sm .ph-let { font-size:clamp(34px,8.5vmin,72px); height:clamp(52px,12vmin,100px); min-width:clamp(24px,6vmin,54px); } #ph .ph-word.sm .gap { min-width:clamp(46px,10vmin,84px); }
+        #ph .ph-let.old { background:#ffe0b2; } #ph .ph-let.syl { padding:0 12px; background:#e3f2fd; } #ph .ph-let.syl.lit { background:#fff176; }
+        #ph .ph-tile.clap { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; height:auto; min-height:clamp(96px,20vmin,160px); min-width:clamp(100px,21vmin,170px); }
+        #ph .ph-tile.clap small { font-size:clamp(16px,3.6vmin,28px); line-height:1; white-space:nowrap; } #ph .ph-tile.clap small img { width:1.1em; height:1.1em; }
+        #ph .ph-arrow { font-size:clamp(28px,6vmin,52px); line-height:1; } #ph .ph-swap .ph-side { flex-wrap:nowrap; gap:10px; }
+        @media (max-width:620px) { #ph .ph-arrow { transform:rotate(90deg); } #ph[dir=rtl] .ph-arrow { transform:rotate(-90deg); } #ph .ph-swap { flex-direction:column; } }
         #ph .shake { animation:phShake .4s; }
         #ph .hint-glow { outline:6px solid #ffd54f; outline-offset:3px; }
         @keyframes phPulse { to { transform:scale(1.1); } }
@@ -20629,7 +20640,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         @media (orientation:landscape) and (max-height:820px) { #ph .ph-side { flex-wrap:nowrap; } #ph .ph-pic { width:clamp(120px,30vmin,230px); } }
     </style>
     <script>
-    // ===== לומדים לקרוא: 4 משחקי צלילים בעברית ובאנגלית =====
+    // ===== לומדים לקרוא: 8 משחקי צלילים בעברית ובאנגלית =====
     // בעברית יחידת הלימוד היא צירוף (עיצור ותנועה); באנגלית צליל בודד. המחקר וההנחיות: phonics-sources.md
     (function () {
         const FL = 'images/firstletter/', WM = 'images/wordmatch/', HB = 'images/habitat/', PH = 'images/phon/';
@@ -20646,13 +20657,19 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             [HB + 'king.png', AH + 'king', 'מֶ|לֶ|ךְ'], [HB + 'bat.png', AH + 'bat', 'עֲ|טַ|לֵּ|ף'], [WM + 'moon.jpg', AW + 'moon', 'יָ|רֵ|חַ'], [WM + 'egg.jpg', AW + 'egg', 'בֵּי|צָה'],
             [WM + 'pizza.jpg', AW + 'pizza', 'פִּי|צָה'], [WM + 'pacifier.jpg', AW + 'pacifier', 'מוֹ|צֵ|ץ'], [WM + 'fox.jpg', AW + 'fox', 'שׁוּ|עָ|ל']
         ].map(a => ({ img: a[3] || a[0], au: a[1] + '.mp3', u: a[2].split('|'), w: a[2].replace(/\|/g, '') }));
+        // מילים שצוירו והוקלטו למשחקי הקריאה עצמם
+        const AP = 'phon/he/word-', ph = (img, au, u) => ({ img: PH + img + '.webp', au: AP + au + '.mp3', u: u.split('|'), w: u.replace(/\|/g, '') });
+        HE.push(ph('ets', 'ets', 'עֵ|ץ'), ph('chets', 'chets', 'חֵ|ץ'), ph('sal', 'sal', 'סַ|ל'), ph('gal', 'gal', 'גַּ|ל'), ph('kaf', 'kaf', 'כַּ|ף'), ph('shen', 'shen', 'שֵׁ|ן'), ph('nest', 'ken', 'קֵ|ן'),
+            ph('chalon', 'chalon', 'חַ|לּוֹ|ן'), ph('balon', 'balon', 'בַּ|לּוֹ|ן'), ph('tut', 'tut', 'תּוּ|ת'), ph('chut', 'chut', 'חוּ|ט'), ph('tanur', 'tanur', 'תַּ|נּוּ|ר'), ph('igul', 'igul', 'עִ|גּוּ|ל'), ph('meil', 'meil', 'מְ|עִי|ל'), ph('pen', 'et', 'עֵ|ט'));
+        const HX = [ph('daf', 'daf', 'דַּ|ף'), ph('kad', 'kad', 'כַּ|ד'), ph('nets', 'nets', 'נֵ|ץ'), ph('kis', 'kis', 'כִּי|ס'), ph('gir', 'gir', 'גִּי|ר'), ph('gur', 'gur', 'גּוּ|ר'), ph('pol', 'pol', 'פּוֹ|ל')];
+        const bare = s => s.replace(/[\u05b0-\u05c7|]/g, ''), byH = w => HE.concat(HX).find(x => bare(x.w) === w);
         const EN = [];
         const en = (dir, ext, list) => list.split(' ').forEach(x => { const [w, f] = x.split(':'); EN.push({ img: dir + (f || w) + ext, au: 'phon/en/word-' + w + '.mp3', w, u: w.split('') }); });
-        en(PH, '.webp', 'pig bus bed hat hen pen box net map mug bug van drum flag nest tent lamp hand milk web');
-        en(FL, '.jpg', 'ball banana flower horse house heart snake star car candle door cup sun');
+        en(PH, '.webp', 'pig bus bed hat hen pen box net map mug bug van drum flag nest tent lamp hand milk web fan log jet wig cap mat pin pan hut mop bag nut');
+        en(FL, '.jpg', 'ball banana flower horse house heart snake star car candle door cup sun elephant computer train');
         en(WM, '.jpg', 'cat dog fox egg moon apple pizza fish');
         en(HB, '.png', 'bat frog monkey king'); EN.push({ img: 'images/assemble/robot.png', au: 'phon/en/word-robot.mp3', w: 'robot', u: 'robot'.split('') });
-        const byW = w => EN.find(x => x.w === w), CVC = 'pig bus bed hat hen pen box net map mug bug van web cat dog fox bat sun cup'.split(' ').map(byW), LONG = 'drum flag nest tent lamp hand milk frog'.split(' ').map(byW);
+        const byW = w => EN.find(x => x.w === w), CVC = 'pig bus bed hat hen pen box net map mug bug van web cat dog fox bat sun cup fan log jet wig cap mat pin pan hut mop bag nut'.split(' ').map(byW), LONG = 'drum flag nest tent lamp hand milk frog'.split(' ').map(byW);
 
         // ----- אותיות וצלילים -----
         const BASE = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' }, FIN = { 'כ': 'ך', 'מ': 'ם', 'נ': 'ן', 'פ': 'ף', 'צ': 'ץ' };
@@ -20665,14 +20682,15 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         const VOW = 'aeiou';
         let lang = 'he'; try { lang = localStorage.getItem('phLang') === 'en' ? 'en' : 'he'; } catch (e) {}
         // 3 אותיות מסיחות שלא נשמעות כמו התשובה או כמו זו כזו
-        function others(ans, n, alike, allow) {
-            const pool = (alike ? shuffle(((lang === 'he' ? LOOK_HE : LOOK_EN)[ans] || '').split('')) : []).concat(shuffle((lang === 'he' ? ABC_HE : ABC_EN).slice())), out = [];
+        function others(ans, n, alike, allow, abc) {
+            const pool = (alike ? shuffle(((lang === 'he' ? LOOK_HE : LOOK_EN)[ans] || '').split('')) : []).concat(shuffle((abc || (lang === 'he' ? ABC_HE : ABC_EN)).slice())), out = [];
             for (const c of pool) { if (out.length >= n) break; if (allow && !allow(c)) continue; if ([ans].concat(out).some(x => same(x, c))) continue; out.push(c); }
             return out;
         }
         // הצירופים המוקלטים בעברית: אות, הצגה, קובץ, ומילה לדוגמה
         const SND_HE = [['ב', 'בַּ', 'banana', 15], ['ג', 'גַּ', 'carrot', 12], ['ד', 'דַּ', 'door', 5], ['ח', 'חַ', 'cat', 17], ['ט', 'טַ', 'phone', 21], ['כ', 'כַּ', 'ball', 16], ['ל', 'לַ', 'heart', 8], ['מ', 'מַ', 'computer', 19],
-            ['נ', 'נַ', 'snake', 10], ['ס', 'סַ', 'horse', 3], ['פ', 'פַּ', 'flower', 13], ['צ', 'צַ', 'bird', 4], ['ר', 'רַ', 'train', 11], ['ש', 'שַׁ', 'clock', 20], ['ת', 'תַּ', 'apple', 1]].map(a => ({ k: a[0], t: a[1], au: 'firstletter/he/sound-' + a[2] + '.mp3', ex: HE[a[3]] }));
+            ['נ', 'נַ', 'snake', 10], ['ס', 'סַ', 'horse', 3], ['פ', 'פַּ', 'flower', 13], ['צ', 'צַ', 'bird', 4], ['ר', 'רַ', 'train', 11], ['ש', 'שַׁ', 'clock', 20], ['ת', 'תַּ', 'apple', 1]].map(a => ({ k: a[0], t: a[1], au: 'firstletter/he/sound-' + a[2] + '.mp3', ex: HE[a[3]] }))
+            .concat([['א', 'אַ', 'alef'], ['ה', 'הַ', 'he'], ['ו', 'וַ', 'vav'], ['ז', 'זַ', 'zayin'], ['י', 'יַ', 'yod', 30], ['ק', 'קַ', 'kof', 25]].map(a => ({ k: a[0], t: a[1], au: 'phon/he/snd-' + a[2] + '.mp3', ex: a[3] ? HE[a[3]] : null })));
         const EX_EN = { s: 'sun', a: 'apple', t: 'tent', p: 'pig', i: '', n: 'net', m: 'moon', d: 'dog', g: '', o: '', c: 'cat', k: 'king', e: 'egg', u: '', r: 'robot', h: 'hat', b: 'ball', f: 'fish', l: 'lamp', v: 'van', w: 'web', j: '', x: 'box', z: '' };
         const SND_EN = Object.keys(EX_EN).map(k => ({ k, t: k, au: 'phon/en/snd-' + k + '.mp3', ex: EX_EN[k] ? byW(EX_EN[k]) : null }));
         const snd = k => (lang === 'he' ? SND_HE : SND_EN).find(s => s.k === k);
@@ -20690,7 +20708,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             };
             step(0);
         }
-        const TXT = { fill: 'איזו אות חסרה?', sound: 'איזו אות עושה את הצליל הזה?', first: 'מי מתחיל בצליל הזה?', last: 'מי נגמר באותו צליל?', build: 'בואו נבנה את המילה!' };
+        const TXT = { fill: 'איזו אות חסרה?', sound: 'איזו אות עושה את הצליל הזה?', first: 'מי מתחיל בצליל הזה?', last: 'מי נגמר באותו צליל?', build: 'בואו נבנה את המילה!', rhyme: 'מי מתחרז?', clap: 'כמה הברות יש במילה?', read: 'קראו את המילה, ומצאו את התמונה!', swap: 'איזה צליל צריך להחליף?' };
         const ask = k => lang === 'he' ? { say: TXT[k], gap: 250 } : { au: 'phon/en/say-' + k + '.mp3', gap: 250 };
         const word = o => ({ au: o.au, t: o.w });
         let replay = [];
@@ -20737,7 +20755,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         function loadSound() {
             const L = currentDifficulty, all = lang === 'he' ? SND_HE : SND_EN, list = lang === 'en' && L === 1 ? all.filter(s => 'satpinmd'.includes(s.k)) : all;
             const s = draw(list, 'sound' + lang + L), n = L + 2, ok = k => list.some(x => x.k === k);
-            const opts = shuffle([s.k].concat(others(s.k, n - 1, L === 3, ok))), col = shuffle(COL.slice());
+            const opts = shuffle([s.k].concat(others(s.k, n - 1, L === 3, ok, all.map(x => x.k)))), col = shuffle(COL.slice());
             open('sound', 'sound', [{ au: s.au, t: s.t, gap: 420 }, { au: s.au, t: s.t }], hearBtn(true) + '<div class="ph-row">' + opts.map((k, i) => '<button class="ph-bal" style="background:' + col[i] + '"' + (k === s.k ? ' data-correct="1"' : '') + '>' + snd(k).t + '</button>').join('') + '</div>');
             btns('.ph-bal', (b, i) => {
                 if (opts[i] !== s.k) return wrong(b, true);
@@ -20792,7 +20810,82 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             });
         }
 
-        const GAMES = { phfill: ['השלם את המילה ✏️', loadFill, 5], phsound: ['תופסים את הצליל 🎈', loadSound, 5], phsort: ['רכבת הצלילים 🚂', loadSort, 4], phbuild: ['בונים מילה 🧱', loadBuild, 4] };
+        // ----- 5. מי מתחרז? -----
+        const pic = (o, x) => '<div class="ph-pic ' + (x || '') + '"><img src="' + o.img + '" alt=""></div>';
+        const cards = (list, ans) => '<div class="ph-row ' + (list.length === 4 ? 'ph-cards4' : '') + '">' + list.map(o => '<button class="ph-card"' + (o === ans ? ' data-correct="1"' : '') + ' aria-label="' + o.w + '"><img src="' + o.img + '" alt=""></button>').join('') + '</div>';
+        const RH_HE = [['e', 'עץ חץ'], ['a', 'סל גל'], ['a', 'כף דף'], ['e', 'שן קן'], ['u', 'חוט תות'], ['o', 'בלון חלון'], ['u', 'כדור תנור'], ['u', 'חתול עגול'], ['i', 'פיל מעיל']];
+        const RH_EN = [['a', 'hat cat bat'], ['e', 'hen pen'], ['u', 'bug mug'], ['o', 'box fox'], ['a', 'van fan pan'], ['o', 'dog log'], ['e', 'net jet'], ['i', 'pig wig'], ['a', 'map cap'], ['u', 'nut hut']];
+        const tail = o => { const c = lets(o.w); let i = c.length - 1; if (lang === 'he') { if (/^[וי]/.test(c[i - 1])) i--; } else while (i > 0 && !VOW.includes(c[i])) i--; return c.map((x, k) => '<span class="ph-let' + (k >= i ? ' in' : '') + '">' + x + '</span>').join(''); };
+        function loadRhyme() {
+            const L = currentDifficulty, he = lang === 'he', G = (he ? RH_HE : RH_EN).map(g => ({ v: g[0], o: g[1].split(' ').map(he ? byH : byW) }));
+            const g = draw(G.map((x, i) => i), 'rhyme' + lang + L), two = shuffle(G[g].o.slice()), a = two[0], b = two[1], first = o => base(lets(o.w)[0]);
+            let pool = shuffle([].concat(...G.filter((x, i) => i !== g && (L === 3 || x.v !== G[g].v)).map(x => x.o)));
+            if (L === 3) pool.sort((x, y) => (first(y) === first(a)) - (first(x) === first(a)));   // מסיח שנפתח באותו צליל אבל לא מתחרז
+            const list = shuffle([b].concat(pool.slice(0, L)));
+            open('rhyme', 'rhyme', [word(a)], '<div class="ph-row ph-side" id="ph-top">' + pic(a) + hearBtn() + '</div>' + cards(list, b));
+            btns('.ph-card', (el, i) => {
+                const o = list[i]; isProcessing = true;
+                if (o !== b) return say([word(a), word(o)], () => { isProcessing = false; wrong(el, true); });   // שומעים את שתי המילים זו אחר זו
+                get('ph-top').innerHTML = pic(a, 'sm') + '<div class="ph-word sm">' + tail(a) + '</div><div class="ph-word sm">' + tail(b) + '</div>' + pic(b, 'sm');
+                say([word(a), word(b)], () => right(el));
+            });
+        }
+
+        // ----- 6. כמה הברות? -----
+        const CL_HE = 'דג|פיל|סוס|לב|כוס|נר|קוף|חץ|סל|תות|כֶּ-לֶב|בַּ-יִת|צִ-פּוֹר|שֶׁ-מֶשׁ|נָ-חָשׁ|גֶּ-זֶר|פֶּ-רַח|כּוֹ-כָב|כַּ-דּוּר|חָ-תוּל|דֶּ-לֶת|שָׁ-עוֹן|מֶ-לֶךְ|בֵּי-צָה|פִּי-צָה|שׁוּ-עָל|חַ-לּוֹן|בַּ-לּוֹן|מְ-כוֹ-נִית|רַ-כֶּ-בֶת|בָּ-נָ-נָה|טֶ-לֶ-פוֹן|עַ-כָּ-בִישׁ|עֲ-טַ-לֵּף'.split('|');
+        const CL_EN = 'dog|cat|bus|sun|fish|ball|star|hand|drum|moon|ap-ple|piz-za|can-dle|mon-key|flow-er|ro-bot|ba-nan-a|el-e-phant|com-pu-ter'.split('|');
+        function loadClap() {
+            const L = currentDifficulty, he = lang === 'he', max = L === 1 ? 2 : 3, all = (he ? CL_HE : CL_EN).map(s => s.split('-')).filter(s => s.length <= max);
+            const want = draw(L === 1 ? [1, 2, 1, 2, 2] : [1, 2, 3, 2, 3], 'clapn' + lang + L), used = loadClap.used = currentStep ? loadClap.used || [] : [];
+            const s = shuffle(all.filter(x => x.length === want && !used.includes(x.join('')))).pop(), o = he ? byH(bare(s.join(''))) : byW(s.join('')); used.push(s.join(''));
+            const opts = L === 3 ? [1, 2, 3, 4] : [1, 2, 3];
+            open('clap', 'clap', [word(o)], '<div class="ph-row ph-side">' + pic(o) + hearBtn() + '</div><div class="ph-word sm" id="ph-syl" style="visibility:hidden">' + s.map(x => '<span class="ph-let syl">' + (s.length === 1 ? o.w : x) + '</span>').join('') + '</div>' +
+                '<div class="ph-row">' + opts.map(n => '<button class="ph-tile clap"' + (n === want ? ' data-correct="1"' : '') + '>' + n + '<small>' + '👏'.repeat(n) + '</small></button>').join('') + '</div>');
+            btns('.ph-tile', (b, i) => {
+                if (opts[i] !== want) return wrong(b, true);
+                isProcessing = true; get('ph-syl').style.visibility = ''; const S = [...get('ph-syl').children], run = gameRunId; tok++;
+                S.forEach((x, k) => setTimeout(() => { if (run === gameRunId) { x.classList.add('lit'); playClickSound(); } }, 250 + k * 480));   // מחיאה לכל הברה
+                setTimeout(() => { if (run === gameRunId) say([word(o)], () => right(b)); }, 450 + S.length * 480);
+            });
+        }
+
+        // ----- 7. קוראים ומוצאים -----
+        function loadRead() {
+            const L = currentDifficulty, he = lang === 'he', src = he ? HE : CVC, first = o => base(lets(o.w)[0]);
+            const o = draw(he ? HE.filter(x => L === 1 ? x.u.length === 2 : x.u.length >= 3) : CVC, 'read' + lang + L);
+            const near = x => first(x) === first(o) ? 2 : (lets(x.w).slice(-1)[0] === lets(o.w).slice(-1)[0] ? 1 : 0), out = [];
+            for (const x of L === 3 ? shuffle(src.slice()).sort((a, b) => near(b) - near(a)) : shuffle(src.slice())) { if (out.length >= (L === 1 ? 2 : 3)) break; if (x === o || (L < 3 && [o].concat(out).some(y => same(first(x), first(y))))) continue; out.push(x); }
+            const list = shuffle([o].concat(out));
+            open('read', 'read', [], '<div class="ph-row ph-side"><div class="ph-word">' + lets(o.w).map(x => '<span class="ph-let">' + x + '</span>').join('') + '</div>' + hearBtn() + '</div>' + cards(list, o));
+            replay = [word(o)];   // הרמקול הוא עזרה: קודם מנסים לקרוא לבד
+            btns('.ph-card', (b, i) => {
+                if (list[i] !== o) return wrong(b, true);
+                isProcessing = true; get('ph').querySelectorAll('.ph-let').forEach(x => x.classList.add('in')); say([word(o)], () => right(b));
+            });
+        }
+
+        // ----- 8. מחליפים צליל -----
+        const SW = { he: ['עץ חץ|סל גל|כף דף|שן קן|בלון חלון', 'דג דף|כף כד|עץ עט|נר נץ', 'כוס כיס|גור גיר|פול פיל'], en: ['hat cat|hen pen|bug mug|box fox|van fan|dog log|net jet|pig wig|map cap|nut hut', 'bug bus|cap cat|map mat|pig pin', 'pen pan|hat hut|map mop|bag bug|net nut'] };
+        function loadSwap() {
+            const L = currentDifficulty, he = lang === 'he', two = shuffle(draw(SW[lang][L - 1].split('|'), 'swap' + lang + L).split(' ')).map(he ? byH : byW), a = two[0], b = two[1], ua = a.u, ub = b.u;
+            const i = L === 1 ? 0 : (L === 2 || (he && L === 2) ? ub.length - 1 : (he ? 0 : 1)), ans = ub[i], hard = 'בכפ';
+            let more;
+            if (!he) more = others(ans, 6, false, k => VOW.includes(k) === (L === 3) && k !== ua[i] && k !== 'x');
+            else if (L === 2) more = others(base(ans), 6, false, k => k !== base(ua[i]) && !'אעה'.includes(k)).map(k => FIN[k] || k);
+            else if (L === 1) { const v = ans.replace(/[א-ת\u05bc\u05c1\u05c2]/g, ''); more = others(base(ans), 6, false, k => k !== base(ua[i])).map(k => k + (hard.includes(k) ? '\u05bc' : '') + (k === 'ש' ? '\u05c1' : '') + v); }
+            else { const c = base(ans) + '\u05bc'; more = shuffle([c + '\u05b4י', 'וֹ', 'וּ', c + '\u05b7'].map(x => x[0] === 'ו' ? c + x : x).filter(x => x.normalize() !== ans.normalize() && x.normalize() !== ua[i].normalize())); }
+            const opts = shuffle([ans].concat(more.slice(0, L === 1 ? 2 : 3)));
+            const row = (o, u, gap) => '<div class="ph-row ph-side">' + pic(o, 'sm') + '<div class="ph-word sm">' + u.map((x, k) => '<span class="ph-let' + (k === i ? (gap ? ' gap' : ' old') : '') + '">' + (k === i && gap ? '?' : x) + '</span>').join('') + '</div></div>';
+            open('swap', 'swap', [Object.assign(word(a), { gap: 350 }), word(b)], '<div class="ph-row ph-swap">' + row(a, ua) + '<div class="ph-arrow">' + (he ? '⬅️' : '➡️') + '</div>' + row(b, ub, 1) + '</div><div class="ph-row">' + hearBtn() + opts.map(x => '<button class="ph-tile"' + (x === ans ? ' data-correct="1"' : '') + '>' + x + '</button>').join('') + '</div>');
+            btns('.ph-tile', (el, k) => {
+                if (opts[k] !== ans) return wrong(el, true);
+                isProcessing = true; const g = get('ph').querySelector('.gap'); g.textContent = ans; g.className = 'ph-let in'; el.style.visibility = 'hidden';
+                say([Object.assign(word(a), { gap: 300 }), word(b)], () => right(null));
+            });
+        }
+
+        const GAMES = { phfill: ['השלם את המילה ✏️', loadFill, 5], phsound: ['תופסים את הצליל 🎈', loadSound, 5], phsort: ['רכבת הצלילים 🚂', loadSort, 4], phbuild: ['בונים מילה 🧱', loadBuild, 4],
+            phrhyme: ['מי מתחרז? 🎶', loadRhyme, 5], phclap: ['כמה הברות? 👏', loadClap, 5], phread: ['קוראים ומוצאים 📖', loadRead, 5], phswap: ['מחליפים צליל 🔄', loadSwap, 5] };
         const load = () => { isProcessing = false; GAMES[currentGameMode][1](); };
         window.PH_GAMES = GAMES;
         window.initPhonicsGame = () => { deck = []; tok++; get('active-game-title').textContent = GAMES[currentGameMode][0]; load(); };
@@ -20806,6 +20899,142 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
     })();
     </script>
 <!-- PH-END -->
+<!-- FIT-START -->
+    <!-- ===== טלפון לרוחב + שחרור נעילה (v210) ===== -->
+    <style id="fit-layer">
+        @media (orientation: landscape) and (max-height: 520px) {
+            /* הכפתורים בפינות לא מכסים את שורת ההנחיה */
+            #active-game-container .solve-gemini-bot { max-width: calc(100% - 330px) !important; }
+            #fullscreen-btn { transform: scale(.82); transform-origin: top left; }
+            #floating-audio-skip-btn { max-width: 150px; white-space: nowrap; }
+            #active-game-container, #story-game-container { padding-bottom: 0 !important; }
+            #game-workspace { padding-bottom: 4px; }
+            .sharing-question, .goodbad-question { max-width: calc(100vw - 340px) !important; white-space: normal !important; line-height: 1.2; }
+
+            /* מסכי פתיחה, רמות וניצחון נכנסים במסך אחד */
+            #start-screen { justify-content: center; min-height: 96vh; }
+            #start-screen > * { margin-top: 4px !important; margin-bottom: 4px !important; }
+            #u2-start-robi { height: 32vh !important; width: auto !important; }
+            #start-screen h1 { font-size: 40px !important; }
+            #unified-diff-screen { padding-top: 0 !important; }
+            #unified-diff-screen .top-bar { padding: 2px 8px !important; margin-bottom: 0 !important; }
+            #unified-diff-screen #ph-lang { margin: 0 auto 6px; } #unified-diff-screen #ph-lang button { min-height: 50px; font-size: 22px; }
+            #unified-diff-screen .grid-container { margin-top: 12px !important; }
+            #unified-diff-screen .grid-card { padding: 10px 8px !important; }
+            #u2-level-pic { height: 19vh !important; width: auto !important; margin: 0 auto !important; }
+            #level-complete-overlay .modal-box { margin-top: 0 !important; padding: 10px 24px !important; max-height: 94vh; box-sizing: border-box; width: min(640px, 88vw) !important; }
+            #level-complete-overlay #u2-win-robi { display: none; }
+            #level-complete-overlay h2 { margin: 2px 0 !important; } #level-complete-overlay .stars-container { margin: 2px 0 6px !important; }
+            #level-complete-overlay .u2-win-row { margin-top: 10px; } #level-complete-overlay .u2-win-row button { min-height: 56px; }
+
+            /* שאלה בצד אחד, אפשרויות בצד השני */
+            #game-workspace:has(> .opts-row):not(:has(> #c-targ, > #mem-targ, > #sequence-target, > #pattern-seq-area, > #assemble-choices)) { display: grid !important; grid-template-columns: 1fr 1fr; grid-template-rows: auto minmax(0, 1fr) auto; align-items: center; justify-items: center; gap: 6px 14px; }
+            #game-workspace:has(> .opts-row):not(:has(> #c-targ, > #mem-targ, > #sequence-target, > #pattern-seq-area, > #assemble-choices)) > :is(.solve-gemini-bot, #origins-question, #families-question, #solve-drop-zone) { grid-column: 1 / -1; }
+            #game-workspace:has(> .opts-row):not(:has(> #c-targ, > #mem-targ, > #sequence-target, > #pattern-seq-area, > #assemble-choices)) > .opts-row { width: 100% !important; margin: 0 !important; display: flex !important; flex-wrap: wrap; justify-content: center; align-content: center; gap: 8px 14px; padding: 8px 6px !important; box-sizing: border-box; }
+            #game-workspace > .opts-row:not(#c-opts, #mem-opts, #sequence-opts, #pattern-options-area, #assemble-choices):has(> .option-wrapper:nth-child(4):last-child), #game-workspace > #vp-opts, #game-workspace > #shape-opts, #game-workspace > #half-opts { max-width: 330px; }
+            #game-workspace > :is(#tool-options-area, #context-options, #vp-opts, #shape-opts, #origins-options-area, #families-options-area, #half-opts, #solve-options-area) .option-btn { width: min(28vh, 15vw) !important; height: min(28vh, 15vw) !important; }
+            #game-workspace > :is(#solve-options-area) .option-wrapper { max-width: 128px; }
+            #game-workspace > .large-target { width: auto; height: auto; max-width: 46vw; max-height: 72vh; margin: 0 !important; }
+            #game-workspace > .large-target img, #game-workspace > .large-target video { height: min(62vh, 300px) !important; max-height: 62vh !important; width: auto !important; max-width: 44vw !important; object-fit: contain; }
+            #game-workspace > #solve-scene-area img, #game-workspace > #solve-scene-area video { height: min(54vh, 280px) !important; }
+            #game-workspace > :is(#context-scene, #vp-target) { width: 46vw !important; height: auto !important; aspect-ratio: 16 / 9; margin: 0 !important; }
+            #game-workspace > #shape-target { width: min(62vh, 300px) !important; height: min(62vh, 300px) !important; max-width: none; margin: 0 !important; }
+            #game-workspace > .half-target { font-size: 44vh !important; margin: 0 !important; line-height: 1; }
+            #game-workspace > #count-items-wrapper { width: 46vw !important; height: 62vh !important; max-width: none !important; max-height: none !important; margin: 0 !important; }
+            #game-workspace > #emo-img { width: 46vw !important; height: 62vh !important; margin: 0 !important; }
+
+            /* איך מרגישים: הסיפור מימין, השאלה והפרצופים משמאל */
+            #game-workspace > div:has(> #fw-scene) { display: grid !important; grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; gap: 8px 16px; padding-top: 48px; }
+            #fw-scene { grid-row: 1 / 3; width: min(47vw, 105vh) !important; }
+
+            /* לוחות הציור נשארים ביחס 8:5, בלי פסים בצדדים */
+            #svg-game-container { width: min(94vw, calc((100vh - 84px) * 1.6)) !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: none !important; aspect-ratio: 800 / 500 !important; flex: none !important; margin: 0 auto !important; }
+
+            /* הבלש: הלוח מצד אחד, החלקים מהצד השני */
+            #game-workspace:has(> #detective-board) { display: grid !important; grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; gap: 6px 14px; padding-top: 4px; }
+            #game-workspace > #detective-question { grid-column: 1 / -1; margin: 0 !important; font-size: 18px !important; max-width: calc(100vw - 340px); min-height: 34px; }
+            #game-workspace:has(> #detective-board) > .ux-chip { grid-column: 2; grid-row: 2; margin: 0; }
+            #game-workspace > #detective-board { grid-column: 1; grid-row: 2 / 4; margin: 0 !important; }
+            #game-workspace > #detective-tray { grid-column: 2; grid-row: 3; margin: 0 !important; }
+
+            /* פתרונות: תמונה גדולה מצד אחד, הסבר ובחירה מהצד השני */
+            #game-workspace:has(> #gem-scene-area) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-rows: auto; align-content: center; align-items: center; justify-items: center; gap: 6px 14px; min-height: 96vh; padding-top: 50px; box-sizing: border-box; }
+            #game-workspace:has(> #gem-scene-area) > * { grid-column: 2; max-width: 100% !important; margin: 0 !important; }
+            #game-workspace > #gem-scene-area { grid-column: 1; grid-row: 1 / 9; width: 48vw !important; height: auto !important; max-height: 82vh; }
+            #gem-scene-area img, #gem-scene-area video { width: 100% !important; height: auto !important; max-height: 82vh !important; object-fit: contain; }
+        }
+    </style>
+    <script>
+    (function () {
+        // 1. התאמה לגובה: במסך נמוך לרוחב מקטינים את לוח המשחק עד שכל האפשרויות נראות
+        const low = () => innerHeight <= 520 && innerWidth > innerHeight;
+        const hosts = ['game-workspace', 'story-game-container', 'faces-game-screen'];
+        let timer = 0;
+        function bottomOf(ws) {
+            let b = 0;
+            ws.querySelectorAll('*').forEach(e => {
+                if (e.ownerSVGElement || e.tagName === 'STYLE' || e.tagName === 'SCRIPT' || (e.parentElement && e.parentElement.closest('.detective-draggable-piece, .detective-cell'))) return;
+                const r = e.getBoundingClientRect();
+                if (r.width < 7 || r.height < 7 || r.bottom <= b) return;
+                const c = getComputedStyle(e);
+                if (c.position !== 'fixed' && c.visibility !== 'hidden' && !(c.position === 'absolute' && c.pointerEvents === 'none')) b = r.bottom;
+            });
+            return b;
+        }
+        function fit() {
+            hosts.forEach(id => {
+                const ws = document.getElementById(id); if (!ws) return;
+                if (!low()) { if (ws.style.zoom) ws.style.zoom = ''; return; }
+                if (!ws.offsetParent && getComputedStyle(ws).position !== 'fixed') return;
+                if (ws.dataset.drag === '1') return;               // לא משנים גודל באמצע גרירה
+                ws.style.zoom = '';
+                let z = 1;
+                for (let i = 0; i < 4; i++) {
+                    const top = Math.max(0, ws.getBoundingClientRect().top), b = bottomOf(ws), room = innerHeight - 3 - top;
+                    if (b <= innerHeight + 1 || b <= top) break;
+                    z = Math.max(0.5, z * Math.min(0.97, room / (b - top)));
+                    ws.style.zoom = z.toFixed(3);
+                    if (z === 0.5) break;
+                }
+            });
+        }
+        const later = () => { clearTimeout(timer); timer = setTimeout(fit, 50); };
+        window.fitGameToScreen = later;
+        addEventListener('resize', later);
+        document.addEventListener('load', e => { if (low() && e.target.tagName === 'IMG') later(); }, true);
+        document.addEventListener('pointerdown', () => hosts.forEach(i => { const e = document.getElementById(i); if (e) e.dataset.drag = '1'; }), true);
+        ['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => { hosts.forEach(i => { const e = document.getElementById(i); if (e) e.dataset.drag = ''; }); }, true));
+        hosts.forEach(id => { const e = document.getElementById(id); if (e) new MutationObserver(() => { if (low()) later(); }).observe(e, { childList: true, subtree: true }); });
+
+        // 1ב. לחיצה של ילד: הדפדפן מבטל לחיצה אם האצבע זזה מעט או אם כף היד נחה על המסך. כאן היא נספרת בכל זאת.
+        // לא נספרת: גלילה, החלקה ארוכה, או סיום מחוץ לכפתור.
+        const touches = {}; let clickAt = 0;
+        const pressable = n => { for (; n && n !== document.body; n = n.parentElement) if (n.onclick || n.tagName === 'BUTTON' || n.tagName === 'A') return n; return null; };
+        document.addEventListener('click', () => { clickAt = performance.now(); }, true);
+        document.addEventListener('touchstart', e => { for (const t of e.changedTouches) { const el = pressable(t.target); if (el) { const r = el.getBoundingClientRect(); touches[t.identifier] = { el, x: t.clientX, y: t.clientY, at: performance.now(), rx: r.left, ry: r.top }; } } }, { capture: true, passive: true });
+        const loose = e => { for (const t of e.changedTouches) {
+            const s = touches[t.identifier]; delete touches[t.identifier]; if (!s || e.type === 'touchcancel') continue;
+            const d = Math.hypot(t.clientX - s.x, t.clientY - s.y), r = s.el.getBoundingClientRect();
+            if (d > 45 || performance.now() - s.at > 1500 || getComputedStyle(s.el).touchAction === 'none') continue;
+            if (Math.max(Math.abs(r.left - s.rx), Math.abs(r.top - s.ry)) > (s.el.closest('#active-game-container, #story-game-container, #faces-game-screen, #level-complete-overlay') ? 34 : 12) || t.clientX < r.left - 12 || t.clientX > r.right + 12 || t.clientY < r.top - 12 || t.clientY > r.bottom + 12) continue;
+            const run = gameRunId; setTimeout(() => { if (clickAt < s.at && run === gameRunId && s.el.isConnected && !s.el.disabled) s.el.click(); }, 60);
+        } };
+        document.addEventListener('touchend', loose, { capture: true, passive: true }); document.addEventListener('touchcancel', loose, { capture: true, passive: true });
+
+        // 2. רשת ביטחון: אם המשחק נשאר נעול בלי ששום קול מתנגן, משחררים את האפשרויות
+        let since = 0, pos = -1;
+        setInterval(() => {
+            if (!isProcessing) { since = 0; return; }
+            const a = _currentAudio, moving = a && !a.paused && !a.ended && a.currentTime !== pos;
+            pos = a ? a.currentTime : -1;
+            if (!since || moving || (window.speechSynthesis && speechSynthesis.speaking)) { since = Date.now(); return; }
+            if (Date.now() - since < 8000) return;
+            since = 0; isProcessing = false; window.__unlocks = (window.__unlocks || 0) + 1;
+            ['active-game-container', 'story-game-container'].forEach(id => { const r = document.getElementById(id); if (r) r.querySelectorAll('button:disabled').forEach(b => { b.disabled = false; }); });
+        }, 500);
+    })();
+    </script>
+<!-- FIT-END -->
 <!-- U2-JS-START -->
     <div id="u2-prizes" class="hidden" onclick="if(event.target===this)u2.prizes(false)"><div class="box"><h2>הפרסים והאוסף שלי</h2><div id="u2-prizes-in"></div><button class="u2-big" style="background:linear-gradient(#5ccb5f,#2e9e44);margin:10px auto 0;min-height:64px;padding:6px 40px;" onclick="u2.prizes(false)">חזרה</button></div></div>
     <script>

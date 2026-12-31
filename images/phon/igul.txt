@@ -1,0 +1,5 @@
+file: igul.webp
+tool: ChatGPT
+date: 2026-12-31
+sheet: words-3, cell 1 of 4x3
+prompt: Generate an image, landscape 3:2 (1536x1024). One picture divided into an exact regular grid of 4 columns and 3 rows, 12 equal cells that touch each other, no gaps, no frames and no text labels. Each cell is a separate bright glossy 3D cartoon picture for a preschool picture dictionary: exactly one clear object, centered, fully inside its own cell with a margin around it, on a plain soft pastel background that fills the whole cell. Use a different pastel color for neighbouring cells. All in one consistent style. No letters, words or numbers anywhere. Cells, left to right, row by row: 1) one plain solid purple circle, a flat round disc; 2) a warm red winter coat with buttons; 3) a brown clay jug with a handle; 4) a hawk standing, sharp beak, spread wings; 5) a close-up of one blue jeans pocket; 6) one stick of white chalk in front of a small blank green chalkboard; 7) a cute baby lion cub; 8) an open green broad bean pod with big green beans; 9) a blue electric standing fan; 10) one brown wooden log; 11) a white passenger jet airplane flying; 12) a curly orange wig on a stand.

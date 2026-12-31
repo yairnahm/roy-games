@@ -1,0 +1,5 @@
+file: sal.webp
+tool: ChatGPT
+date: 2026-12-31
+sheet: words-2, cell 3 of 4x3
+prompt: Generate an image, landscape 3:2 (1536x1024). One picture divided into an exact regular grid of 4 columns and 3 rows, 12 equal cells that touch each other, no gaps, no frames and no text labels. Each cell is a separate bright glossy 3D cartoon picture for a preschool picture dictionary: exactly one clear object, centered, fully inside its own cell with a margin around it, on a plain soft pastel background that fills the whole cell. Use a different pastel color for neighbouring cells. All in one consistent style. No letters, words or numbers anywhere. Cells, left to right, row by row: 1) a green leafy tree; 2) a wooden archery arrow with a metal tip and red feathers, lying diagonally; 3) an empty woven wicker basket with a handle; 4) one big blue ocean wave; 5) a silver spoon; 6) one blank white sheet of paper with a curled corner; 7) a white smiling molar tooth; 8) a house window with a wooden frame and small curtains; 9) one red balloon on a string; 10) one red strawberry; 11) a spool of blue sewing thread; 12) a kitchen oven with a cake visible inside.

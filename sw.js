@@ -1,4 +1,4 @@
-const CACHE_NAME = 'roy-games-v209';
+const CACHE_NAME = 'roy-games-v210';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -32,7 +32,7 @@ const ASSETS_TO_CACHE = [
   './images/ui/robi_point.webp',
   './images/ui/robi_think.webp',
   './images/ui/robi_thumb.webp',
-  './images/ui/robi_wave.webp','./images/ui/phfill.webp','./images/ui/phsound.webp','./images/ui/phsort.webp','./images/ui/phbuild.webp',
+  './images/ui/robi_wave.webp','./images/ui/phfill.webp','./images/ui/phsound.webp','./images/ui/phsort.webp','./images/ui/phbuild.webp','./images/ui/phrhyme.webp','./images/ui/phclap.webp','./images/ui/phread.webp','./images/ui/phswap.webp',
   './images/roys_store_bg.webp',
   './images/vparts/firetruck.webp',
   './images/vparts/bus.webp',
