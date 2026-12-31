@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2026-12-31-v208-map-levels-nikud -->
+<!DOCTYPE html><!-- build: 2026-12-31-v209-reading-games -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -1803,7 +1803,7 @@
         // ===== STAR WALLET SYSTEM =====
         // Games that give a full star (⭐):
         const fullStarGames = ['gemini','rescue2','inventor','predict','cluegrow','nestfix','carefulfast','bridge','fairswing','stopthink','together2','sequence','memory','missing','diff','chrono',
-            'patterns','shape','diffscene','diffvideo','firstletter','wordmatch',
+            'patterns','shape','diffscene','diffvideo','firstletter','wordmatch','phfill','phsound','phsort','phbuild',
             'tools','vparts','habitat','origins','families','emotion','emparts','sounds','soundmatch','routine','feelwhen','assemble','store','freeze','rescue','candle','detective',
             'rescue2','inventor','predict','cluegrow','nestfix','carefulfast','bridge',
             'gem_fairswing','gem_cluegrow','gem_carefulfast','gem_nestfix','gem_stopthink','gem_together2','gem_inventor','gem_predict','gem_bridge','gem_rescue2'];
@@ -2837,6 +2837,10 @@
             <div class="hub-card" data-cat="create" style="position:relative;" onclick="openMgGame()"><div class="hub-icon">🤸</div><div class="hub-title">מר גמיש</div></div>
             <div class="hub-card" data-cat="lang" onclick="openFirstLetterLangScreen()"><div class="hub-icon">🔡</div><div class="hub-title">באיזו אות מתחיל?</div></div>
             <div class="hub-card" data-cat="lang" onclick="openDifficultyScreen('wordmatch', '🖼️', 'איזו מילה מתאימה?')"><div class="hub-icon">🖼️</div><div class="hub-title">איזו מילה מתאימה?</div></div>
+            <div class="hub-card" data-cat="lang" onclick="openDifficultyScreen('phsound', '🎈', 'תופסים את הצליל')"><div class="hub-icon">🎈</div><div class="hub-title">תופסים את הצליל</div></div>
+            <div class="hub-card" data-cat="lang" onclick="openDifficultyScreen('phsort', '🚂', 'רכבת הצלילים')"><div class="hub-icon">🚂</div><div class="hub-title">רכבת הצלילים</div></div>
+            <div class="hub-card" data-cat="lang" onclick="openDifficultyScreen('phfill', '✏️', 'השלם את המילה')"><div class="hub-icon">✏️</div><div class="hub-title">השלם את המילה</div></div>
+            <div class="hub-card" data-cat="lang" onclick="openDifficultyScreen('phbuild', '🧱', 'בונים מילה')"><div class="hub-icon">🧱</div><div class="hub-title">בונים מילה</div></div>
             <div class="hub-card" data-cat="success" style="position:relative;" onclick="openDifficultyScreen('store', '🏪', 'החנות של רועי')"><span class="star-badge" data-game="store" style="position:absolute;top:-5px;left:-5px;font-size:clamp(16px,3vw,24px);z-index:10;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.3));">⭐</span><div class="hub-icon">🏪</div><div class="hub-title">החנות של רועי</div></div>
             <div class="hub-card" data-cat="success" style="position:relative;" onclick="openDifficultyScreen('freeze', '🕺', 'ריקוד הפסלים')"><span class="star-badge" data-game="freeze" style="position:absolute;top:-5px;left:-5px;font-size:clamp(16px,3vw,24px);z-index:10;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.3));">⭐</span><div class="hub-icon">🕺</div><div class="hub-title">ריקוד הפסלים</div></div>
             <div class="hub-card" data-cat="success" style="position:relative;" onclick="openDifficultyScreen('rescue', '🐢', 'חילוץ החיות')"><span class="star-badge" data-game="rescue" style="position:absolute;top:-5px;left:-5px;font-size:clamp(16px,3vw,24px);z-index:10;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.3));">⭐</span><div class="hub-icon">🐢</div><div class="hub-title">חילוץ החיות</div></div>
@@ -3319,7 +3323,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v208</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v209</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -4171,6 +4175,7 @@
 
 
             if (currentGameMode === 'wordmatch') activeGameRounds = WM_WORDS.length;
+            if (window.PH_GAMES && PH_GAMES[currentGameMode]) activeGameRounds = PH_GAMES[currentGameMode][2];
             let pContainer = get('active-progress-container'); pContainer.innerHTML='';
             for(let i=0;i<activeGameRounds;i++) { let d=D.createElement('div'); d.className='progress-dot'; d.id=`active-progress-container-dot-${i}`; pContainer.appendChild(d); }
             updateProgressUI(); get('game-workspace').innerHTML = '';
@@ -4202,6 +4207,7 @@
                 else if(currentGameMode === 'mgamish') initMgGame();
                 else if(currentGameMode === 'firstletter') initFirstLetterGame();
                 else if(currentGameMode === 'wordmatch') initWordMatchGame();
+                else if(window.PH_GAMES && PH_GAMES[currentGameMode]) initPhonicsGame();
                 else if(currentGameMode === 'sharing') initSharingGame();
                 else if(currentGameMode === 'growth') initGrowthGame();
                 else if(currentGameMode === 'goodbad') initGoodBadGame();
@@ -4430,6 +4436,10 @@
             
             'firstletter': { icon: '🔡', title: 'באיזו אות מתחיל?' },
             'wordmatch': { icon: '🖼️', title: 'איזו מילה מתאימה?' },
+            'phfill': { icon: '✏️', title: 'השלם את המילה' },
+            'phsound': { icon: '🎈', title: 'תופסים את הצליל' },
+            'phsort': { icon: '🚂', title: 'רכבת הצלילים' },
+            'phbuild': { icon: '🧱', title: 'בונים מילה' },
             'mgamish': { icon: '🧠', title: 'גמישות מחשבתית' },
             'tools': { icon: '🔨', title: 'מה הכלי המתאים?' },
             'context': { icon: '🧩', title: 'מה שייך לכאן?' },
@@ -20573,6 +20583,229 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         }
 
     </script>
+<!-- PH-START -->
+    <style>
+        #ph { width:100%; max-width:980px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:clamp(10px,2.4vmin,22px); font-family:inherit; }
+        #ph .ph-row { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:clamp(10px,2.4vmin,20px); }
+        #ph .ph-pic { width:clamp(130px,32vmin,270px); aspect-ratio:1; border-radius:26px; overflow:hidden; background:#fff; border:5px solid #fff; box-shadow:0 8px 24px rgba(0,0,0,.25); flex:none; }
+        #ph .ph-pic img, #ph .ph-card img, #ph .ph-wagon img { width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
+        #ph .ph-hear { width:clamp(68px,13vmin,100px); height:clamp(68px,13vmin,100px); border-radius:50%; border:5px solid #fff; background:linear-gradient(#ffb74d,#f57c00); font-size:clamp(32px,6.5vmin,50px); line-height:1; cursor:pointer; box-shadow:0 6px 14px rgba(0,0,0,.25); touch-action:manipulation; flex:none; }
+        #ph .ph-hear.big { width:clamp(110px,24vmin,190px); height:clamp(110px,24vmin,190px); font-size:clamp(56px,12vmin,96px); }
+        #ph .ph-hear.on { animation:phPulse .7s ease-in-out infinite alternate; }
+        #ph .ph-word { display:flex; gap:clamp(4px,1.2vmin,10px); background:rgba(255,255,255,.94); border-radius:24px; padding:clamp(8px,2vmin,18px) clamp(14px,3.4vmin,32px); box-shadow:0 6px 18px rgba(0,0,0,.18); }
+        #ph .ph-let { min-width:clamp(34px,8.5vmin,74px); height:clamp(74px,17vmin,142px); display:flex; align-items:center; justify-content:center; font-size:clamp(46px,12vmin,100px); font-weight:800; line-height:1; color:#263238; border-radius:16px; transition:background .2s, transform .2s; }
+        #ph .ph-let.gap { min-width:clamp(58px,13vmin,110px); border:5px dashed #fb8c00; background:#fff3e0; color:#fb8c00; }
+        #ph .ph-let.in { color:#2e7d32; animation:phPop .45s ease-out; }
+        #ph .ph-let.lit { background:#fff176; transform:scale(1.12); }
+        #ph .ph-tile { min-width:clamp(78px,17vmin,140px); height:clamp(78px,17vmin,140px); padding:0 clamp(8px,2vmin,18px); border-radius:24px; border:5px solid #1e88e5; background:#fff; color:#1565c0; font-family:inherit; font-size:clamp(44px,10.5vmin,88px); font-weight:800; line-height:1; cursor:pointer; box-shadow:0 6px 0 #1565c0, 0 10px 18px rgba(0,0,0,.2); touch-action:manipulation; }
+        #ph .ph-tile.used { visibility:hidden; }
+        #ph .ph-bal { position:relative; width:clamp(92px,20vmin,164px); height:clamp(108px,23.5vmin,192px); border:0; border-radius:50% 50% 48% 48% / 46% 46% 54% 54%; color:#fff; font-family:inherit; font-size:clamp(50px,11.5vmin,96px); font-weight:800; line-height:1; cursor:pointer; box-shadow:inset -12px -14px 26px rgba(0,0,0,.18), inset 14px 16px 24px rgba(255,255,255,.45), 0 10px 18px rgba(0,0,0,.2); text-shadow:0 3px 6px rgba(0,0,0,.35); touch-action:manipulation; animation:phFloat 3.4s ease-in-out infinite alternate; margin-bottom:clamp(18px,4vmin,34px); }
+        #ph .ph-bal::after { content:''; position:absolute; left:50%; top:100%; width:3px; height:clamp(18px,4vmin,34px); background:rgba(80,80,80,.45); }
+        #ph .ph-bal:nth-child(2n) { animation-delay:-1.6s; } #ph .ph-bal:nth-child(3n) { animation-delay:-.8s; }
+        #ph .ph-card { width:clamp(112px,25vmin,200px); aspect-ratio:1; padding:0; border-radius:24px; overflow:hidden; border:6px solid #fff; background:#fff; cursor:pointer; box-shadow:0 7px 16px rgba(0,0,0,.24); touch-action:manipulation; }
+        #ph .ph-card.used { visibility:hidden; }
+        #ph .ph-train { display:flex; align-items:flex-end; gap:clamp(6px,1.4vmin,12px); padding-bottom:clamp(12px,2.6vmin,22px); }
+        #ph .ph-wagon { position:relative; width:clamp(74px,17vmin,140px); aspect-ratio:1; border-radius:18px; border:5px solid #1e88e5; background:rgba(255,255,255,.9); }
+        #ph .ph-wagon > span { display:block; width:100%; height:100%; overflow:hidden; border-radius:12px; }
+        #ph .ph-wagon::before, #ph .ph-wagon::after { content:''; position:absolute; bottom:calc(-1 * clamp(14px,3vmin,24px)); width:clamp(18px,4vmin,32px); height:clamp(18px,4vmin,32px); border-radius:50%; background:#fbc02d; border:5px solid #d32f2f; box-sizing:border-box; }
+        #ph .ph-wagon::before { left:10%; } #ph .ph-wagon::after { right:10%; }
+        #ph .ph-wagon.eng { width:clamp(104px,23vmin,190px); aspect-ratio:1.12; background:linear-gradient(#ef5350,#c62828); border-color:#b71c1c; color:#fff; font-size:clamp(54px,13vmin,108px); font-weight:800; line-height:1; display:flex; align-items:center; justify-content:center; gap:4px; font-family:inherit; cursor:pointer; padding:0; }
+        #ph .ph-wagon.eng i { position:absolute; bottom:100%; inset-inline-start:14%; width:20%; height:clamp(16px,4vmin,34px); background:#ffca28; border-radius:8px 8px 0 0; }
+        #ph .ph-wagon.eng small { position:absolute; top:50%; transform:translateY(-50%); inset-inline-end:5%; width:46%; aspect-ratio:1; border-radius:12px; overflow:hidden; border:3px solid #fff; }
+        #ph .ph-wagon.eng.has { width:clamp(138px,34vmin,280px); aspect-ratio:1.75; justify-content:flex-start; padding-inline-start:9%; font-size:clamp(38px,9.4vmin,80px); }
+        @media (max-width:520px) { #ph .ph-cards4 { max-width:290px; } }
+        #ph .ph-wagon.eng small img { width:100%; height:100%; object-fit:cover; display:block; }
+        #ph .shake { animation:phShake .4s; }
+        #ph .hint-glow { outline:6px solid #ffd54f; outline-offset:3px; }
+        @keyframes phPulse { to { transform:scale(1.1); } }
+        @keyframes phPop { 0% { transform:scale(.3); } 70% { transform:scale(1.25); } 100% { transform:scale(1); } }
+        @keyframes phFloat { to { transform:translateY(-10px); } }
+        @keyframes phShake { 25% { transform:translateX(-9px); } 50% { transform:translateX(9px); } 75% { transform:translateX(-6px); } }
+        @media (prefers-reduced-motion: reduce) { #ph * { animation:none !important; } }
+        body.calm-mode #ph .ph-bal, body.calm-mode #ph .ph-hear.on { animation:none; }
+        #ph-lang { display:flex; justify-content:center; gap:16px; margin:4px auto 10px; }
+        #ph-lang button { min-width:150px; min-height:68px; border-radius:20px; border:5px solid #fff; background:rgba(255,255,255,.75); color:#37474f; font-family:inherit; font-weight:800; font-size:clamp(24px,4.2vmin,34px); line-height:1; cursor:pointer; box-shadow:0 5px 12px rgba(0,0,0,.18); touch-action:manipulation; }
+        #ph-lang button.on { background:#1e88e5; color:#fff; border-color:#ffd54f; }
+        @media (orientation:landscape) and (max-height:820px) { #ph .ph-side { flex-wrap:nowrap; } #ph .ph-pic { width:clamp(120px,30vmin,230px); } }
+    </style>
+    <script>
+    // ===== לומדים לקרוא: 4 משחקי צלילים בעברית ובאנגלית =====
+    // בעברית יחידת הלימוד היא צירוף (עיצור ותנועה); באנגלית צליל בודד. המחקר וההנחיות: phonics-sources.md
+    (function () {
+        const FL = 'images/firstletter/', WM = 'images/wordmatch/', HB = 'images/habitat/', PH = 'images/phon/';
+        const AF = 'firstletter/he/word-', AW = 'wordmatch/word-', AH = 'habitat/';
+        // [תמונה, קובץ שמע, המילה מחולקת לצירופים]
+        const HE = [
+            [FL + 'dog.jpg', AF + 'dog', 'כֶּ|לֶ|ב'], [FL + 'apple.jpg', AF + 'apple', 'תַּ|פּוּ|חַ'], [FL + 'house.jpg', AF + 'house', 'בַּ|יִ|ת'], [FL + 'horse.jpg', AF + 'horse', 'סוּ|ס'],
+            [FL + 'bird.jpg', AF + 'bird', 'צִ|פּוֹ|ר'], [FL + 'fish.jpg', AF + 'fish', 'דָּ|ג', WM + 'fish.jpg'], [FL + 'elephant.jpg', AF + 'elephant', 'פִּי|ל'], [FL + 'sun.jpg', AF + 'sun', 'שֶׁ|מֶ|שׁ'],
+            [FL + 'heart.jpg', AF + 'heart', 'לֵ|ב'], [FL + 'car.jpg', AF + 'car', 'מְ|כוֹ|נִי|ת'], [FL + 'snake.jpg', AF + 'snake', 'נָ|חָ|שׁ'], [FL + 'train.jpg', AF + 'train', 'רַ|כֶּ|בֶ|ת'],
+            [WM + 'carrot.jpg', AF + 'carrot', 'גֶּ|זֶ|ר'], [FL + 'flower.jpg', AF + 'flower', 'פֶּ|רַ|ח'], [FL + 'star.jpg', AF + 'star', 'כּוֹ|כָ|ב'], [FL + 'banana.jpg', AF + 'banana', 'בָּ|נָ|נָה'],
+            [FL + 'ball.jpg', AF + 'ball', 'כַּ|דּוּ|ר'], [WM + 'cat.jpg', AF + 'cat', 'חָ|תוּ|ל'], [FL + 'door.jpg', AF + 'door', 'דֶּ|לֶ|ת'], [FL + 'computer.jpg', AF + 'computer', 'מַ|חְ|שֵׁ|ב'],
+            [FL + 'clock.jpg', AF + 'clock', 'שָׁ|עוֹ|ן'], [FL + 'phone.jpg', AF + 'phone', 'טֶ|לֶ|פוֹ|ן'], [FL + 'cup.jpg', 'coop/tidy_cup', 'כּוֹ|ס'], [FL + 'candle.jpg', 'say/db8ed775-2', 'נֵ|ר'],
+            [HB + 'bee.png', AH + 'bee', 'דְּ|בוֹ|רָה'], [HB + 'monkey.png', AH + 'monkey', 'קוֹ|ף'], [HB + 'frog.png', AH + 'frog', 'צְ|פַ|רְ|דֵּ|עַ'], [HB + 'spider.png', AH + 'spider', 'עַ|כָּ|בִי|שׁ'],
+            [HB + 'king.png', AH + 'king', 'מֶ|לֶ|ךְ'], [HB + 'bat.png', AH + 'bat', 'עֲ|טַ|לֵּ|ף'], [WM + 'moon.jpg', AW + 'moon', 'יָ|רֵ|חַ'], [WM + 'egg.jpg', AW + 'egg', 'בֵּי|צָה'],
+            [WM + 'pizza.jpg', AW + 'pizza', 'פִּי|צָה'], [WM + 'pacifier.jpg', AW + 'pacifier', 'מוֹ|צֵ|ץ'], [WM + 'fox.jpg', AW + 'fox', 'שׁוּ|עָ|ל']
+        ].map(a => ({ img: a[3] || a[0], au: a[1] + '.mp3', u: a[2].split('|'), w: a[2].replace(/\|/g, '') }));
+        const EN = [];
+        const en = (dir, ext, list) => list.split(' ').forEach(x => { const [w, f] = x.split(':'); EN.push({ img: dir + (f || w) + ext, au: 'phon/en/word-' + w + '.mp3', w, u: w.split('') }); });
+        en(PH, '.webp', 'pig bus bed hat hen pen box net map mug bug van drum flag nest tent lamp hand milk web');
+        en(FL, '.jpg', 'ball banana flower horse house heart snake star car candle door cup sun');
+        en(WM, '.jpg', 'cat dog fox egg moon apple pizza fish');
+        en(HB, '.png', 'bat frog monkey king'); EN.push({ img: 'images/assemble/robot.png', au: 'phon/en/word-robot.mp3', w: 'robot', u: 'robot'.split('') });
+        const byW = w => EN.find(x => x.w === w), CVC = 'pig bus bed hat hen pen box net map mug bug van web cat dog fox bat sun cup'.split(' ').map(byW), LONG = 'drum flag nest tent lamp hand milk frog'.split(' ').map(byW);
+
+        // ----- אותיות וצלילים -----
+        const BASE = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' }, FIN = { 'כ': 'ך', 'מ': 'ם', 'נ': 'ן', 'פ': 'ף', 'צ': 'ץ' };
+        const base = c => BASE[c[0]] || c[0];
+        const SAME_HE = ['בו', 'כח', 'כק', 'טת', 'סש', 'סצ', 'אעה'], SAME_EN = ['ck', 'ckx', 'gj', 'vw', 'sz', 'xs'];
+        const same = (a, b) => a === b || (lang === 'he' ? SAME_HE : SAME_EN).some(g => g.includes(a) && g.includes(b));   // נשמעות אותו דבר (או קרוב מדי)
+        const LOOK_HE = { 'ב': 'כפנ', 'כ': 'בפנ', 'פ': 'בכמ', 'ד': 'רזה', 'ר': 'דזכ', 'ה': 'חתד', 'ח': 'התר', 'ת': 'חהר', 'ז': 'ונר', 'י': 'וזנ', 'ט': 'מסע', 'מ': 'טסנ', 'ס': 'מטפ', 'ע': 'צשט', 'צ': 'עשנ', 'ג': 'נזר', 'נ': 'גזב', 'ל': 'קכנ', 'ק': 'פרה', 'ש': 'עמט' };
+        const LOOK_EN = { b: 'dpg', d: 'bpg', p: 'bdg', g: 'pdb', m: 'nwh', n: 'mhu', h: 'nbk', u: 'nao', a: 'eou', e: 'aio', i: 'eal', o: 'aue', t: 'flk', f: 'tlk', v: 'nub', w: 'mnu', x: 'kvz', c: 'oea', s: 'eac', r: 'nvt', k: 'htl', l: 'tif', j: 'ily', z: 'nvk' };
+        const ABC_HE = 'בגדזחטכלמנספצקרש'.split('').concat('ת'), ABC_EN = 'abcdefghijklmnoprstuvwxz'.split('');
+        const VOW = 'aeiou';
+        let lang = 'he'; try { lang = localStorage.getItem('phLang') === 'en' ? 'en' : 'he'; } catch (e) {}
+        // 3 אותיות מסיחות שלא נשמעות כמו התשובה או כמו זו כזו
+        function others(ans, n, alike, allow) {
+            const pool = (alike ? shuffle(((lang === 'he' ? LOOK_HE : LOOK_EN)[ans] || '').split('')) : []).concat(shuffle((lang === 'he' ? ABC_HE : ABC_EN).slice())), out = [];
+            for (const c of pool) { if (out.length >= n) break; if (allow && !allow(c)) continue; if ([ans].concat(out).some(x => same(x, c))) continue; out.push(c); }
+            return out;
+        }
+        // הצירופים המוקלטים בעברית: אות, הצגה, קובץ, ומילה לדוגמה
+        const SND_HE = [['ב', 'בַּ', 'banana', 15], ['ג', 'גַּ', 'carrot', 12], ['ד', 'דַּ', 'door', 5], ['ח', 'חַ', 'cat', 17], ['ט', 'טַ', 'phone', 21], ['כ', 'כַּ', 'ball', 16], ['ל', 'לַ', 'heart', 8], ['מ', 'מַ', 'computer', 19],
+            ['נ', 'נַ', 'snake', 10], ['ס', 'סַ', 'horse', 3], ['פ', 'פַּ', 'flower', 13], ['צ', 'צַ', 'bird', 4], ['ר', 'רַ', 'train', 11], ['ש', 'שַׁ', 'clock', 20], ['ת', 'תַּ', 'apple', 1]].map(a => ({ k: a[0], t: a[1], au: 'firstletter/he/sound-' + a[2] + '.mp3', ex: HE[a[3]] }));
+        const EX_EN = { s: 'sun', a: 'apple', t: 'tent', p: 'pig', i: '', n: 'net', m: 'moon', d: 'dog', g: '', o: '', c: 'cat', k: 'king', e: 'egg', u: '', r: 'robot', h: 'hat', b: 'ball', f: 'fish', l: 'lamp', v: 'van', w: 'web', j: '', x: 'box', z: '' };
+        const SND_EN = Object.keys(EX_EN).map(k => ({ k, t: k, au: 'phon/en/snd-' + k + '.mp3', ex: EX_EN[k] ? byW(EX_EN[k]) : null }));
+        const snd = k => (lang === 'he' ? SND_HE : SND_EN).find(s => s.k === k);
+
+        // ----- הקראה ברצף: כל הקראה חדשה מבטלת את הקודמת -----
+        let tok = 0;
+        function say(list, done) {
+            const my = ++tok, run = gameRunId, hear = get('ph-hear'); if (hear) hear.classList.add('on');
+            const step = i => {
+                if (my !== tok || run !== gameRunId) return;
+                if (i >= list.length) { if (hear) hear.classList.remove('on'); if (done) done(); return; }
+                const s = list[i]; if (s.on) s.on();
+                const next = () => setTimeout(() => { if (my !== tok || run !== gameRunId) return; if (s.off) s.off(); step(i + 1); }, s.gap || 160);
+                if (s.say) speakLetter(s.say, 'he', next); else playCoopAudio(s.au, s.t || '', next, lang);
+            };
+            step(0);
+        }
+        const TXT = { fill: 'איזו אות חסרה?', sound: 'איזו אות עושה את הצליל הזה?', first: 'מי מתחיל בצליל הזה?', last: 'מי נגמר באותו צליל?', build: 'בואו נבנה את המילה!' };
+        const ask = k => lang === 'he' ? { say: TXT[k], gap: 250 } : { au: 'phon/en/say-' + k + '.mp3', gap: 250 };
+        const word = o => ({ au: o.au, t: o.w });
+        let replay = [];
+        const hearBtn = big => '<button id="ph-hear" class="ph-hear' + (big ? ' big' : '') + '" aria-label="להשמיע שוב">🔊</button>';
+        function open(kind, prompt, target, html) {
+            setGamePrompt(TXT[prompt]); replay = target;
+            get('game-workspace').innerHTML = '<div id="ph" data-kind="' + kind + '" dir="' + (lang === 'he' ? 'rtl' : 'ltr') + '">' + html + '</div>';
+            const h = get('ph-hear'); if (h) h.onclick = () => { if (!isProcessing) say(replay); };
+            const run = gameRunId; setTimeout(() => { if (run === gameRunId && !isProcessing) say(currentStep === 0 || kind === 'sort' ? [ask(prompt)].concat(target) : target); }, 450);
+        }
+        const wrong = (el, dim) => { tok++; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); handleAnswer(false, dim ? el : null, null, null);
+            const run = gameRunId, st = currentStep, t = tok; setTimeout(() => { if (run === gameRunId && st === currentStep && t === tok && !isProcessing) say(replay); }, 2300); };   // שומעים שוב אחרי טעות
+        const right = el => { isProcessing = false; handleAnswer(true, el, load, null); };
+        let deck = [], deckKey = '';
+        function draw(list, key) { if (deckKey !== key || !deck.length) { deckKey = key; deck = shuffle(list.slice()); } return deck.pop(); }   // בלי חזרות עד שנגמרת הערימה
+        const btns = (sel, fn) => get('ph').querySelectorAll(sel).forEach((b, i) => b.onclick = () => { if (!isProcessing) fn(b, i); });
+        const lets = w => w.match(/[א-ת][\u05b0-\u05c7]*|[a-z]/g);
+
+        // ----- 1. השלם את המילה -----
+        function loadFill() {
+            const L = currentDifficulty, he = lang === 'he';
+            const spot = o => {   // המקום של האות החסרה; -1 = המילה לא מתאימה לרמה
+                const c = lets(o.w), n = c.length;
+                if (L === 1) return 'אעה'.includes(base(c[0])) ? -1 : 0;
+                if (L === 2) return 'אעה'.includes(base(c[n - 1])) ? -1 : n - 1;
+                const m = []; for (let i = 1; i < n - 1; i++) { const p = c[i]; if (he && (/^ו/.test(p) || p === 'י' || 'אעה'.includes(base(p)))) continue; m.push(i); }
+                return m.length ? m[Math.floor(Math.random() * m.length)] : -1;
+            };
+            const list = (he ? HE : CVC).filter(o => spot(o) >= 0 && (L > 1 || !he || lets(o.w).length <= 4));
+            const o = draw(list, 'fill' + lang + L), c = lets(o.w), i = spot(o), last = he && i === c.length - 1, ans = he ? base(c[i]) : c[i];
+            const vowel = !he && VOW.includes(ans), show = k => last ? (FIN[k] || k) : k;
+            const opts = shuffle([ans].concat(others(ans, 3, L === 3, he ? null : k => VOW.includes(k) === vowel && k !== 'x')));
+            open('fill', 'fill', [word(o)], '<div class="ph-row ph-side"><div class="ph-pic"><img src="' + o.img + '" alt=""></div><div class="ph-word">' + c.map((x, k) => '<span class="ph-let' + (k === i ? ' gap' : '') + '">' + (k === i ? '?' : x) + '</span>').join('') + '</div>' + hearBtn() + '</div>' +
+                '<div class="ph-row">' + opts.map(k => '<button class="ph-tile"' + (k === ans ? ' data-correct="1"' : '') + '>' + show(k) + '</button>').join('') + '</div>');
+            btns('.ph-tile', (b, k) => {
+                if (opts[k] !== ans) return wrong(b, true);
+                isProcessing = true; const g = get('ph').querySelector('.gap'); g.textContent = c[i]; g.className = 'ph-let in'; b.style.visibility = 'hidden';
+                say((he ? [] : [{ au: snd(ans).au }]).concat([word(o)]), () => right(null));
+            });
+        }
+
+        // ----- 2. תופסים את הצליל -----
+        const COL = ['#e53935', '#1e88e5', '#43a047', '#fb8c00', '#8e24aa'];
+        function loadSound() {
+            const L = currentDifficulty, all = lang === 'he' ? SND_HE : SND_EN, list = lang === 'en' && L === 1 ? all.filter(s => 'satpinmd'.includes(s.k)) : all;
+            const s = draw(list, 'sound' + lang + L), n = L + 2, ok = k => list.some(x => x.k === k);
+            const opts = shuffle([s.k].concat(others(s.k, n - 1, L === 3, ok))), col = shuffle(COL.slice());
+            open('sound', 'sound', [{ au: s.au, t: s.t, gap: 420 }, { au: s.au, t: s.t }], hearBtn(true) + '<div class="ph-row">' + opts.map((k, i) => '<button class="ph-bal" style="background:' + col[i] + '"' + (k === s.k ? ' data-correct="1"' : '') + '>' + snd(k).t + '</button>').join('') + '</div>');
+            btns('.ph-bal', (b, i) => {
+                if (opts[i] !== s.k) return wrong(b, true);
+                isProcessing = true; const h = get('ph-hear');
+                if (s.ex) h.outerHTML = '<div class="ph-row"><div class="ph-pic"><img src="' + s.ex.img + '" alt=""></div><div class="ph-word">' + lets(s.ex.w).map(x => '<span class="ph-let' + (base(x) === s.k ? ' in' : '') + '">' + x + '</span>').join('') + '</div></div>';
+                say([{ au: s.au, t: s.t, gap: 300 }].concat(s.ex ? [word(s.ex)] : []), () => right(b));
+            });
+        }
+
+        // ----- 3. רכבת הצלילים -----
+        function loadSort() {
+            const L = currentDifficulty, he = lang === 'he', src = he ? HE : EN, need = L === 2 ? 3 : 2, total = L === 2 ? 6 : 4, end = L === 3;
+            const key = o => { const c = lets(o.w), x = c[end ? c.length - 1 : 0]; return he ? base(x) : x; };
+            const good = o => end ? (he ? !/ָה$/.test(o.w) && key(o) !== 'ע' : CVC.includes(o) || LONG.includes(o)) : !(he && key(o) === 'ע');
+            const groups = {}; src.filter(good).forEach(o => (groups[key(o)] = groups[key(o)] || []).push(o));
+            const k = draw(Object.keys(groups).filter(g => groups[g].length >= need + (end ? 1 : 0) && (end && he || snd(g))), 'sort' + lang + L);
+            const g = shuffle(groups[k].slice()), model = end ? g.pop() : null, yes = g.slice(0, need);
+            const no = shuffle(src.filter(o => good(o) && !same(key(o), k))).slice(0, total - need), cards = shuffle(yes.concat(no)), ml = model ? lets(model.w) : null;
+            const target = end ? (he ? [word(model)] : [{ au: snd(k).au, gap: 300 }, word(model)]) : [{ au: snd(k).au, t: snd(k).t, gap: 350 }, { au: snd(k).au, t: snd(k).t }];
+            open('sort', end ? 'last' : 'first', target, '<div class="ph-train"><button id="ph-hear" class="ph-wagon eng' + (model ? ' has' : '') + '" aria-label="להשמיע שוב"><i></i>' + (model ? ml[ml.length - 1] + '<small><img src="' + model.img + '" alt=""></small>' : snd(k).t) + '</button>' + yes.map(() => '<div class="ph-wagon"><span></span></div>').join('') + '</div>' +
+                '<div class="ph-row ' + (total === 6 ? '" style="max-width:min(94vw,86vmin)' : 'ph-cards4') + '">' + cards.map(o => '<button class="ph-card"' + (yes.includes(o) ? ' data-correct="1"' : '') + ' aria-label="' + o.w + '"><img src="' + o.img + '" alt=""></button>').join('') + '</div>');
+            let n = 0;
+            btns('.ph-card', (b, i) => {
+                const o = cards[i]; if (b.classList.contains('used')) return;
+                if (!yes.includes(o)) { isProcessing = true; return say([word(o)], () => { isProcessing = false; wrong(b, true); }); }   // קודם שומעים את המילה, ואז התשובה
+                isProcessing = true; b.classList.add('used'); b.classList.remove('hint-glow'); b.removeAttribute('data-correct'); get('ph').querySelectorAll('.ph-wagon > span')[n++].innerHTML = '<img src="' + o.img + '" alt="">'; playClickSound();
+                say([word(o)], () => { if (n >= need) right(null); else isProcessing = false; });
+            });
+        }
+
+        // ----- 4. בונים מילה -----
+        function loadBuild() {
+            const L = currentDifficulty, he = lang === 'he';
+            const list = he ? HE.filter(o => L === 1 ? o.u.length === 2 : (L === 2 ? o.u.length === 3 : o.u.length >= 3)) : (L === 3 ? LONG : CVC);
+            const o = draw(list, 'build' + lang + L), u = o.u, extra = L - 1, more = [];
+            if (he) for (const x of shuffle([].concat(...HE.map(h => h.u)))) { if (more.length >= extra) break; if (u.concat(more).some(y => y === x || same(base(y), base(x)))) continue; more.push(x); }
+            else for (const x of shuffle(ABC_EN.slice())) { if (more.length >= extra) break; if (u.concat(more).some(y => same(y, x))) continue; more.push(x); }
+            let tiles = shuffle(u.concat(more)); for (let t = 0; t < 6 && !extra && tiles.join() === u.join(); t++) tiles = shuffle(tiles);
+            open('build', 'build', [word(o)], '<div class="ph-row ph-side"><div class="ph-pic"><img src="' + o.img + '" alt=""></div><div class="ph-word">' + u.map(() => '<span class="ph-let gap"></span>').join('') + '</div>' + hearBtn() + '</div>' +
+                '<div class="ph-row">' + tiles.map(x => '<button class="ph-tile">' + x + '</button>').join('') + '</div>');
+            const T = [...get('ph').querySelectorAll('.ph-tile')], S = [...get('ph').querySelectorAll('.ph-let')]; let n = 0;
+            const mark = () => { T.forEach(b => { b.removeAttribute('data-correct'); b.classList.remove('dimmed', 'hint-glow'); }); const b = T.find((b, i) => tiles[i] === u[n] && !b.classList.contains('used')); if (b) b.setAttribute('data-correct', '1'); };
+            mark();
+            btns('.ph-tile', (b, i) => {
+                if (tiles[i] !== u[n]) return wrong(b, false);
+                S[n].textContent = u[n]; S[n].className = 'ph-let in'; b.classList.add('used'); n++; mark(); playClickSound();
+                if (n < u.length) { if (!he) say([{ au: snd(u[n - 1]).au }]); else tok++; return; }
+                isProcessing = true;   // כל הצלילים ברצף, ואז המילה השלמה
+                const lit = k => ({ on: () => S[k].classList.add('lit'), off: () => S[k].classList.remove('lit') });
+                const end = Object.assign(word(o), { on: () => S.forEach(x => x.classList.add('lit')), off: () => S.forEach(x => x.classList.remove('lit')) });
+                say(he ? [end] : u.map((x, k) => Object.assign({ au: snd(x).au, gap: 90 }, lit(k))).concat([end]), () => right(null));
+            });
+        }
+
+        const GAMES = { phfill: ['השלם את המילה ✏️', loadFill, 5], phsound: ['תופסים את הצליל 🎈', loadSound, 5], phsort: ['רכבת הצלילים 🚂', loadSort, 4], phbuild: ['בונים מילה 🧱', loadBuild, 4] };
+        const load = () => { isProcessing = false; GAMES[currentGameMode][1](); };
+        window.PH_GAMES = GAMES;
+        window.initPhonicsGame = () => { deck = []; tok++; get('active-game-title').textContent = GAMES[currentGameMode][0]; load(); };
+
+        // ----- בחירת שפה במסך הרמות -----
+        const bar = D.createElement('div'); bar.id = 'ph-lang'; bar.innerHTML = '<button data-l="he">עברית</button><button data-l="en">English</button>';
+        const ds = get('unified-diff-screen'); ds.insertBefore(bar, ds.querySelector('.grid-container'));
+        const paint = () => bar.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.l === lang); b.setAttribute('aria-pressed', b.dataset.l === lang); });
+        bar.onclick = e => { const l = e.target.dataset && e.target.dataset.l; if (!l) return; playClickSound(); lang = l; try { localStorage.setItem('phLang', l); } catch (x) {} paint(); };
+        const _o = openDifficultyScreen; openDifficultyScreen = function (id) { bar.style.display = GAMES[id] ? '' : 'none'; paint(); return _o.apply(this, arguments); };
+    })();
+    </script>
+<!-- PH-END -->
 <!-- U2-JS-START -->
     <div id="u2-prizes" class="hidden" onclick="if(event.target===this)u2.prizes(false)"><div class="box"><h2>הפרסים והאוסף שלי</h2><div id="u2-prizes-in"></div><button class="u2-big" style="background:linear-gradient(#5ccb5f,#2e9e44);margin:10px auto 0;min-height:64px;padding:6px 40px;" onclick="u2.prizes(false)">חזרה</button></div></div>
     <script>

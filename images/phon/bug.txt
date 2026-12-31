@@ -1,0 +1,5 @@
+file: bug.webp
+tool: ChatGPT
+date: 2026-12-31
+sheet: words, cell 11 of 4x3
+prompt: Generate an image, landscape 3:2 (1536x1024). One picture divided into an exact regular grid of 4 columns and 3 rows, 12 equal cells that touch each other, no gaps, no frames and no text labels. Each cell is a separate bright glossy 3D cartoon picture for a preschool picture dictionary: exactly one clear object, centered, fully inside its own cell with a margin around it, on a plain soft pastel background that fills the whole cell. Use a different pastel color for neighbouring cells. All in one consistent style. No letters, words or numbers anywhere. Cells, left to right, row by row: 1) a pink pig; 2) a yellow school bus without any writing; 3) a child's bed with a blue blanket; 4) a red hat; 5) a brown hen; 6) a blue ink pen; 7) an open brown cardboard box, empty; 8) a butterfly net with a handle; 9) a folded-out treasure map with a red dotted path; 10) a green mug; 11) a red ladybug; 12) a blue delivery van.
