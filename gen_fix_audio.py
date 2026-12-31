@@ -14,6 +14,11 @@ Run from the project root: python gen_fix_audio.py [filter]
   filter (optional): generate only files whose relative path contains this substring,
   e.g. `python gen_fix_audio.py feelwhen` regenerates only audio/feelwhen/*.
 
+audio/nikud.json - הנוסח המנוקד של כל הקלטה בעברית (נתיב -> טקסט). הוא גובר על הטקסטים שלמטה.
+  תיקון הגייה: לתקן שם את הניקוד ולהריץ  python gen_fix_audio.py <נתיב> --redo
+  כללים: קמץ קטן = הסימן U+05C7 או חולם (כׇּל), דגש ב-ב/כ/פ, ניקוד מלא לכל מילה.
+  שירות הקול חוסם (429) אחרי אלפי בקשות: לא להריץ הכול בבת אחת.
+
 כלל ברזל: כל הפניה חדשה לקובץ mp3 ב-index.html חייבת ערך כאן + הרצה של הסקריפט.
 קובץ חסר = נפילה ל-TTS של הדפדפן = סיכון לקול גברי (Asaf בווינדוס).
 """
@@ -683,7 +688,17 @@ with open(os.path.join(AUDIO, "say", "texts.json"), encoding="utf-8") as _f:
         if not (os.path.exists(path) and os.path.getsize(path) > 1000):
             JOBS.append((path, say_text(t), "iw", False))
 
-FILTER = sys.argv[1] if len(sys.argv) > 1 else None
+REDO = "--redo" in sys.argv
+ARGS = [a for a in sys.argv[1:] if a != "--redo"]
+with open(os.path.join(AUDIO, "nikud.json"), encoding="utf-8") as _f:
+    NIKUD = json.load(_f)
+_rel = lambda p: os.path.relpath(p, AUDIO).replace("\\", "/")
+JOBS = [(p, NIKUD.get(_rel(p), t), lang, slow) for p, t, lang, slow in JOBS]
+_known = {_rel(j[0]) for j in JOBS}
+JOBS += [(os.path.join(AUDIO, k), t, "iw", False) for k, t in NIKUD.items()
+         if k not in _known and (REDO or not os.path.exists(os.path.join(AUDIO, k)))]
+
+FILTER = ARGS[0] if ARGS else None
 if FILTER:
     JOBS = [j for j in JOBS
             if FILTER in os.path.relpath(j[0], AUDIO).replace("\\", "/")]
@@ -708,7 +723,7 @@ def make(job):
 
 from concurrent.futures import ThreadPoolExecutor
 
-with ThreadPoolExecutor(max_workers=4) as ex:
+with ThreadPoolExecutor(max_workers=2) as ex:
     failed = [r for r in ex.map(make, JOBS) if r]
 
 print(f"\nDone. {len(JOBS) - len(failed)}/{len(JOBS)} files generated.")

@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2026-12-31-v207-illustrated-world -->
+<!DOCTYPE html><!-- build: 2026-12-31-v208-map-levels-nikud -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -3223,6 +3223,10 @@
         body:has(#active-game-container:not(.hidden)) #bg-animations { opacity: .6; }
         body[class*="w-"]:has(#active-game-container:not(.hidden)) { background: #fffdf8 !important; }
         @media (min-width: 701px) { .wn-tile-side { width: 13vmin; height: 13vmin; } .wn-tile-center { height: 24vmin; } .wn-choice-btn { width: 17vmin; height: 17vmin; } }
+        #world-map-root .world-map-frame { width: min(94vw, 860px) !important; max-width: none !important; height: auto !important; max-height: none !important; aspect-ratio: auto !important; margin: 14px auto 40px !important; }
+        #world-map-root .world-map-frame svg { width: 100% !important; height: auto !important; max-height: none !important; display: block; }
+        #world-map-root { width: 100%; height: auto !important; max-height: none !important; overflow: visible !important; }
+        #train-route-screen { background: transparent !important; }
         /* רובי בתוך המשחקים */
         .solve-gemini-bot svg.solve-gemini-bot-icon { width: 58px; height: 58px; }
         #feedback-layer .u2-fb { height: clamp(150px, 34vmin, 260px); margin: 0; animation: superPop .5s ease-out forwards; filter: drop-shadow(0 8px 16px rgba(0,0,0,.35)); }
@@ -3315,7 +3319,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v207</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v208</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -3950,7 +3954,7 @@
             { id: 'success',      name: 'סיפורי הצלחה',                count: '10 משחקים',       icon: '🏪', color: '#4e342e', bg: '#efebe9', action: () => openCategory('success','סיפורי הצלחה') },
             { id: 'problem',      name: 'פתרון בעיות',                 count: '10 משחקים',       icon: '💡', color: '#ff8f00', bg: '#fff8e1', action: () => openCategory('problem','פתרון בעיות') },
             { id: 'solve',        name: 'פותרים ונהנים',               count: '10 משחקים',       icon: '🧠✨', color: '#00897b', bg: '#e0f2f1', action: () => openCategory('solve','פותרים ונהנים') },
-            { id: 'gemini_solve', name: 'עולם הפתרונות של GEMINI',     count: '10 משחקים',       icon: '🤖✨', color: '#0d47a1', bg: '#e3f2fd', action: () => openCategory('gemini_solve','עולם הפתרונות של GEMINI') },
+            { id: 'gemini_solve', name: 'עולם הפתרונות',     count: '10 משחקים',       icon: '🤖✨', color: '#0d47a1', bg: '#e3f2fd', action: () => openCategory('gemini_solve','עולם הפתרונות של GEMINI') },
             { id: 'genius_solve', name: 'פתרון בעיות - לגאונים',       count: '10 משחקים',       icon: '🎓🧠', color: '#4a148c', bg: '#f3e5f5', action: () => openCategory('genius_solve','פתרון בעיות - לגאונים') },
             { id: 'canvas_solve', name: 'משחקי קנבס ופיזיקה',          count: '6 משחקים',        icon: '🎮⚙️', color: '#1a237e', bg: '#e8eaf6', action: () => openCategory('canvas_solve','משחקי קנבס ופיזיקה') },
             { id: 'story_solve',  name: 'סיפורים והרפתקאות',           count: 'הרפתקה אינטראקטיבית', icon: '📖✨', color: '#311b92', bg: '#ede7f6', action: () => openCategory('story_solve','סיפורים והרפתקאות') }
@@ -3992,8 +3996,8 @@
                 let col = i % perRow;
                 // Snake layout, RTL-first: even rows go right-to-left, odd rows left-to-right.
                 let visualCol = (row % 2 === 0) ? (perRow - 1 - col) : col;
-                let x = padX + visualCol * colW;
-                let y = padY + row * rowH;
+                let x = worldMapBgAvailable ? [132, 367, 571][visualCol] : padX + visualCol * colW; // מרכזי העיגולים שבציור המפה
+                let y = padY + row * rowH + (worldMapBgAvailable ? 8 : 0);
                 points.push({ ...item, x, y });
             });
 
@@ -4005,10 +4009,12 @@
                         ${worldMapBgAvailable
                             ? `<circle cx="${p.x}" cy="${p.y}" r="95" fill="#ffffff" opacity="0"/>`
                             : `<circle cx="${p.x}" cy="${p.y}" r="72" fill="${p.bg}" stroke="${p.color}" stroke-width="5"/>`}
-                        <text x="${p.x}" y="${p.y - 8}" font-size="${worldMapBgAvailable ? 52 : 40}" text-anchor="middle" dominant-baseline="middle">${p.icon}</text>
+                        <clipPath id="wm-${p.id}"><circle cx="${p.x}" cy="${p.y - 10}" r="54"/></clipPath>
+                        <circle cx="${p.x}" cy="${p.y - 10}" r="58" fill="#fff"/>
+                        <image href="images/ui/cat_${p.id.split('_')[0]}.webp" x="${p.x - 62}" y="${p.y - 65}" width="124" height="110" clip-path="url(#wm-${p.id})" preserveAspectRatio="xMidYMid slice"/>
                     </g>
-                    <text x="${p.x}" y="${p.y + (worldMapBgAvailable ? 56 : 62)}" font-size="${worldMapBgAvailable ? 16 : 17}" font-weight="900" text-anchor="middle" fill="${p.color}" font-family="Rubik" style="${worldMapBgAvailable ? 'paint-order:stroke; stroke:#fff; stroke-width:4px;' : ''}">${p.name}</text>
-                    <text x="${p.x}" y="${p.y + (worldMapBgAvailable ? 74 : 84)}" font-size="${worldMapBgAvailable ? 12 : 13}" font-weight="700" text-anchor="middle" fill="${p.color}" opacity="0.75" font-family="Rubik" style="${worldMapBgAvailable ? 'paint-order:stroke; stroke:#fff; stroke-width:3px;' : ''}">${p.count}</text>
+                    <text x="${p.x}" y="${p.y + (worldMapBgAvailable ? 66 : 62)}" font-size="${worldMapBgAvailable ? 20 : 17}" font-weight="900" text-anchor="middle" fill="${p.color}" font-family="Rubik" style="${worldMapBgAvailable ? 'paint-order:stroke; stroke:#fff; stroke-width:4px;' : ''}">${p.name}</text>
+                    <text x="${p.x}" y="${p.y + (worldMapBgAvailable ? 84 : 84)}" font-size="${worldMapBgAvailable ? 14 : 13}" font-weight="700" text-anchor="middle" fill="${p.color}" opacity="0.75" font-family="Rubik" style="${worldMapBgAvailable ? 'paint-order:stroke; stroke:#fff; stroke-width:3px;' : ''}">${p.count}</text>
                 </g>
             `).join('');
 
@@ -9869,23 +9875,23 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         var flLang = 'he';
         var flRounds = [];
         var FL_HE_WORDS = [
-            {img:'dog',word:'כֶּלֶב',letter:'כ',sound:'כַ'},
+            {img:'dog',word:'כֶּלֶב',letter:'כ',sound:'כַּ'},
             {img:'apple',word:'תַּפּוּחַ',letter:'ת',sound:'תַ'},
-            {img:'house',word:'בַּיִת',letter:'ב',sound:'בַ'},
+            {img:'house',word:'בַּיִת',letter:'ב',sound:'בַּ'},
             {img:'horse',word:'סוּס',letter:'ס',sound:'סַ'},
             {img:'bird',word:'צִפּוֹר',letter:'צ',sound:'צַ'},
             {img:'fish',word:'דָּג',letter:'ד',sound:'דַ'},
-            {img:'elephant',word:'פִּיל',letter:'פ',sound:'פַ'},
+            {img:'elephant',word:'פִּיל',letter:'פ',sound:'פַּ'},
             {img:'sun',word:'שֶׁמֶשׁ',letter:'ש',sound:'שַׁ'},
             {img:'heart',word:'לֵב',letter:'ל',sound:'לַ'},
             {img:'car',word:'מְכוֹנִית',letter:'מ',sound:'מַ'},
             {img:'snake',word:'נָחָשׁ',letter:'נ',sound:'נַ'},
             {img:'train',word:'רַכֶּבֶת',letter:'ר',sound:'רַ'},
             {img:'carrot',word:'גֶּזֶר',letter:'ג',sound:'גַ'},
-            {img:'flower',word:'פֶּרַח',letter:'פ',sound:'פַ'},
-            {img:'star',word:'כּוֹכָב',letter:'כ',sound:'כַ'},
-            {img:'banana',word:'בָּנָנָה',letter:'ב',sound:'בַ'},
-            {img:'ball',word:'כַּדּוּר',letter:'כ',sound:'כַ'},
+            {img:'flower',word:'פֶּרַח',letter:'פ',sound:'פַּ'},
+            {img:'star',word:'כּוֹכָב',letter:'כ',sound:'כַּ'},
+            {img:'banana',word:'בָּנָנָה',letter:'ב',sound:'בַּ'},
+            {img:'ball',word:'כַּדּוּר',letter:'כ',sound:'כַּ'},
             {img:'cat',word:'חָתוּל',letter:'ח',sound:'חַ'},
             {img:'door',word:'דֶּלֶת',letter:'ד',sound:'דַ'},
             {img:'computer',word:'מַחְשֵׁב',letter:'מ',sound:'מַ'},
@@ -20577,7 +20583,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         const COOP = ['numwar', 'towertalk', 'cooppuzzle', 'coopmemory', 'tidyup']; // צריך שני שחקנים: לא בהפתעה
         const START_ID = { openFacesLangScreen: 'faces', openMgGame: 'mgamish', openFirstLetterLangScreen: 'firstletter', openMissingLangScreen: 'missing' };
         const el = (h) => { const d = D.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; };
-        const cards = {}; let order = [], curCat = null, busy = false;
+        let leveled = null; const cards = {}; let order = [], curCat = null, busy = false;
         const u2 = window.u2 = {};
 
         // ----- כרטיסי המשחקים: ציור לכל משחק -----
@@ -20600,6 +20606,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             const t = c.querySelector('.hub-title'); let s = t.nextElementSibling; if (s) { s.removeAttribute('style'); s.className = 'u2-count'; }
         });
         if (typeof WORLD_MAP_ISLANDS !== 'undefined') WORLD_MAP_ISLANDS.forEach(w => { if (w.id !== 'train') w.count = countText(w.id, inCat(w.id).length); });
+        const _th = toggleHomeView; toggleHomeView = function () { WORLD_MAP_ISLANDS.forEach(w => { if (w.id !== 'train') w.count = countText(w.id, inCat(w.id).length); }); _th(); renderWorldMap(); };
         const cs = get('category-screen'), wallet = get('star-wallet-container'), top = el('<div id="u2-top"></div>');
         const starBtn = el('<button id="u2-stars" aria-label="הפרסים והאוסף שלי" onclick="u2.prizes(true)"><img src="' + PIC('btn_star') + '" alt=""><span id="u2-star-num">0</span></button>');
         const rb = (id, label, pic) => { const b = get(id); b.className = 'u2-round'; b.removeAttribute('style'); b.innerHTML = '<img src="' + PIC(pic) + '" alt="">'; return b; };
@@ -20641,7 +20648,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         const _uw = updateWalletDisplay; updateWalletDisplay = function () { const r = _uw.apply(this, arguments); u2.refresh(); return r; };
         // תמונת המשחק במסך הרמות
         const lp = el('<img id="u2-level-pic" alt="">'); const ds = get('unified-diff-screen'); ds.insertBefore(lp, ds.querySelector('.grid-container'));
-        const _od = openDifficultyScreen; openDifficultyScreen = function (id) { if (cards[id]) { lp.src = PIC(cards[id].pic); lp.style.display = ''; } else lp.style.display = 'none'; return _od.apply(this, arguments); };
+        const _od = openDifficultyScreen; openDifficultyScreen = function (id) { if (cards[id]) { lp.src = PIC(cards[id].pic); lp.style.display = ''; } else lp.style.display = 'none'; const r = _od.apply(this, arguments); leveled = get('unified-diff-screen').classList.contains('hidden') ? null : id; return r; };
         // מסך פתיחה
         const ss = get('start-screen'), rocket = ss.querySelector('div'); if (rocket && /🚀/.test(rocket.textContent)) rocket.replaceWith(el('<img id="u2-start-robi" src="' + PIC('robi_wave') + '" alt="רובי">'));
 
@@ -20650,18 +20657,19 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         box.insertBefore(el('<img id="u2-win-robi" src="' + PIC('robi_dance') + '" alt="">'), box.firstChild);
         box.querySelector('.action-btn').replaceWith(el('<button id="u2-win-next" class="u2-big"><span></span><img alt=""></button>'));
         box.appendChild(el('<div class="u2-win-row"><button id="u2-again">שוב אותו משחק</button><button id="u2-home">למסך הבית</button></div>'));
-        const nextLevel = () => { const b = get('lvl-' + (currentDifficulty + 1) + '-btn'); return !!(b && b.style.display !== 'none'); };
+        const nextLevel = () => { if (leveled !== currentGameMode) return false; if (currentDifficulty < 3) return true; const b = get('lvl-' + (currentDifficulty + 1) + '-btn'); return !!(b && b.style.display !== 'none'); };
+        const goNextLevel = () => { leave(); const m = currentGameMode, d = currentDifficulty + 1; quitActiveGame(); currentGameMode = m; setAppBackground(m); startGameEngine(d); };
         const nextGame = () => { const cat = curCat && CAT_NAME[curCat] ? curCat : null, g = cards[currentGameMode]; const l = inCat(cat && g && g.cats.includes(cat) ? cat : (g ? g.cats[0] : 'think')), i = l.indexOf(currentGameMode); return l.length > 1 ? l[(i + 1) % l.length] : order.filter(usable)[(order.filter(usable).indexOf(currentGameMode) + 1) % order.filter(usable).length]; };
         const train = () => typeof isTrainRouteMode !== 'undefined' && isTrainRouteMode;
         let plan = null;
-        const leave = () => { if (levelCompleteAutoTimeout) { clearTimeout(levelCompleteAutoTimeout); levelCompleteAutoTimeout = null; } };
+        const leave = () => { if (levelCompleteAutoTimeout) { clearTimeout(levelCompleteAutoTimeout); levelCompleteAutoTimeout = null; } const st = get('story-game-container'); if (st && ov.classList.contains('hidden') === false && !train()) st.classList.add('hidden'); };
         const onWin = () => {
             const next = ov.querySelector('#u2-win-next'), im = next.querySelector('img'), tx = next.querySelector('span');
             if (train()) { plan = closeLevelComplete; tx.textContent = 'לתחנה הבאה'; im.src = PIC('cat_train'); }
-            else if (nextLevel()) { plan = closeLevelComplete; tx.textContent = 'לרמה הבאה'; im.src = PIC((cards[currentGameMode] || {}).pic || 'btn_star'); }
+            else if (nextLevel()) { plan = goNextLevel; tx.textContent = 'לרמה הבאה'; im.src = PIC((cards[currentGameMode] || {}).pic || 'btn_star'); }
             else { const id = nextGame(); leave(); plan = () => { leave(); const c = cards[id].cats.includes(curCat) ? curCat : cards[id].cats[0]; quitActiveGame(); open(id, c); }; tx.innerHTML = 'למשחק הבא<small>' + cards[id].title + '</small>'; im.src = PIC(cards[id].pic); }
             // לרמה או לתחנה הבאה ממשיכים לבד אחרי 10 שניות, כדי שילד לא ייתקע; למשחק אחר רק בלחיצה
-            if (plan === closeLevelComplete) { leave(); levelCompleteAutoTimeout = setTimeout(closeLevelComplete, 10000); }
+            if (plan === closeLevelComplete || plan === goNextLevel) { leave(); levelCompleteAutoTimeout = setTimeout(plan, 10000); }
             get('u2-again').style.display = get('u2-home').style.display = train() ? 'none' : '';
             const calm = D.body.classList.contains('calm-mode') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
             if (!calm && typeof confetti === 'function') [0, 500, 1000].forEach((t, i) => setTimeout(() => { if (ov.classList.contains('hidden')) return; try { confetti({ particleCount: 90, spread: 80, angle: i % 2 ? 120 : 60, origin: { x: i % 2 ? 1 : 0, y: .7 }, zIndex: 10000 }); } catch (e) {} }, t));
