@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2027-01-01-v212-hebrew-voice -->
+<!DOCTYPE html><!-- build: 2027-01-01-v213-old-webview-overlay -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -13,6 +13,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;900&display=swap">
+    <script>
+    // רכיב דפדפן ישן באנדרואיד (לפני Chrome 128) מחזיר מידות בלי ה-zoom. כאן הן מתוקנות, כדי שלחיצה, גרירה והתאמה למסך יעבדו גם בו.
+    if (!('currentCSSZoom' in Element.prototype)) (() => {
+        const Z = '#game-workspace, #story-game-container, #faces-game-screen, #key-scene, .candle-container, .rescue-container, #freeze-stage-box', raw = Element.prototype.getBoundingClientRect;
+        Element.prototype.getBoundingClientRect = function () {
+            const r = raw.call(this); let z = 1;
+            for (let n = this.closest(Z); n; n = n.parentElement && n.parentElement.closest(Z)) z *= parseFloat(getComputedStyle(n).zoom) || 1;
+            return z === 1 ? r : new DOMRect(r.x * z, r.y * z, r.width * z, r.height * z);
+        };
+    })();
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
     <style>
 
@@ -1947,6 +1958,7 @@
             }
             
             let expectedTurn = window.getCurrentTurn ? window.getCurrentTurn() : 'roy';
+            const verifyRun = gameRunId; // יצאו מהמשחק? החלון לא נפתח שוב מעל משחק אחר
             
             let p1Name = currentPlayerName || 'רועי';
             let p1Avatar = currentPlayerAvatar || 'images/roy_sunglasses.webp';
@@ -2000,6 +2012,7 @@
                     overlay.style.opacity = '0';
                     setTimeout(() => {
                         overlay.remove();
+                        if (verifyRun !== gameRunId) return;
                         verificationPending = false;
                         turnVerificationCounter = 0;
                         callback();
@@ -2012,6 +2025,7 @@
                     overlay.style.opacity = '0';
                     setTimeout(() => {
                         overlay.remove();
+                        if (verifyRun !== gameRunId) return;
 
                         let expectedName = expectedTurn === 'roy' ? 'רועי' : 'אבא יאיר';
                         let wrongName = expectedTurn === 'roy' ? 'אבא יאיר' : 'רועי';
@@ -2028,6 +2042,7 @@
                         // child already made (card flip / piece placement / item pick) —
                         // re-open the same check with the same pending callback.
                         setTimeout(() => {
+                            if (verifyRun !== gameRunId) return;
                             hide('feedback-layer');
                             showTurnVerificationModal(callback);
                         }, 3200);
@@ -3318,7 +3333,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v212</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v213</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -3932,8 +3947,10 @@
             isProcessing = false; // יציאה באמצע תשובה לא תשאיר את המשחק הבא נעול
             stopAllSpeech(); // Stop all audio when switching screens
             hide('feedback-layer');
+            const vm = get('turn-verification-overlay'); if (vm) vm.remove();
+            verificationPending = false;
             if (typeof hideGamePrompt === 'function') hideGamePrompt();
-            ['start-screen', 'gender-screen', 'player-selection-screen', 'category-screen', 'settings-screen', 'hub-screen', 'unified-diff-screen', 'active-game-container', 'level-complete-overlay', 'missing-lang-screen', 'firstletter-lang-screen', 'faces-lang-screen', 'faces-mode-screen', 'faces-summary-screen', 'toy-shelf-overlay', 'toy-confirm-overlay', 'train-route-screen'].forEach(hide);
+            ['start-screen', 'gender-screen', 'player-selection-screen', 'category-screen', 'settings-screen', 'hub-screen', 'unified-diff-screen', 'active-game-container', 'level-complete-overlay', 'missing-lang-screen', 'firstletter-lang-screen', 'faces-lang-screen', 'faces-mode-screen', 'faces-summary-screen', 'toy-shelf-overlay', 'toy-confirm-overlay', 'train-route-screen', 'story-game-container'].forEach(hide);
         }
 
         function backToHub() { playClickSound(); hideAllScreens(); setAppBackground('hub'); show('hub-screen'); updateWalletDisplay(); }
@@ -5489,7 +5506,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 pInk.appendChild(strokeEl);
                 pStrokes.push({pts:[p],len:0,el:strokeEl});
             };
-            pSvg.onpointermove=(e)=>{if(!isDrawing||e.pointerId!==pActivePointerId)return;if(e.cancelable)e.preventDefault();let curr=getPpos(e);let s=pStrokes[pStrokes.length-1];s.pts.push(curr);if(pLast){let d=Math.hypot(curr.x-pLast.x,curr.y-pLast.y);s.len+=d;let stps=Math.max(1,Math.floor(d/5));for(let i=0;i<=stps;i++){let cx=pLast.x+(curr.x-pLast.x)*(i/stps);let cy=pLast.y+(curr.y-pLast.y)*(i/stps);pPath.forEach(pt=>{if(!pt.h&&Math.hypot(pt.x-cx,pt.y-cy)<40)pt.h=true;});}}s.el.setAttribute('d', s.el.getAttribute('d') + ` L ${curr.x} ${curr.y}`);pLast=curr;};
+            pSvg.onpointermove=(e)=>{if(!isDrawing||e.pointerId!==pActivePointerId)return;if(e.cancelable)e.preventDefault();let curr=getPpos(e);let s=pStrokes[pStrokes.length-1];if(!s)return;s.pts.push(curr);if(pLast){let d=Math.hypot(curr.x-pLast.x,curr.y-pLast.y);s.len+=d;let stps=Math.max(1,Math.floor(d/5));for(let i=0;i<=stps;i++){let cx=pLast.x+(curr.x-pLast.x)*(i/stps);let cy=pLast.y+(curr.y-pLast.y)*(i/stps);pPath.forEach(pt=>{if(!pt.h&&Math.hypot(pt.x-cx,pt.y-cy)<40)pt.h=true;});}}s.el.setAttribute('d', s.el.getAttribute('d') + ` L ${curr.x} ${curr.y}`);pLast=curr;};
             pSvg.onpointerup=pSvg.onpointercancel=(e)=>{ if(e.pointerId!==pActivePointerId)return; pActivePointerId = null; endPDraw(); };
             setTimeout(loadPathRound, 50);
         }
@@ -8968,8 +8985,6 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 dragEl.style.transition = 'none';
                 dragEl.style.transform = 'none';
                 scale = (dragEl.getBoundingClientRect().width / dragEl.offsetWidth) || 1;
-                // דפדפן ישן (לפני Chrome 128) לא כולל את ה-zoom במידות, ואז הדמות בורחת מהאצבע
-                if (!('currentCSSZoom' in dragEl)) for (let z = dragEl; z && z !== D.documentElement; z = z.parentElement) scale *= parseFloat(getComputedStyle(z).zoom) || 1;
                 startX = e.clientX; startY = e.clientY;
                 dragEl.style.zIndex = '9999';
                 dragEl.style.cursor = 'grabbing';
@@ -15737,11 +15752,13 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         }
 
         function showDiffvideoChoices() {
+            if (!get('dv-choices')) return; // יצאו מהמשחק בזמן ההמתנה
             diffvideoState = 'choices';
             diffvideoPlayable = true;
 
             let roundIdx = diffvideoOrder[currentStep];
             let data = diffvideoPool[roundIdx];
+            if (!data) return;
 
             let qText = 'מה שונה? בחר את התשובה הנכונה:';
             let q = get('dv-question');

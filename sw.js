@@ -1,4 +1,4 @@
-const CACHE_NAME = 'roy-games-v212';
+const CACHE_NAME = 'roy-games-v213';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
