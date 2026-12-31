@@ -1,0 +1,5 @@
+file: bg_class.webp
+tool: ChatGPT
+date: 2026-12-31
+sheet: B2
+prompt: Generate an image, landscape 3:2 (1536x1024). A soft bright 3D cartoon background for children's learning games: a cozy magical classroom with shelves, colorful blocks, books, pencils and a globe only along the left and right edges and the bottom. The whole middle and top must stay calm, light cream and almost empty, because buttons are placed there. Soft light, low contrast. No people, no text, no letters, no numbers.

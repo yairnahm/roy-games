@@ -1,0 +1,5 @@
+file: bg_home.webp
+tool: ChatGPT
+date: 2026-12-31
+sheet: B1
+prompt: Generate an image, landscape 3:2 (1536x1024). A dreamy bright 3D cartoon background for the home screen of a young child's game world: a magical floating-island park, soft blue sky with fluffy clouds and a pale rainbow, small castle, ferris wheel, little train and trees along the left and right edges and the bottom. The whole middle and top must stay calm, light and almost empty (only soft sky), because buttons are placed there. Soft light, low contrast. No people, no text, no letters.

@@ -1,0 +1,5 @@
+file: robi_dance.webp
+tool: ChatGPT
+date: 2026-12-31
+sheet: M1, cell 6 of 3x2 (green removed)
+prompt: Generate an image, landscape 3:2 (1536x1024). A sprite sheet: an exact regular grid of 3 columns and 2 rows, 6 equal cells, no frames, no text. The same cute friendly small robot character in every cell: rounded light-blue and white body, big round dark-blue screen face with glowing happy eyes, one antenna with an orange ball, orange cheeks, short arms and legs. Glossy 3D cartoon, full body, centered with a margin, same size in all cells. The background of the whole image is one flat pure green color #00FF00 with no shadows and no gradient. No green on the robot. Poses, left to right, row by row: 1) standing and waving hello; 2) jumping with both arms up, cheering, laughing eyes; 3) thinking, hand on chin, looking up; 4) encouraging, friendly smile, thumb up; 5) pointing with one arm to the left side of the picture; 6) dancing with a golden star in its hand.

@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2026-12-31-v206-thinking-games-art -->
+<!DOCTYPE html><!-- build: 2026-12-31-v207-illustrated-world -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -1677,14 +1677,7 @@
                 <text font-size="60" text-anchor="middle" dominant-baseline="central">👦</text>
             </g>
             <g id="prefab-bot">
-                <rect x="10" y="20" width="60" height="45" rx="15" fill="#2196F3" stroke="#fff" stroke-width="3"/>
-                <rect x="20" y="27" width="40" height="22" rx="8" fill="#e3f2fd"/>
-                <circle cx="32" cy="38" r="5" fill="#0d47a1"/>
-                <circle cx="48" cy="38" r="5" fill="#0d47a1"/>
-                <path d="M 40 20 L 40 8" stroke="#2196F3" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="40" cy="6" r="4" fill="#ff9800"/>
-                <circle cx="25" cy="42" r="3" fill="#ff8a80"/>
-                <circle cx="55" cy="42" r="3" fill="#ff8a80"/>
+                <image href="images/ui/robi_point.webp" x="0" y="0" width="80" height="80" preserveAspectRatio="xMidYMid meet"/>
             </g>
         </defs>
     </svg>
@@ -3158,6 +3151,122 @@
         }
     </style>
 
+<!-- U2-CSS-START -->
+    <!-- ===== שכבת העיצוב המאויר (v207): רקעים, כרטיסים מצוירים, רובי, חגיגת ניצחון וניווט ===== -->
+    <style id="ux2-layer">
+        :root { --u2-ink: #1b3a6b; }
+        /* 1. עולם מצויר: תמונת רקע קבועה מאחורי הכול */
+        #bg-animations { background: center bottom / cover no-repeat; }
+        body.w-home #bg-animations { background-image: url(images/ui/bg_home.webp); }
+        body.w-class #bg-animations { background-image: url(images/ui/bg_class.webp); }
+        body.w-meadow #bg-animations { background-image: url(images/ui/bg_meadow.webp); }
+        body.w-lab #bg-animations { background-image: url(images/ui/bg_lab.webp); }
+        body.w-play #bg-animations { background-image: url(images/ui/bg_play.webp); }
+        body[class*="w-"] { animation: none !important; background: #bfe3ff !important; }
+        body[class*="w-"] .bg-floating-icon { display: none; }
+
+        /* 5. ניווט: סרגל עליון אחד */
+        #category-screen, #hub-screen { width: 100%; box-sizing: border-box; align-items: center; }
+        #u2-top { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 1180px; padding: 10px 14px 0; box-sizing: border-box; direction: rtl; }
+        @media (min-width: 701px) { #u2-top { max-width: none; padding: 8px 40px 0 160px; min-height: 72px; } }
+        #u2-top #hub-header { margin: 0 !important; flex: 1; text-align: right; font-size: clamp(24px, 4.6vmin, 42px); color: var(--u2-ink); text-shadow: 0 2px 0 #fff, 0 0 14px #fff; }
+        .u2-round, #u2-top #parent-settings-btn { width: 60px !important; height: 60px !important; border-radius: 20px !important; border: 4px solid #fff !important; background: #fff !important; padding: 0; overflow: hidden; box-shadow: 0 5px 14px rgba(27,58,107,.25) !important; cursor: pointer; flex-shrink: 0; position: relative; }
+        .u2-round img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        #u2-top #parent-settings-btn { border-radius: 50% !important; width: 48px !important; height: 48px !important; opacity: .8; }
+        #u2-top #parent-settings-btn span { font-size: 22px !important; }
+        #u2-stars { display: flex; align-items: center; gap: 6px; height: 60px; padding: 0 16px 0 8px; border: 4px solid #ffd54f; border-radius: 30px; background: #fff; font: 900 26px 'Rubik', sans-serif; color: #b26a00; cursor: pointer; box-shadow: 0 5px 14px rgba(27,58,107,.25); flex-shrink: 0; }
+        #u2-stars img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+        #category-screen > h3 { display: none; }
+        #fullscreen-btn { z-index: 60; }
+        /* האוסף והפרסים עברו לחלון משלהם */
+        #u2-prizes { position: fixed; inset: 0; z-index: 9000; background: rgba(16,36,74,.62); display: flex; align-items: center; justify-content: center; padding: 16px; }
+        #u2-prizes.hidden { display: none; }
+        #u2-prizes .box { background: #fff; border: 8px solid #ffd54f; border-radius: 34px; padding: 20px 26px; text-align: center; max-width: 620px; width: 100%; max-height: 92vh; overflow: auto; box-sizing: border-box; }
+        #u2-prizes h2 { margin: 0 0 12px; color: var(--u2-ink); font-size: 30px; }
+        #u2-prizes #star-wallet-container { flex-wrap: wrap; }
+        #u2-prizes #collection-strip { flex-wrap: wrap; margin: 14px 0 !important; }
+        #u2-prizes #collection-strip img { width: 58px !important; height: 58px !important; }
+
+        /* 3. רובי */
+        #u2-hero { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; max-width: 1180px; padding: 6px 14px 0; box-sizing: border-box; direction: rtl; }
+        #u2-robi { height: clamp(120px, 23vh, 190px); cursor: pointer; animation: u2bob 3.2s ease-in-out infinite; filter: drop-shadow(0 8px 10px rgba(27,58,107,.25)); flex-shrink: 0; }
+        @keyframes u2bob { 50% { transform: translateY(-7px) rotate(-1.5deg); } }
+        #u2-bubble { background: #fff; border-radius: 26px; padding: 12px 20px; font-weight: 900; font-size: clamp(19px, 3.2vmin, 28px); color: var(--u2-ink); box-shadow: 0 6px 18px rgba(27,58,107,.2); position: relative; cursor: pointer; border: none; font-family: 'Rubik', sans-serif; text-align: right; line-height: 1.25; }
+        #u2-bubble::before { content: ''; position: absolute; right: -14px; top: 50%; margin-top: -11px; border: 11px solid transparent; border-right-width: 0; border-left: 16px solid #fff; }
+        .u2-big { display: flex; align-items: center; gap: 12px; min-height: 92px; padding: 6px 8px 6px 20px; border: 5px solid #fff; border-radius: 28px; font: 900 clamp(18px, 2.9vmin, 25px)/1.15 'Rubik', sans-serif; color: #fff; cursor: pointer; text-align: right; box-shadow: 0 8px 0 rgba(0,0,0,.16), 0 12px 24px rgba(27,58,107,.25); }
+        .u2-big:active { transform: translateY(5px); box-shadow: 0 3px 0 rgba(0,0,0,.16); }
+        .u2-big img { width: 84px; height: 74px; object-fit: cover; border-radius: 20px; }
+        .u2-big small { display: block; font-size: .72em; font-weight: 700; opacity: .95; }
+        #u2-continue { background: linear-gradient(#5ccb5f, #2e9e44); }
+        #u2-surprise { background: linear-gradient(#ff9f43, #ee6c1f); }
+        #u2-continue.hidden { display: none; }
+
+        /* 2. כרטיסים מאוירים */
+        #category-screen .hub-container, #hub-screen .hub-container { max-width: 1180px; width: 100%; gap: 18px; padding: 8px 14px 40px; margin-top: 12px; box-sizing: border-box; }
+        #category-screen .hub-card, #hub-screen .hub-card { width: clamp(150px, 17.2vw, 212px) !important; padding: 0 0 10px !important; background: #fff !important; border: 6px solid #fff !important; border-radius: 30px; box-shadow: 0 8px 0 rgba(27,58,107,.13), 0 14px 26px rgba(27,58,107,.22) !important; justify-content: flex-start; gap: 0; overflow: visible; }
+        #category-screen .hub-card:active, #hub-screen .hub-card:active { transform: translateY(6px) scale(.98); }
+        .hub-card .hub-icon.u2-pic { width: 100%; margin: 0 0 8px; font-size: 0; line-height: 0; }
+        .hub-card .hub-icon.u2-pic img { width: 100%; aspect-ratio: 384/340; object-fit: cover; border-radius: 24px; display: block; }
+        #category-screen .hub-title, #hub-screen .hub-title { font-size: clamp(17px, 2.7vmin, 22px); color: var(--u2-ink) !important; padding: 0 6px; min-height: 1.1em; }
+        .u2-count { font-size: 15px; font-weight: 700; color: #5b7396; margin-top: 3px; }
+        .hub-card .star-badge { display: none !important; }
+        .u2-done { position: absolute; top: -12px; left: -12px; width: 50px; height: 50px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,.25); object-fit: cover; }
+        #hub-screen .top-bar { max-width: 1180px !important; background: none; box-shadow: none; margin: 8px auto 0 !important; padding: 0 14px; box-sizing: border-box; }
+        #hub-screen #cat-title { font-size: clamp(22px, 4.6vmin, 38px) !important; color: var(--u2-ink); background: #fff; padding: 8px 26px; border-radius: 26px; box-shadow: 0 5px 14px rgba(27,58,107,.2); }
+        #hub-screen .exit-btn { min-height: 56px; min-width: 110px; font-size: 20px; border-radius: 22px; }
+        #u2-level-pic { width: min(300px, 46vw); max-height: 26vh; object-fit: cover; border-radius: 30px; border: 7px solid #fff; box-shadow: 0 10px 24px rgba(27,58,107,.28); margin: 6px auto 0; display: block; }
+        #unified-diff-screen .grid-card { width: clamp(120px, 15vw, 170px); }
+        #start-screen h1 { color: var(--u2-ink); text-shadow: 0 3px 0 #fff, 0 0 18px #fff; }
+        #u2-start-robi { height: min(38vh, 330px); margin-top: 7vh; animation: u2bob 3.2s ease-in-out infinite; }
+
+        /* בזמן משחק הנוף רגוע יותר, כדי שהשאלה תבלוט */
+        body:has(#active-game-container:not(.hidden)) #bg-animations { opacity: .6; }
+        body[class*="w-"]:has(#active-game-container:not(.hidden)) { background: #fffdf8 !important; }
+        @media (min-width: 701px) { .wn-tile-side { width: 13vmin; height: 13vmin; } .wn-tile-center { height: 24vmin; } .wn-choice-btn { width: 17vmin; height: 17vmin; } }
+        /* רובי בתוך המשחקים */
+        .solve-gemini-bot svg.solve-gemini-bot-icon { width: 58px; height: 58px; }
+        #feedback-layer .u2-fb { height: clamp(150px, 34vmin, 260px); margin: 0; animation: superPop .5s ease-out forwards; filter: drop-shadow(0 8px 16px rgba(0,0,0,.35)); }
+
+        /* 4. חגיגת ניצחון */
+        #level-complete-overlay { background: rgba(16,36,74,.66) !important; }
+        #level-complete-overlay .modal-box { position: relative; max-width: 640px; border-radius: 40px; padding: 14px 24px 24px; overflow: visible; margin-top: 90px; }
+        #u2-win-robi { height: clamp(150px, 30vh, 230px); margin-top: -120px; animation: u2win 1s ease-in-out infinite alternate; filter: drop-shadow(0 10px 14px rgba(0,0,0,.3)); }
+        @keyframes u2win { from { transform: rotate(-5deg) translateY(0); } to { transform: rotate(5deg) translateY(-12px); } }
+        #level-complete-overlay h2 { margin: 4px 0 0; font-size: clamp(28px, 6vmin, 44px); color: var(--u2-ink); }
+        #level-complete-overlay .stars-container { margin: 6px 0 14px; }
+        #u2-win-next { width: 100%; justify-content: center; background: linear-gradient(#5ccb5f, #2e9e44); }
+        .u2-win-row { display: flex; gap: 12px; margin-top: 16px; }
+        .u2-win-row button { flex: 1; min-height: 64px; border-radius: 24px; border: 4px solid #cfe0f5; background: #f3f8ff; color: var(--u2-ink); font: 900 20px 'Rubik', sans-serif; cursor: pointer; }
+        .progress-dot.fill { background: #ffc107 !important; }
+
+        /* דילוג על ההסבר: במסכי הבית למטה, לא על הכותרת */
+        @media (max-width: 700px) { body.w-home #floating-audio-skip-btn, body.u2-list #floating-audio-skip-btn { top: auto !important; bottom: 12px !important; } }
+        #loader-text { color: var(--u2-ink) !important; text-shadow: 0 0 10px #fff, 0 0 4px #fff; font-weight: 800; }
+        #player-selection-screen h1 { color: var(--u2-ink) !important; text-shadow: 0 2px 0 #fff, 0 0 16px #fff !important; }
+        #player-select-status { background: #fff !important; color: #2e7d32 !important; }
+        #unified-diff-screen .top-bar { background: none; box-shadow: none; max-width: 1180px; }
+        #unified-diff-title { color: var(--u2-ink); }
+        #u2-prizes #star-wallet-display > div:last-child { color: #b26a00 !important; text-shadow: none !important; }
+
+        @media (max-width: 700px) {
+            #u2-top { padding: 58px 10px 0; gap: 7px; }
+            .u2-round, #u2-stars { height: 52px !important; } .u2-round { width: 52px !important; }
+            #u2-stars { font-size: 20px; padding-left: 4px; } #u2-stars img { width: 38px; height: 38px; }
+            #u2-top { justify-content: center; } #u2-top #hub-header { display: none; }
+            #unified-diff-screen .top-bar { padding-top: 56px; }
+            #u2-hero { flex-wrap: wrap; gap: 10px; }
+            #u2-robi { height: 112px; } #u2-bubble { flex: 1 1 55%; }
+            .u2-big { flex: 1 1 40%; min-height: 76px; padding: 4px 10px 4px 4px; gap: 8px; font-size: 17px; } .u2-big img { width: 58px; height: 56px; }
+            #category-screen .hub-container, #hub-screen .hub-container { gap: 14px; padding: 6px 8px 40px; }
+            #category-screen .hub-card, #hub-screen .hub-card { width: calc(50% - 8px) !important; }
+            #hub-screen .top-bar { padding: 52px 10px 0; } #hub-screen .top-bar > div:last-child { display: none; }
+            .solve-gemini-bot svg.solve-gemini-bot-icon { width: 50px; height: 50px; }
+        }
+        @media (max-height: 520px) { #u2-win-robi { height: 110px; margin-top: -60px; } #level-complete-overlay .modal-box { margin-top: 40px; } .solve-gemini-bot svg.solve-gemini-bot-icon { width: 36px; height: 36px; } }
+        body.calm-mode #u2-robi, body.calm-mode #u2-win-robi, body.calm-mode #u2-start-robi { animation: none !important; }
+        @media (prefers-reduced-motion: reduce) { #u2-robi, #u2-win-robi, #u2-start-robi { animation: none !important; } }
+    </style>
+<!-- U2-CSS-END -->
     <div id="active-game-container" class="hidden">
         <div id="active-top-bar" class="top-bar"><button class="exit-btn" onclick="quitActiveGame()">➜ חזור</button><div id="active-progress-container" class="progress-container"></div></div>
         <h2 id="active-game-title" style="margin-bottom: 20px;"></h2>
@@ -3206,7 +3315,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v206</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v207</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -3639,7 +3748,7 @@
                 function updateRing(pct) {
                     let offset = circum - (pct * circum);
                     ring.style.strokeDasharray = circum;
-                    ring.style.strokeDashoffset = Math.max(0, offset);
+                    ring.style.strokeDashoffset = Math.max(0, offset); ring.style.strokeOpacity = pct > 0 ? 1 : 0;
                 }
                 updateRing(0);
 
@@ -4223,7 +4332,7 @@
                         let scMedia = sc.resultVideo ? `<video src="${sc.resultVideo}" autoplay muted loop playsinline style="width:min(70vw,260px);max-height:22vh;object-fit:contain;border-radius:16px;margin:6px auto;display:block;"></video>` : `<span>${scEmoji}</span>`;
                         fl.innerHTML = `${scMedia}<div class="feedback-msg" style="direction:rtl;">${sc.feedbackText || ''}</div>`;
                     } else {
-                        fl.innerHTML = '<span>🥳</span>';
+                        fl.innerHTML = '<img class="u2-fb" src="images/ui/robi_cheer.webp" alt="">';
                     }
                     show('feedback-layer');
                     setTimeout(() => {
@@ -4252,7 +4361,7 @@
                     mistakesInLevel++; playErrorSound(); if(btn) btn.classList.add('dimmed');
                     let hintKey = currentGameMode + '-' + currentDifficulty + '-' + currentStep;
                     if (hintRoundKey === hintKey) { roundErrorCount++; } else { hintRoundKey = hintKey; roundErrorCount = 1; }
-                    let fl = get('feedback-layer'); fl.innerHTML = `<span>🤔</span><div class="feedback-msg">${isScribble ? 'קשקשנו קצת, בוא ננסה שוב' : 'בוא ננסה שוב'}</div>`; show('feedback-layer');
+                    let fl = get('feedback-layer'); fl.innerHTML = `<img class="u2-fb" src="images/ui/robi_think.webp" alt=""><div class="feedback-msg">${isScribble ? 'קשקשנו קצת, בוא ננסה שוב' : 'בוא ננסה שוב'}</div>`; show('feedback-layer');
                     if (!skipErrorAudio) playAudio(isScribble ? 'err2.mp3' : 'err1.mp3');
                     if (roundErrorCount >= 2) showAnswerHint();
                     gameErrorTimeout = setTimeout(() => { try { if (answerRunId !== gameRunId) return; hide('feedback-layer'); if(failCallback) failCallback(); } catch(err) { console.error('failCallback error:', err); } }, 1500);
@@ -6772,7 +6881,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                                         isProcessing = true;
                                         let fl = get('feedback-layer');
                                         let errText = `בוא ננסה שוב, זה לא ${part.text}`;
-                                        fl.innerHTML = `<span>🤔</span><div class="feedback-msg">${errText}</div>`;
+                                        fl.innerHTML = `<img class="u2-fb" src="images/ui/robi_think.webp" alt=""><div class="feedback-msg">${errText}</div>`;
                                         show('feedback-layer');
                                         
                                         speakLetter(errText, 'he');
@@ -6882,7 +6991,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 isProcessing = true;
                 let fl = get('feedback-layer');
                 let errText = `זה ${selectedPart.text}, אנחנו מחפשים את ${part.text}. בוא ננסה שוב!`;
-                fl.innerHTML = `<span>🤔</span><div class="feedback-msg">${errText}</div>`;
+                fl.innerHTML = `<img class="u2-fb" src="images/ui/robi_think.webp" alt=""><div class="feedback-msg">${errText}</div>`;
                 show('feedback-layer');
                 
                 speakLetter(errText, 'he');
@@ -7230,7 +7339,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 isProcessing = true;
                 let fl = get('feedback-layer');
                 let errText = `בוא ננסה שוב, זה לא מתאים לחוק`;
-                fl.innerHTML = `<span>🤔</span><div class="feedback-msg">${errText}</div>`;
+                fl.innerHTML = `<img class="u2-fb" src="images/ui/robi_think.webp" alt=""><div class="feedback-msg">${errText}</div>`;
                 show('feedback-layer');
                 
                 speakLetter(errText, 'he');
@@ -9852,27 +9961,27 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             if (lang === 'he' && text) {
                 // Apply masculine vocalization (Nikkud) overrides to force correct pronunciation for a boy (Roy)
                 const vocalizations = [
-                    { pattern: /\bלך\b/g, replacement: 'לְךָ' },
-                    { pattern: /\bתורך\b/g, replacement: 'תּוֹרְךָ' },
-                    { pattern: /\bשלך\b/g, replacement: 'שֶׁלְּךָ' },
-                    { pattern: /\bרוצה\b/g, replacement: 'רוֹצֶה' },
-                    { pattern: /\bעושה\b/g, replacement: 'עוֹשֶׂה' },
-                    { pattern: /\bכל הכבוד\b/g, replacement: 'כָּל הַכָּבוֹד' },
-                    { pattern: /\bבחר\b/g, replacement: 'בְּחַר' },
-                    { pattern: /\bגרור\b/g, replacement: 'גְּרוֹר' },
-                    { pattern: /\bשחרר\b/g, replacement: 'שַׁחְרֵר' },
-                    { pattern: /\bהבט\b/g, replacement: 'הַבֵּט' },
-                    { pattern: /\bלחץ\b/g, replacement: 'לְחַץ' },
-                    { pattern: /\bנסה\b/g, replacement: 'נַסֵּה' },
-                    { pattern: /\bמגיע\b/g, replacement: 'מַגִּיעַ' },
-                    { pattern: /\bמצאת\b/g, replacement: 'מָצָאתָ' },
-                    { pattern: /\bהצלחת\b/g, replacement: 'הִצְלַחְתָּ' },
-                    { pattern: /\bקיבלת\b/g, replacement: 'קִבַּלְתָּ' },
-                    { pattern: /\bזכית\b/g, replacement: 'זָכִיתָ' },
-                    { pattern: /\bהגעת\b/g, replacement: 'הִגַּעְתָּ' },
-                    { pattern: /\bבנית\b/g, replacement: 'בָּנִיתָ' },
-                    { pattern: /\bניצחת\b/g, replacement: 'נִצַּחְתָּ' },
-                    { pattern: /\bחילצת\b/g, replacement: 'חִלַּצְתָּ' }
+                    { pattern: /(?<![א-ת])לך(?![א-ת])/g, replacement: 'לְךָ' },
+                    { pattern: /(?<![א-ת])תורך(?![א-ת])/g, replacement: 'תּוֹרְךָ' },
+                    { pattern: /(?<![א-ת])שלך(?![א-ת])/g, replacement: 'שֶׁלְּךָ' },
+                    { pattern: /(?<![א-ת])רוצה(?![א-ת])/g, replacement: 'רוֹצֶה' },
+                    { pattern: /(?<![א-ת])עושה(?![א-ת])/g, replacement: 'עוֹשֶׂה' },
+                    { pattern: /(?<![א-ת])כל הכבוד(?![א-ת])/g, replacement: 'כׇּל הַכָּבוֹד' },
+                    { pattern: /(?<![א-ת])בחר(?![א-ת])/g, replacement: 'בְּחַר' },
+                    { pattern: /(?<![א-ת])גרור(?![א-ת])/g, replacement: 'גְּרוֹר' },
+                    { pattern: /(?<![א-ת])שחרר(?![א-ת])/g, replacement: 'שַׁחְרֵר' },
+                    { pattern: /(?<![א-ת])הבט(?![א-ת])/g, replacement: 'הַבֵּט' },
+                    { pattern: /(?<![א-ת])(?<!מי )לחץ(?![א-ת])/g, replacement: 'לְחַץ' },
+                    { pattern: /(?<![א-ת])נסה(?![א-ת])/g, replacement: 'נַסֵּה' },
+                    { pattern: /(?<![א-ת])מגיע(?![א-ת])/g, replacement: 'מַגִּיעַ' },
+                    { pattern: /(?<![א-ת])מצאת(?![א-ת])/g, replacement: 'מָצָאתָ' },
+                    { pattern: /(?<![א-ת])הצלחת(?![א-ת])/g, replacement: 'הִצְלַחְתָּ' },
+                    { pattern: /(?<![א-ת])קיבלת(?![א-ת])/g, replacement: 'קִבַּלְתָּ' },
+                    { pattern: /(?<![א-ת])זכית(?![א-ת])/g, replacement: 'זָכִיתָ' },
+                    { pattern: /(?<![א-ת])הגעת(?![א-ת])/g, replacement: 'הִגַּעְתָּ' },
+                    { pattern: /(?<![א-ת])בנית(?![א-ת])/g, replacement: 'בָּנִיתָ' },
+                    { pattern: /(?<![א-ת])ניצחת(?![א-ת])/g, replacement: 'נִצַּחְתָּ' },
+                    { pattern: /(?<![א-ת])חילצת(?![א-ת])/g, replacement: 'חִלַּצְתָּ' }
                 ];
                 vocalizations.forEach(v => {
                     text = text.replace(v.pattern, v.replacement);
@@ -17630,7 +17739,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     // Show floating praise animation
                     let fl = get('feedback-layer');
                     if (fl) {
-                        fl.innerHTML = '<span>🥳</span>';
+                        fl.innerHTML = '<img class="u2-fb" src="images/ui/robi_cheer.webp" alt="">';
                         show('feedback-layer');
                     }
                     
@@ -18629,15 +18738,15 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     prompt: "אנחנו רוצים לעבור את גשר העץ הרעוע, אבל יש עליו אבנים מתגלגלות. מה יעזור לנו לחצות אותו בבטחה?",
                     clues: [
                         { x: 49, y: 35, revealedText: "רמז 1: יש סכנה של נפילת אבנים קטנות וקשות מלמעלה על הראש 🪨" },
-                        { x: 12, y: 37, revealedText: "רמז 2: קדת בטיחות מיועדת להגן על הראש מפני מכות ועצמים נופלים 🪖" }
+                        { x: 12, y: 37, revealedText: "רמז 2: קסדת בטיחות מיועדת להגן על הראש מפני מכות ועצמים נופלים 🪖" }
                     ],
                     choices: [
                         {
-                            label: "קדת בטיחות",
+                            label: "קסדת בטיחות",
                             img: "images/genius/gen_decisions/helmet.webp",
                             tier: "best",
                             outcomeScene: "images/genius/gen_decisions/helmet_bridge.webp",
-                            feedbackText: "מעולה! חבישת קדת בטיחות תשמור על הראש שלנו מוגן מפני אבנים קטנות שעלולות ליפול!"
+                            feedbackText: "מעולה! חבישת קסדת בטיחות תשמור על הראש שלנו מוגן מפני אבנים קטנות שעלולות ליפול!"
                         },
                         {
                             label: "משקפי שמש",
@@ -18648,7 +18757,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     ],
                     justifications: [
-                        { icon: "🪖", text: "הקדה סופגת את המכה של אבנים קטנות ושומרת על בטיחות הילד.", correct: true },
+                        { icon: "🪖", text: "הקסדה סופגת את המכה של אבנים קטנות ושומרת על בטיחות הילד.", correct: true },
                         { icon: "🕶️", text: "משקפיים מגנים על העיניים מסינוור, לא על הגולגולת מפגיעה פיזית.", correct: false }
                     ]
                 }
@@ -20458,5 +20567,112 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         }
 
     </script>
+<!-- U2-JS-START -->
+    <div id="u2-prizes" class="hidden" onclick="if(event.target===this)u2.prizes(false)"><div class="box"><h2>הפרסים והאוסף שלי</h2><div id="u2-prizes-in"></div><button class="u2-big" style="background:linear-gradient(#5ccb5f,#2e9e44);margin:10px auto 0;min-height:64px;padding:6px 40px;" onclick="u2.prizes(false)">חזרה</button></div></div>
+    <script>
+    (function () {
+        const PIC = id => 'images/ui/' + id + '.webp', store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+        const CAT_PIC = { train: 'cat_train', lang: 'cat_lang', think: 'cat_think', emotion: 'cat_emotion', numbers: 'cat_numbers', world: 'cat_world', create: 'cat_create', action: 'cat_action', success: 'cat_success', problem: 'cat_problem', solve: 'cat_solve', gemini_solve: 'cat_gemini', genius_solve: 'cat_genius', canvas_solve: 'cat_canvas', story_solve: 'cat_story' };
+        const CAT_WORLD = { lang: 'class', numbers: 'class', think: 'class', world: 'meadow', emotion: 'meadow', story_solve: 'meadow', problem: 'lab', solve: 'lab', gemini_solve: 'lab', genius_solve: 'lab', canvas_solve: 'lab', create: 'play', action: 'play', success: 'play' };
+        const COOP = ['numwar', 'towertalk', 'cooppuzzle', 'coopmemory', 'tidyup']; // צריך שני שחקנים: לא בהפתעה
+        const START_ID = { openFacesLangScreen: 'faces', openMgGame: 'mgamish', openFirstLetterLangScreen: 'firstletter', openMissingLangScreen: 'missing' };
+        const el = (h) => { const d = D.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; };
+        const cards = {}; let order = [], curCat = null, busy = false;
+        const u2 = window.u2 = {};
+
+        // ----- כרטיסי המשחקים: ציור לכל משחק -----
+        const paint = (card, pic) => { const ic = card.querySelector('.hub-icon'); if (!ic) return; const old = ic.innerHTML; const im = new Image(); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.onerror = () => { ic.classList.remove('u2-pic'); ic.innerHTML = old; }; im.src = PIC(pic); ic.innerHTML = ''; ic.classList.add('u2-pic'); ic.appendChild(im); };
+        D.querySelectorAll('#hub-screen .hub-card').forEach(c => {
+            const o = c.getAttribute('onclick') || '', m = /openDifficultyScreen\('([^']+)'/.exec(o), fn = (/^(\w+)/.exec(o) || [])[1], id = m ? m[1] : (START_ID[fn] || fn);
+            const g = cards[id] = { id, card: c, pic: m ? id : fn, cats: (c.dataset.cat || '').split(' '), title: (c.querySelector('.hub-title') || {}).textContent || '' };
+            order.push(id); paint(c, g.pic);
+            c.addEventListener('click', () => { store('u2LastGame', id); store('u2LastCat', curCat || g.cats[0]); }, true);
+        });
+        const usable = id => !cards[id].card.classList.contains('hidden');
+        const inCat = cat => order.filter(id => cards[id].cats.includes(cat) && usable(id));
+        const done = id => typeof awardedStars !== 'undefined' && awardedStars && Object.keys(awardedStars).some(k => k.startsWith(id + '-'));
+        const countText = (cat, n) => cat === 'story_solve' ? 'סיפור הרפתקה' : (n === 1 ? 'משחק אחד' : n + ' משחקים');
+
+        // ----- מסך הבית -----
+        D.querySelectorAll('#category-grid-container .hub-card').forEach(c => {
+            const m = /openCategory\('([^']+)'/.exec(c.getAttribute('onclick') || ''), id = m ? m[1] : 'train';
+            c.dataset.u2cat = id; paint(c, CAT_PIC[id]);
+            const t = c.querySelector('.hub-title'); let s = t.nextElementSibling; if (s) { s.removeAttribute('style'); s.className = 'u2-count'; }
+        });
+        if (typeof WORLD_MAP_ISLANDS !== 'undefined') WORLD_MAP_ISLANDS.forEach(w => { if (w.id !== 'train') w.count = countText(w.id, inCat(w.id).length); });
+        const cs = get('category-screen'), wallet = get('star-wallet-container'), top = el('<div id="u2-top"></div>');
+        const starBtn = el('<button id="u2-stars" aria-label="הפרסים והאוסף שלי" onclick="u2.prizes(true)"><img src="' + PIC('btn_star') + '" alt=""><span id="u2-star-num">0</span></button>');
+        const rb = (id, label, pic) => { const b = get(id); b.className = 'u2-round'; b.removeAttribute('style'); b.innerHTML = '<img src="' + PIC(pic) + '" alt="">'; return b; };
+        const shelf = rb('toy-shelf-btn', '', 'btn_shelf'), map = rb('toggle-view-btn', '', 'btn_map');
+        [get('hub-header'), starBtn, shelf, map, get('parent-settings-btn')].forEach(x => top.appendChild(x));
+        cs.insertBefore(top, cs.firstChild);
+        const inner = get('u2-prizes-in'); inner.appendChild(wallet); inner.appendChild(get('collection-strip'));
+        const hero = el('<div id="u2-hero"><img id="u2-robi" src="' + PIC('robi_wave') + '" alt="רובי"><button id="u2-bubble"></button><button id="u2-continue" class="u2-big hidden"><img alt=""><span>להמשיך לשחק<small></small></span></button><button id="u2-surprise" class="u2-big"><img src="' + PIC('btn_surprise') + '" alt=""><span>הפתיעו אותי!</span></button></div>');
+        cs.insertBefore(hero, get('category-grid-container'));
+        const LINE = 'מה נשחק היום?';
+        get('u2-robi').onclick = get('u2-bubble').onclick = () => { get('u2-robi').src = PIC('robi_cheer'); setTimeout(() => { get('u2-robi').src = PIC('robi_wave'); }, 1600); speakLetter(LINE, 'he'); };
+        const open = (id, cat) => { const g = cards[id]; if (!g) return; const w = CAT_NAME[cat]; if (w !== undefined) openCategory(cat, w); g.card.click(); };
+        const CAT_NAME = {}; D.querySelectorAll('#category-grid-container .hub-card').forEach(c => { const m = /openCategory\('([^']+)','([^']+)'/.exec(c.getAttribute('onclick') || ''); if (m) CAT_NAME[m[1]] = m[2]; });
+        get('u2-continue').onclick = () => { const id = store('u2LastGame'); if (cards[id]) open(id, store('u2LastCat') || cards[id].cats[0]); };
+        get('u2-surprise').onclick = () => { const last = store('u2LastGame'); let p = order.filter(id => usable(id) && !COOP.includes(id) && id !== last); const fresh = p.filter(id => !done(id)); if (fresh.length) p = fresh; const id = p[Math.floor(Math.random() * p.length)]; open(id, cards[id].cats[0]); };
+        u2.prizes = on => { playClickSound(); if (on) updateWalletDisplay(); get('u2-prizes').classList.toggle('hidden', !on); };
+
+        u2.refresh = () => {
+            const nm = (typeof currentPlayerName !== 'undefined' && currentPlayerName) || 'רועי';
+            get('u2-bubble').textContent = 'שלום ' + nm + '! ' + LINE;
+            try { const i = getTotalDisplay(); get('u2-star-num').textContent = i.full + (i.hasThreeQuarters ? .75 : i.hasHalf ? .5 : i.hasQuarter ? .25 : 0); } catch (e) {}
+            const id = store('u2LastGame'), b = get('u2-continue');
+            if (cards[id] && usable(id)) { b.querySelector('img').src = PIC(cards[id].pic); b.querySelector('small').textContent = cards[id].title; b.classList.remove('hidden'); } else b.classList.add('hidden');
+            order.forEach(id => { const c = cards[id].card, has = c.querySelector('.u2-done'); if (done(id) && !has) c.appendChild(el('<img class="u2-done" src="' + PIC('btn_star') + '" alt="כבר ניצחתי">')); else if (!done(id) && has) has.remove(); });
+            D.querySelectorAll('[data-u2cat]').forEach(c => { const k = c.dataset.u2cat; if (k === 'train') return; const l = inCat(k), n = l.filter(done).length; c.querySelector('.u2-count').textContent = countText(k, l.length) + (n ? ' · ' + n + ' ⭐' : ''); });
+        };
+
+        // ----- רקע מצויר לכל עולם -----
+        const _bg = setAppBackground;
+        setAppBackground = function (theme) {
+            _bg(theme);
+            const g = cards[theme], cat = theme === 'hub' ? null : (g ? (g.cats.includes(curCat) ? curCat : g.cats[0]) : null);
+            D.body.classList.add('w-' + (theme === 'hub' ? 'home' : (CAT_WORLD[cat] || 'play')));
+            u2.refresh();
+        };
+        const _oc = openCategory;
+        openCategory = function (id, name) { curCat = id; _oc(id, name); D.body.classList.remove('w-home'); D.body.classList.add('w-' + (CAT_WORLD[id] || 'home'), 'u2-list'); window.scrollTo(0, 0); };
+        const _bh = backToHub; backToHub = function () { _bh(); if (curCat) { D.body.classList.remove('w-home'); D.body.classList.add('w-' + CAT_WORLD[curCat], 'u2-list'); } };
+        const _uw = updateWalletDisplay; updateWalletDisplay = function () { const r = _uw.apply(this, arguments); u2.refresh(); return r; };
+        // תמונת המשחק במסך הרמות
+        const lp = el('<img id="u2-level-pic" alt="">'); const ds = get('unified-diff-screen'); ds.insertBefore(lp, ds.querySelector('.grid-container'));
+        const _od = openDifficultyScreen; openDifficultyScreen = function (id) { if (cards[id]) { lp.src = PIC(cards[id].pic); lp.style.display = ''; } else lp.style.display = 'none'; return _od.apply(this, arguments); };
+        // מסך פתיחה
+        const ss = get('start-screen'), rocket = ss.querySelector('div'); if (rocket && /🚀/.test(rocket.textContent)) rocket.replaceWith(el('<img id="u2-start-robi" src="' + PIC('robi_wave') + '" alt="רובי">'));
+
+        // ----- חגיגת ניצחון -----
+        const ov = get('level-complete-overlay'), box = ov.querySelector('.modal-box');
+        box.insertBefore(el('<img id="u2-win-robi" src="' + PIC('robi_dance') + '" alt="">'), box.firstChild);
+        box.querySelector('.action-btn').replaceWith(el('<button id="u2-win-next" class="u2-big"><span></span><img alt=""></button>'));
+        box.appendChild(el('<div class="u2-win-row"><button id="u2-again">שוב אותו משחק</button><button id="u2-home">למסך הבית</button></div>'));
+        const nextLevel = () => { const b = get('lvl-' + (currentDifficulty + 1) + '-btn'); return !!(b && b.style.display !== 'none'); };
+        const nextGame = () => { const cat = curCat && CAT_NAME[curCat] ? curCat : null, g = cards[currentGameMode]; const l = inCat(cat && g && g.cats.includes(cat) ? cat : (g ? g.cats[0] : 'think')), i = l.indexOf(currentGameMode); return l.length > 1 ? l[(i + 1) % l.length] : order.filter(usable)[(order.filter(usable).indexOf(currentGameMode) + 1) % order.filter(usable).length]; };
+        const train = () => typeof isTrainRouteMode !== 'undefined' && isTrainRouteMode;
+        let plan = null;
+        const leave = () => { if (levelCompleteAutoTimeout) { clearTimeout(levelCompleteAutoTimeout); levelCompleteAutoTimeout = null; } };
+        const onWin = () => {
+            const next = ov.querySelector('#u2-win-next'), im = next.querySelector('img'), tx = next.querySelector('span');
+            if (train()) { plan = closeLevelComplete; tx.textContent = 'לתחנה הבאה'; im.src = PIC('cat_train'); }
+            else if (nextLevel()) { plan = closeLevelComplete; tx.textContent = 'לרמה הבאה'; im.src = PIC((cards[currentGameMode] || {}).pic || 'btn_star'); }
+            else { const id = nextGame(); leave(); plan = () => { leave(); const c = cards[id].cats.includes(curCat) ? curCat : cards[id].cats[0]; quitActiveGame(); open(id, c); }; tx.innerHTML = 'למשחק הבא<small>' + cards[id].title + '</small>'; im.src = PIC(cards[id].pic); }
+            // לרמה או לתחנה הבאה ממשיכים לבד אחרי 10 שניות, כדי שילד לא ייתקע; למשחק אחר רק בלחיצה
+            if (plan === closeLevelComplete) { leave(); levelCompleteAutoTimeout = setTimeout(closeLevelComplete, 10000); }
+            get('u2-again').style.display = get('u2-home').style.display = train() ? 'none' : '';
+            const calm = D.body.classList.contains('calm-mode') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+            if (!calm && typeof confetti === 'function') [0, 500, 1000].forEach((t, i) => setTimeout(() => { if (ov.classList.contains('hidden')) return; try { confetti({ particleCount: 90, spread: 80, angle: i % 2 ? 120 : 60, origin: { x: i % 2 ? 1 : 0, y: .7 }, zIndex: 10000 }); } catch (e) {} }, t));
+        };
+        new MutationObserver(() => { const v = !ov.classList.contains('hidden'); if (v && !busy) { busy = true; setTimeout(onWin, 0); } else if (!v) busy = false; }).observe(ov, { attributes: true, attributeFilter: ['class'] });
+        get('u2-win-next').onclick = () => { if (plan) plan(); else closeLevelComplete(); };
+        get('u2-again').onclick = () => { leave(); const m = currentGameMode, d = currentDifficulty; if (['faces', 'mgamish', 'firstletter', 'missing'].includes(m)) { quitActiveGame(); if (cards[m]) cards[m].card.click(); } else { setAppBackground(m); startGameEngine(d); } };
+        get('u2-home').onclick = () => { leave(); quitActiveGame(); curCat = null; backToCategories(); };
+        u2.refresh(); if (/bg-hub|^$/.test(D.body.className) || !/bg-/.test(D.body.className)) D.body.classList.add('w-home');
+    })();
+    </script>
+<!-- U2-JS-END -->
 </body>
 </html>

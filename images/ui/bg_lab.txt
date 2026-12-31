@@ -1,0 +1,5 @@
+file: bg_lab.webp
+tool: ChatGPT
+date: 2026-12-31
+sheet: B4
+prompt: Generate an image, landscape 3:2 (1536x1024). A soft bright 3D cartoon background for children's puzzle games: a friendly inventor's space laboratory with planets, a small rocket, gears, flasks and a telescope only along the left and right edges and the bottom. The whole middle and top must stay calm, light lavender-blue and almost empty, because buttons are placed there. Soft light, low contrast. No people, no text, no letters.

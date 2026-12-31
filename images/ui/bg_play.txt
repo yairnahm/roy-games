@@ -1,0 +1,5 @@
+file: bg_play.webp
+tool: ChatGPT
+date: 2026-12-31
+sheet: B5
+prompt: Generate an image, landscape 3:2 (1536x1024). A soft bright 3D cartoon background for children's play games: a cheerful playground at sunset with a slide, swings, balloons, balls and tents only along the left and right edges and the bottom. The whole middle and top must stay calm, light peach-pink and almost empty, because buttons are placed there. Soft light, low contrast. No people, no text, no letters.

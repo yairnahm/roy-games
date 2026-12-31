@@ -1,0 +1,5 @@
+file: bg_meadow.webp
+tool: ChatGPT
+date: 2026-12-31
+sheet: B3
+prompt: Generate an image, landscape 3:2 (1536x1024). A soft bright 3D cartoon background for children's nature games: a sunny green forest meadow with trees, flowers, mushrooms, a small stream and friendly small animals only along the left and right edges and the bottom. The whole middle and top must stay calm, light and almost empty (soft pale green and sky), because buttons are placed there. Soft light, low contrast. No people, no text, no letters.
