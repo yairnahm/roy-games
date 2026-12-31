@@ -1,0 +1,5 @@
+Image file: car.webp
+Created: 2026-12-31 with ChatGPT
+Cropped from a 3x2 picture sheet, cell: row 2, middle
+Prompt:
+Generate a new image, wide landscape 3:2: a picture sheet with exactly 6 equal SQUARE panels, 3 columns and 2 rows, filling the whole image edge to edge with no gaps and no borders. Every panel has a plain pure white background and ONE big centered subject, shown whole, realistic colors, nothing silly, same bright friendly 3D cartoon style, no text, no letters. Row 1: a small blue bird flying with open wings; an orange goldfish; a grey elephant. Row 2: a round red alarm clock; a red family car from the side; a red apple with a green leaf.

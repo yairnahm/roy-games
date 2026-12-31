@@ -1,0 +1,4 @@
+Image file: gen_decisions1.webp
+Created: 2026-12-31 with ChatGPT
+Prompt:
+Generate a new image, wide landscape 3:2. Same style and same boy, no text and no letters. Scene, view from above at an angle: the boy stands on the far left at a crossroads, and THREE clearly separated paths lead from him to a cozy house on the far right. The UPPER path is blocked by a burning campfire with flames. The MIDDLE path is open, smooth and safe, with flowers along its sides. The LOWER path is blocked by a closed iron gate with a big padlock. The three paths are wide, sand-colored and very easy to tell apart on the green grass. Keep everything important inside the middle 75% of the height.

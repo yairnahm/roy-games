@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2026-12-30-v205-key-drag-old-webview -->
+<!DOCTYPE html><!-- build: 2026-12-31-v206-thinking-games-art -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -3111,6 +3111,7 @@
         #key-roy, #key-helper { mix-blend-mode: multiply; }
         #solve-drop-zone { flex-shrink: 0; }
         #solve-scene-area img, #solve-scene-area video { height: auto; max-height: 32vh !important; min-height: 20vh; }
+        @media (orientation: landscape) { #solve-scene-area img { max-height: 27vh !important; } }
         #story-game-container .top-bar { position: absolute; top: 6px; inset-inline-start: 8px; width: auto !important; margin: 0 !important; z-index: 5; }
         #story-game-container { padding-top: 62px !important; }
         #story-bot-bubble .solve-gemini-bot-icon { font-size: 34px; }
@@ -3205,7 +3206,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v205</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v206</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -5908,81 +5909,81 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             {
                 bgImg: 'images/context/sky_bg.webp',
                 t: { top: '30%', left: '50%' },
-                c: { q: 'bird', img: 'images/firstletter/bird.jpg', desc: 'ציפור' },
+                c: { q: 'bird', img: 'images/context/objects/bird.webp', desc: 'ציפור' },
                 w: [
-                    { q: 'fish', img: 'images/firstletter/fish.jpg', desc: 'דג' },
-                    { q: 'elephant', img: 'images/firstletter/elephant.jpg', desc: 'פיל' },
-                    { q: 'clock', img: 'images/firstletter/clock.jpg', desc: 'שעון' }
+                    { q: 'fish', img: 'images/context/objects/fish.webp', desc: 'דג' },
+                    { q: 'elephant', img: 'images/context/objects/elephant.webp', desc: 'פיל' },
+                    { q: 'clock', img: 'images/context/objects/clock.webp', desc: 'שעון' }
                 ]
             },
             {
                 bgImg: 'images/context/sea_bg.webp',
                 t: { top: '60%', left: '40%' },
-                c: { q: 'fish', img: 'images/firstletter/fish.jpg', desc: 'דג' },
+                c: { q: 'fish', img: 'images/context/objects/fish.webp', desc: 'דג' },
                 w: [
-                    { q: 'elephant', img: 'images/firstletter/elephant.jpg', desc: 'פיל' },
-                    { q: 'car', img: 'images/firstletter/car.jpg', desc: 'מכונית' },
-                    { q: 'bird', img: 'images/firstletter/bird.jpg', desc: 'ציפור' }
+                    { q: 'elephant', img: 'images/context/objects/elephant.webp', desc: 'פיל' },
+                    { q: 'car', img: 'images/context/objects/car.webp', desc: 'מכונית' },
+                    { q: 'bird', img: 'images/context/objects/bird.webp', desc: 'ציפור' }
                 ]
             },
             {
                 bgImg: 'images/context/forest_bg.webp',
                 t: { top: '40%', left: '60%' },
-                c: { q: 'apple', img: 'images/firstletter/apple.jpg', desc: 'תפוח' },
+                c: { q: 'apple', img: 'images/context/objects/apple.webp', desc: 'תפוח' },
                 w: [
-                    { q: 'train', img: 'images/firstletter/train.jpg', desc: 'רכבת' },
-                    { q: 'computer', img: 'images/firstletter/computer.jpg', desc: 'מחשב' },
-                    { q: 'clock', img: 'images/firstletter/clock.jpg', desc: 'שעון' }
+                    { q: 'train', img: 'images/context/objects/train.webp', desc: 'רכבת' },
+                    { q: 'computer', img: 'images/context/objects/computer.webp', desc: 'מחשב' },
+                    { q: 'clock', img: 'images/context/objects/clock.webp', desc: 'שעון' }
                 ]
             },
             {
                 bgImg: 'images/context/road_bg.webp',
                 t: { top: '50%', left: '50%' },
-                c: { q: 'car', img: 'images/firstletter/car.jpg', desc: 'מכונית' },
+                c: { q: 'car', img: 'images/context/objects/car.webp', desc: 'מכונית' },
                 w: [
-                    { q: 'flower', img: 'images/firstletter/flower.jpg', desc: 'פרח' },
-                    { q: 'dog', img: 'images/habitat/dog.png', desc: 'כלב' },
-                    { q: 'cat', img: 'images/firstletter/cat.jpg', desc: 'חתול' }
+                    { q: 'flower', img: 'images/context/objects/flower.webp', desc: 'פרח' },
+                    { q: 'dog', img: 'images/context/objects/dog.webp', desc: 'כלב' },
+                    { q: 'cat', img: 'images/context/objects/cat.webp', desc: 'חתול' }
                 ]
             },
             {
                 bgImg: 'images/context/space_bg.webp',
                 t: { top: '30%', left: '70%' },
-                c: { q: 'star', img: 'images/firstletter/star.jpg', desc: 'כוכב' },
+                c: { q: 'star', img: 'images/context/objects/star.webp', desc: 'כוכב' },
                 w: [
-                    { q: 'fish', img: 'images/firstletter/fish.jpg', desc: 'דג' },
-                    { q: 'house', img: 'images/firstletter/house.jpg', desc: 'בית' },
-                    { q: 'carrot', img: 'images/firstletter/carrot.jpg', desc: 'גזר' }
+                    { q: 'fish', img: 'images/context/objects/fish.webp', desc: 'דג' },
+                    { q: 'house', img: 'images/context/objects/house.webp', desc: 'בית' },
+                    { q: 'carrot', img: 'images/context/objects/carrot.webp', desc: 'גזר' }
                 ]
             },
             {
                 bgImg: 'images/context/bedroom_bg.webp',
                 t: { top: '50%', left: '50%' },
-                c: { q: 'cat', img: 'images/firstletter/cat.jpg', desc: 'חתול' },
+                c: { q: 'cat', img: 'images/context/objects/cat.webp', desc: 'חתול' },
                 w: [
-                    { q: 'car', img: 'images/firstletter/car.jpg', desc: 'מכונית' },
-                    { q: 'train', img: 'images/firstletter/train.jpg', desc: 'רכבת' },
-                    { q: 'elephant', img: 'images/firstletter/elephant.jpg', desc: 'פיל' }
+                    { q: 'car', img: 'images/context/objects/car.webp', desc: 'מכונית' },
+                    { q: 'train', img: 'images/context/objects/train.webp', desc: 'רכבת' },
+                    { q: 'elephant', img: 'images/context/objects/elephant.webp', desc: 'פיל' }
                 ]
             },
             {
                 bgImg: 'images/context/kitchen_bg.webp',
                 t: { top: '50%', left: '50%' },
-                c: { q: 'cup', img: 'images/firstletter/cup.jpg', desc: 'כוס' },
+                c: { q: 'cup', img: 'images/context/objects/cup.webp', desc: 'כוס' },
                 w: [
-                    { q: 'door', img: 'images/firstletter/door.jpg', desc: 'דלת' },
-                    { q: 'car', img: 'images/firstletter/car.jpg', desc: 'מכונית' },
-                    { q: 'elephant', img: 'images/firstletter/elephant.jpg', desc: 'פיל' }
+                    { q: 'door', img: 'images/context/objects/door.webp', desc: 'דלת' },
+                    { q: 'car', img: 'images/context/objects/car.webp', desc: 'מכונית' },
+                    { q: 'elephant', img: 'images/context/objects/elephant.webp', desc: 'פיל' }
                 ]
             },
             {
                 bgImg: 'images/context/farm_bg.webp',
                 t: { top: '60%', left: '30%' },
-                c: { q: 'horse', img: 'images/firstletter/horse.jpg', desc: 'סוס' },
+                c: { q: 'horse', img: 'images/context/objects/horse.webp', desc: 'סוס' },
                 w: [
-                    { q: 'computer', img: 'images/firstletter/computer.jpg', desc: 'מחשב' },
-                    { q: 'train', img: 'images/firstletter/train.jpg', desc: 'רכבת' },
-                    { q: 'phone', img: 'images/firstletter/phone.jpg', desc: 'טלפון' }
+                    { q: 'computer', img: 'images/context/objects/computer.webp', desc: 'מחשב' },
+                    { q: 'train', img: 'images/context/objects/train.webp', desc: 'רכבת' },
+                    { q: 'phone', img: 'images/context/objects/phone.webp', desc: 'טלפון' }
                 ]
             },
             {
@@ -5990,9 +5991,9 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 t: { top: '60%', left: '40%' },
                 c: { q: 'toothbrush', img: 'images/context/toothbrush.webp', desc: 'מברשת שיניים' },
                 w: [
-                    { q: 'car', img: 'images/firstletter/car.jpg', desc: 'מכונית' },
-                    { q: 'apple', img: 'images/firstletter/apple.jpg', desc: 'תפוח' },
-                    { q: 'dog', img: 'images/habitat/dog.png', desc: 'כלב' }
+                    { q: 'car', img: 'images/context/objects/car.webp', desc: 'מכונית' },
+                    { q: 'apple', img: 'images/context/objects/apple.webp', desc: 'תפוח' },
+                    { q: 'dog', img: 'images/context/objects/dog.webp', desc: 'כלב' }
                 ]
             },
             {
@@ -6000,9 +6001,9 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 t: { top: '50%', left: '50%' },
                 c: { q: 'ruler', img: 'images/context/ruler.webp', desc: 'סרגל' },
                 w: [
-                    { q: 'car', img: 'images/firstletter/car.jpg', desc: 'מכונית' },
-                    { q: 'elephant', img: 'images/firstletter/elephant.jpg', desc: 'פיל' },
-                    { q: 'apple', img: 'images/firstletter/apple.jpg', desc: 'תפוח' }
+                    { q: 'car', img: 'images/context/objects/car.webp', desc: 'מכונית' },
+                    { q: 'elephant', img: 'images/context/objects/elephant.webp', desc: 'פיל' },
+                    { q: 'apple', img: 'images/context/objects/apple.webp', desc: 'תפוח' }
                 ]
             }
         ];
@@ -6059,16 +6060,18 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         // 11. איזה חלק חסר? 
         // ==========================================
         const vpData = [
-            { img: 'images/vparts/vp1.jpg', cx: 20, cy: 75, cw: 25, ch: 25 },
-            { img: 'images/vparts/vp2.jpg', cx: 80, cy: 60, cw: 20, ch: 20 },
-            { img: 'images/vparts/vp3.jpg', cx: 25, cy: 50, cw: 20, ch: 20 },
-            { img: 'images/vparts/vp4.jpg', cx: 80, cy: 70, cw: 20, ch: 20 },
-            { img: 'images/vparts/vp5.jpg', cx: 50, cy: 80, cw: 20, ch: 20 },
-            { img: 'images/vparts/vp6.jpg', cx: 50, cy: 50, cw: 20, ch: 20 },
-            { img: 'images/vparts/vp7.jpg', cx: 20, cy: 40, cw: 25, ch: 25 },
-            { img: 'images/vparts/vp8.jpg', cx: 80, cy: 80, cw: 20, ch: 20 },
-            { img: 'images/vparts/vp9.jpg', cx: 50, cy: 30, cw: 20, ch: 20 },
-            { img: 'images/vparts/vp10.jpg', cx: 30, cy: 60, cw: 20, ch: 20 }
+            { img: 'images/vparts/firetruck.webp', cx: 38.5, cy: 78, cw: 18, ch: 32 },
+            { img: 'images/vparts/bus.webp', cx: 66, cy: 50, cw: 18, ch: 32 },
+            { img: 'images/vparts/tractor.webp', cx: 65, cy: 67.5, cw: 24, ch: 42.6 },
+            { img: 'images/vparts/airplane.webp', cx: 70.5, cy: 29, cw: 20, ch: 35.5 },
+            { img: 'images/vparts/helicopter.webp', cx: 72, cy: 42.5, cw: 18, ch: 32 },
+            { img: 'images/vparts/train.webp', cx: 39.5, cy: 23, cw: 18, ch: 32 },
+            { img: 'images/vparts/excavator.webp', cx: 67.7, cy: 57, cw: 20, ch: 35.5 },
+            { img: 'images/vparts/bicycle.webp', cx: 68.5, cy: 34, cw: 18, ch: 32 },
+            { img: 'images/vparts/boat.webp', cx: 59.5, cy: 17, cw: 18, ch: 32 },
+            { img: 'images/vparts/rocket.webp', cx: 50.4, cy: 36, cw: 18, ch: 32 },
+            { img: 'images/vparts/motorcycle.webp', cx: 64, cy: 32, cw: 18, ch: 32 },
+            { img: 'images/vparts/garbage.webp', cx: 33, cy: 43, cw: 20, ch: 35.5 }
         ];
         let vpartsOrder = [];
         function initVPartsGame() {
@@ -16009,7 +16012,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 choices: [
                     { img: 'images/whatneeds/choices/cow.png',   label: 'פרה',   isCorrect: true  },
                     { img: 'images/whatneeds/choices/clown.png', label: 'ליצן',  isCorrect: false },
-                    { img: 'images/whatneeds/choices/fish.webp',  label: 'דג',    isCorrect: false },
+                    { img: 'images/whatneeds/choices/fish2.webp',  label: 'דג',    isCorrect: false },
                     { img: 'images/whatneeds/choices/bee.png',   label: 'דבורה', isCorrect: false }
                 ]
             },
@@ -16027,7 +16030,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 choices: [
                     { img: 'images/whatneeds/choices/umbrella.png',   label: 'מטרייה',    isCorrect: true  },
                     { img: 'images/whatneeds/choices/sunglasses.png', label: 'משקפי שמש', isCorrect: false },
-                    { img: 'images/whatneeds/choices/candle.webp',     label: 'נר',         isCorrect: false },
+                    { img: 'images/whatneeds/choices/candle2.webp',     label: 'נר',         isCorrect: false },
                     { img: 'images/whatneeds/choices/butterfly.webp',  label: 'פרפר',       isCorrect: false }
                 ]
             },
@@ -16062,7 +16065,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 },
                 choices: [
                     { img: 'images/whatneeds/choices/honey_jar.png',     label: 'דבש',       isCorrect: true  },
-                    { img: 'images/whatneeds/choices/fish.webp',          label: 'דג',         isCorrect: false },
+                    { img: 'images/whatneeds/choices/fish2.webp',          label: 'דג',         isCorrect: false },
                     { img: 'images/whatneeds/choices/musical_notes.png', label: 'תווים',      isCorrect: false },
                     { img: 'images/whatneeds/choices/snowman.webp',       label: 'איש שלג',   isCorrect: false }
                 ]
@@ -16079,7 +16082,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     right: { img: 'images/whatneeds/surrounds/moon.png',           label: 'ירח' }
                 },
                 choices: [
-                    { img: 'images/whatneeds/choices/star.webp',         label: 'כוכב',  isCorrect: true  },
+                    { img: 'images/whatneeds/choices/star2.webp',         label: 'כוכב',  isCorrect: true  },
                     { img: 'images/whatneeds/choices/chef.png',         label: 'טבח',   isCorrect: false },
                     { img: 'images/whatneeds/choices/butterfly.webp',    label: 'פרפר',  isCorrect: false },
                     { img: 'images/whatneeds/choices/train_tracks.png', label: 'פסים',  isCorrect: false }
@@ -16091,9 +16094,9 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 question: 'מה הילד רואה במראה?',
                 gaze: 'right',
                 surrounds: {
-                    up:    { img: 'images/whatneeds/choices/cat.webp',              label: 'חתול' },
+                    up:    { img: 'images/whatneeds/choices/cat2.webp',              label: 'חתול' },
                     down:  { img: 'images/whatneeds/choices/soccer_ball.png',      label: 'כדור' },
-                    left:  { img: 'images/whatneeds/choices/fish.webp',             label: 'דג' },
+                    left:  { img: 'images/whatneeds/choices/fish2.webp',             label: 'דג' },
                     right: { img: 'images/whatneeds/surrounds/mirror.png',         label: 'מראה' }
                 },
                 choices: [
@@ -16136,7 +16139,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     { img: 'images/whatneeds/choices/sunglasses.png', label: 'משקפי שמש', isCorrect: true  },
                     { img: 'images/whatneeds/choices/umbrella.png',   label: 'מטרייה',    isCorrect: false },
                     { img: 'images/whatneeds/choices/piano.png',      label: 'פסנתר',     isCorrect: false },
-                    { img: 'images/whatneeds/choices/cat.webp',        label: 'חתול',      isCorrect: false }
+                    { img: 'images/whatneeds/choices/cat2.webp',        label: 'חתול',      isCorrect: false }
                 ]
             },
             {
@@ -16152,8 +16155,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 },
                 choices: [
                     { img: 'images/whatneeds/choices/train_tracks.png', label: 'פסים',  isCorrect: true  },
-                    { img: 'images/whatneeds/choices/fish.webp',         label: 'דג',    isCorrect: false },
-                    { img: 'images/whatneeds/choices/candle.webp',       label: 'נר',    isCorrect: false },
+                    { img: 'images/whatneeds/choices/fish2.webp',         label: 'דג',    isCorrect: false },
+                    { img: 'images/whatneeds/choices/candle2.webp',       label: 'נר',    isCorrect: false },
                     { img: 'images/whatneeds/choices/soccer_ball.png',  label: 'כדור',  isCorrect: false }
                 ]
             },
@@ -16188,7 +16191,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 },
                 choices: [
                     { img: 'images/whatneeds/choices/chef.png',       label: 'טבח',    isCorrect: true  },
-                    { img: 'images/whatneeds/choices/star.webp',       label: 'כוכב',   isCorrect: false },
+                    { img: 'images/whatneeds/choices/star2.webp',       label: 'כוכב',   isCorrect: false },
                     { img: 'images/whatneeds/choices/worm.png',       label: 'תולעת',  isCorrect: false },
                     { img: 'images/whatneeds/choices/umbrella.png',   label: 'מטרייה', isCorrect: false }
                 ]
@@ -16205,8 +16208,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     right: { img: 'images/whatneeds/surrounds/fire.png',           label: 'אש' }
                 },
                 choices: [
-                    { img: 'images/whatneeds/choices/fish.webp',         label: 'דג',    isCorrect: true  },
-                    { img: 'images/whatneeds/choices/candle.webp',       label: 'נר',    isCorrect: false },
+                    { img: 'images/whatneeds/choices/fish2.webp',         label: 'דג',    isCorrect: true  },
+                    { img: 'images/whatneeds/choices/candle2.webp',       label: 'נר',    isCorrect: false },
                     { img: 'images/whatneeds/choices/clown.png',        label: 'ליצן',  isCorrect: false },
                     { img: 'images/whatneeds/choices/soccer_ball.png',  label: 'כדור',  isCorrect: false }
                 ]
@@ -17024,7 +17027,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         SOLVE_GAMES.bridge = {
             rounds: [
                 {
-                    scene: 'videos/solve/bridge_car.mp4',
+                    scene: 'images/solve/bridge/gap_car.webp',
                     prompt: 'איזה קרש נבנה בגשר?',
                     choices: [
                         { img: 'images/winners/bridge_plank_strong.webp', label: 'קרש חזק', tier: 'best', feedbackText: 'המכונית עברה בהצלחה! איזה גשר חזק ובטוח בנית!' },
@@ -17032,7 +17035,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     ]
                 },
                 {
-                    scene: 'images/winners/bridge_scene.webp',
+                    scene: 'images/solve/bridge/gap_boy.webp',
                     prompt: 'הגשר עוד לא גמור — איזה קרש הפעם?',
                     choices: [
                         { img: 'images/winners/bridge_plank_cracked.webp', label: 'קרש סדוק', tier: 'poor', feedbackText: 'אופס! הקרש הזה סדוק וחלש, והוא נשבר! בפעם הבאה נבחר קרש חזק וחלק, כדי שהגשר יחזיק מעמד.' },
@@ -17046,21 +17049,21 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         SOLVE_GAMES.rescue2 = {
             rounds: [
                 {
-                    scene: 'images/solve/rescue2/cat_tree.webp',
+                    scene: 'images/solve/rescue2/cat_tree2.webp',
                     prompt: 'החתלתול תקוע גבוה על העץ ולא מצליח לרדת! מה יעזור לו?',
                     choices: [
-                        { img: 'images/solve/rescue2/ladder.webp', label: 'סולם', tier: 'best', feedbackText: 'איזה רעיון מצוין! הסולם עוזר לטפס בזהירות ולהוריד את החתול בבטחה! למה חשבת שהסולם יעזור?' },
-                        { img: 'images/solve/rescue2/rope.webp', label: 'חבל', tier: 'ok', feedbackText: 'רעיון יצירתי! עם החבל אפשר לעזור לחתול לרדת לאט, אבל צריך להיזהר מאוד. איזה פתרון היה הכי בטוח?' },
-                        { img: 'images/solve/rescue2/box.webp', label: 'ארגז', tier: 'poor', feedbackText: 'הארגז נשאר למטה ולא ממש עוזר להגיע לחתול הגבוה. מה עוד אפשר לנסות בפעם הבאה?' }
+                        { img: 'images/solve/rescue2/ladder2.webp', label: 'סולם', tier: 'best', feedbackText: 'איזה רעיון מצוין! הסולם עוזר לטפס בזהירות ולהוריד את החתול בבטחה! למה חשבת שהסולם יעזור?' },
+                        { img: 'images/solve/rescue2/rope2.webp', label: 'חבל', tier: 'ok', feedbackText: 'רעיון יצירתי! עם החבל אפשר לעזור לחתול לרדת לאט, אבל צריך להיזהר מאוד. איזה פתרון היה הכי בטוח?' },
+                        { img: 'images/solve/rescue2/box2.webp', label: 'ארגז', tier: 'poor', feedbackText: 'הארגז נשאר למטה ולא ממש עוזר להגיע לחתול הגבוה. מה עוד אפשר לנסות בפעם הבאה?' }
                     ]
                 },
                 {
-                    scene: 'videos/solve/rescue2_kite.mp4',
+                    scene: 'images/solve/rescue2/kite_tree2.webp',
                     prompt: 'העפיפון נתקע בין הענפים! איך נוריד אותו משם?',
                     choices: [
-                        { img: 'images/solve/rescue2/box.webp', label: 'ארגז', tier: 'ok', feedbackText: 'אפשר לעמוד על הארגז ולנסות להגיע, וזה עוזר קצת - אבל הענף עדיין גבוה. מה עוד יכול לעזור?' },
-                        { img: 'images/solve/rescue2/ladder.webp', label: 'סולם', tier: 'best', feedbackText: 'מעולה! עם הסולם קל להגיע לענף ולשחרר את העפיפון בזהירות! למה בחרת דווקא בסולם?' },
-                        { img: 'images/solve/rescue2/rope.webp', label: 'חבל', tier: 'poor', feedbackText: 'החבל לא ממש עוזר להוריד עפיפון תקוע גבוה... מה צריך כדי להגיע לגובה?' }
+                        { img: 'images/solve/rescue2/box2.webp', label: 'ארגז', tier: 'ok', feedbackText: 'אפשר לעמוד על הארגז ולנסות להגיע, וזה עוזר קצת - אבל הענף עדיין גבוה. מה עוד יכול לעזור?' },
+                        { img: 'images/solve/rescue2/ladder2.webp', label: 'סולם', tier: 'best', feedbackText: 'מעולה! עם הסולם קל להגיע לענף ולשחרר את העפיפון בזהירות! למה בחרת דווקא בסולם?' },
+                        { img: 'images/solve/rescue2/rope2.webp', label: 'חבל', tier: 'poor', feedbackText: 'החבל לא ממש עוזר להוריד עפיפון תקוע גבוה... מה צריך כדי להגיע לגובה?' }
                     ]
                 }
             ]
@@ -17070,21 +17073,21 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         SOLVE_GAMES.inventor = {
             rounds: [
                 {
-                    scene: 'images/solve/inventor/balloon_ceiling.webp',
+                    scene: 'images/solve/inventor/balloon_ceiling2.webp',
                     prompt: 'בלון תקוע גבוה בתקרה, איך נוריד אותו בלי לקלקל אותו?',
                     choices: [
-                        { img: 'images/solve/inventor/broom.webp', label: 'מטאטא', tier: 'best', feedbackText: 'רעיון נהדר! עם המטאטא אפשר לגעת בעדינות בבלון ולהוריד אותו בשלום! למה חשבת על מטאטא?' },
-                        { img: 'images/solve/inventor/chair.webp', label: 'כיסא', tier: 'ok', feedbackText: 'אפשר לעמוד על הכיסא כדי להתקרב, אבל צריך להיזהר מאוד לא ליפול. מה היה הפתרון הכי בטוח?' },
-                        { img: 'images/solve/inventor/scissors.webp', label: 'מספריים', tier: 'poor', feedbackText: 'אופס, מספריים עלולות לפוצץ את הבלון! מה עוד אפשר לנסות שלא יפגע בבלון?' }
+                        { img: 'images/solve/inventor/broom2.webp', label: 'מטאטא', tier: 'best', feedbackText: 'רעיון נהדר! עם המטאטא אפשר לגעת בעדינות בבלון ולהוריד אותו בשלום! למה חשבת על מטאטא?' },
+                        { img: 'images/solve/inventor/chair2.webp', label: 'כיסא', tier: 'ok', feedbackText: 'אפשר לעמוד על הכיסא כדי להתקרב, אבל צריך להיזהר מאוד לא ליפול. מה היה הפתרון הכי בטוח?' },
+                        { img: 'images/solve/inventor/scissors2.webp', label: 'מספריים', tier: 'poor', feedbackText: 'אופס, מספריים עלולות לפוצץ את הבלון! מה עוד אפשר לנסות שלא יפגע בבלון?' }
                     ]
                 },
                 {
-                    scene: 'images/solve/inventor/hat_dresser.webp',
+                    scene: 'images/solve/inventor/hat_dresser2.webp',
                     prompt: 'הכובע נפל מאחורי הארון הגדול ואי אפשר להגיע אליו ביד. מה נעשה?',
                     choices: [
-                        { img: 'images/solve/inventor/stick.webp', label: 'מקל ארוך', tier: 'best', feedbackText: 'מצוין! מקל ארוך מגיע בדיוק למקום הצר מאחורי הארון ומוציא את הכובע! למה מקל ארוך עוזר כאן?' },
-                        { img: 'images/solve/inventor/brush.webp', label: 'מברשת', tier: 'ok', feedbackText: 'המברשת קצת קצרה, אולי תזיז את הכובע קצת אבל לא תוציא אותו. מה צריך שיהיה יותר ארוך?' },
-                        { img: 'images/solve/inventor/hammer.webp', label: 'פטיש', tier: 'poor', feedbackText: 'פטיש יכול לשבור את הארון! זה לא בטוח כאן. איזה כלי לא הורס כלום?' }
+                        { img: 'images/solve/inventor/stick2.webp', label: 'מקל ארוך', tier: 'best', feedbackText: 'מצוין! מקל ארוך מגיע בדיוק למקום הצר מאחורי הארון ומוציא את הכובע! למה מקל ארוך עוזר כאן?' },
+                        { img: 'images/solve/inventor/brush2.webp', label: 'מברשת', tier: 'ok', feedbackText: 'המברשת קצת קצרה, אולי תזיז את הכובע קצת אבל לא תוציא אותו. מה צריך שיהיה יותר ארוך?' },
+                        { img: 'images/solve/inventor/hammer2.webp', label: 'פטיש', tier: 'poor', feedbackText: 'פטיש יכול לשבור את הארון! זה לא בטוח כאן. איזה כלי לא הורס כלום?' }
                     ]
                 }
             ]
@@ -17094,21 +17097,21 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         SOLVE_GAMES.predict = {
             rounds: [
                 {
-                    scene: 'images/solve/predict/rock_before.webp',
+                    scene: 'images/solve/predict/rock_before2.webp',
                     prompt: 'מה יקרה אם נשים אבן כבדה בתוך דלי מים?',
                     choices: [
-                        { img: 'images/solve/predict/rock_sunk.webp', label: 'האבן תשקע', tier: 'best', resultVideo: 'videos/solve/predict_rock.mp4', feedbackText: 'ניחשת נכון! אבן כבדה שוקעת במים כי היא כבדה מדי כדי לצוף. היית בטוח בזה, או שרק ניחשת?' },
-                        { img: 'images/solve/predict/rock_float.webp', label: 'האבן תצוף', tier: 'poor', feedbackText: 'בואו נראה מה קורה באמת... אבן כבדה שוקעת, היא לא צפה. בפעם הבאה ננחש לפי כמה שהחפץ כבד!' },
-                        { img: 'images/solve/predict/nothing_happens.webp', label: 'לא יקרה כלום', tier: 'poor', feedbackText: 'בואו ננסה ונראה... האבן דווקא שוקעת ישר לתחתית! מה חשבת לפני שניסינו?' }
+                        { img: 'images/solve/predict/rock_sunk2.webp', label: 'האבן תשקע', tier: 'best', resultVideo: 'videos/solve/predict_rock.mp4', feedbackText: 'ניחשת נכון! אבן כבדה שוקעת במים כי היא כבדה מדי כדי לצוף. היית בטוח בזה, או שרק ניחשת?' },
+                        { img: 'images/solve/predict/rock_float2.webp', label: 'האבן תצוף', tier: 'poor', feedbackText: 'בואו נראה מה קורה באמת... אבן כבדה שוקעת, היא לא צפה. בפעם הבאה ננחש לפי כמה שהחפץ כבד!' },
+                        { img: 'images/solve/predict/nothing_happens2.webp', label: 'לא יקרה כלום', tier: 'poor', feedbackText: 'בואו ננסה ונראה... האבן דווקא שוקעת ישר לתחתית! מה חשבת לפני שניסינו?' }
                     ]
                 },
                 {
-                    scene: 'images/solve/predict/leaf_before.webp',
+                    scene: 'images/solve/predict/leaf_before2.webp',
                     prompt: 'מה יקרה אם נשים עלה קטן וקל על פני המים?',
                     choices: [
-                        { img: 'images/solve/predict/leaf_floating.webp', label: 'העלה יצוף', tier: 'best', feedbackText: 'נכון מאוד! העלה קל ולכן הוא צף על פני המים בקלות. איך ידעת שהוא יצוף?' },
-                        { img: 'images/solve/predict/leaf_sink.webp', label: 'העלה ישקע', tier: 'poor', feedbackText: 'בואו נראה... העלה דווקא צף כי הוא קל מאוד! מה עוזר לחפץ לצוף?' },
-                        { img: 'images/solve/predict/leaf_vanish.webp', label: 'העלה ייעלם', tier: 'poor', feedbackText: 'בואו ננסה ונראה... העלה נשאר שם וצף בשקט על המים! מה קרה בסוף?' }
+                        { img: 'images/solve/predict/leaf_floating2.webp', label: 'העלה יצוף', tier: 'best', feedbackText: 'נכון מאוד! העלה קל ולכן הוא צף על פני המים בקלות. איך ידעת שהוא יצוף?' },
+                        { img: 'images/solve/predict/leaf_sink2.webp', label: 'העלה ישקע', tier: 'poor', feedbackText: 'בואו נראה... העלה דווקא צף כי הוא קל מאוד! מה עוזר לחפץ לצוף?' },
+                        { img: 'images/solve/predict/leaf_vanish2.webp', label: 'העלה ייעלם', tier: 'poor', feedbackText: 'בואו ננסה ונראה... העלה נשאר שם וצף בשקט על המים! מה קרה בסוף?' }
                     ]
                 }
             ]
@@ -17118,7 +17121,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         SOLVE_GAMES.cluegrow = {
             rounds: [
                 {
-                    scene: 'videos/solve/cluegrow_plant.mp4',
+                    scene: 'images/solve/cluegrow/plant_poster.webp',
                     prompt: 'בציור על הקיר רואים שענן כחול גורם לצמחים לגדול חזק. באיזה מים נשקה את הצמח הנבול?',
                     choices: [
                         { img: 'images/solve/cluegrow/blue_water.webp', label: 'מים כחולים', tier: 'best', feedbackText: 'חשבת נכון על פי הרמז בענן! הצמח שותה את המים הכחולים והולך ומתעורר לחיים! למה בחרת דווקא במים הכחולים?' },
@@ -17127,7 +17130,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     ]
                 },
                 {
-                    scene: 'images/whatneeds/surrounds/sun.png',
+                    scene: 'images/solve/cluegrow/flower_sun.webp',
                     prompt: 'ראינו שהפרח הזה גדל הכי יפה כשיש הרבה שמש. מה נעשה כדי לעזור לו?',
                     choices: [
                         { img: 'images/solve/cluegrow/windowsill.webp', label: 'להעביר לאדן החלון', tier: 'best', feedbackText: 'מעולה! עכשיו הפרח מקבל הרבה שמש דרך החלון והוא פורח! איך ידעת שצריך שמש?' },
@@ -17142,7 +17145,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         SOLVE_GAMES.nestfix = {
             rounds: [
                 {
-                    scene: 'videos/solve/nestfix_rain.mp4',
+                    scene: 'images/solve/nestfix/nest_rain.webp',
                     prompt: 'לציפור הקטנה יש קן שבור ומתחיל לרדת גשם! ממה נבנה לה מחסה?',
                     choices: [
                         { img: 'images/solve/nestfix/cup.webp', label: 'כוס הפוכה', tier: 'best', feedbackText: 'רעיון נהדר! הכוס ההפוכה חוסמת את הגשם והציפור נשארת יבשה וחמימה! למה חשבת שכוס תעזור?' },
@@ -17151,12 +17154,12 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     ]
                 },
                 {
-                    scene: 'images/habitat/bird.png',
+                    scene: 'images/solve/nestfix/nest_wet.webp',
                     prompt: 'עדיין קצת רטוב בתוך הקן. מה נוסיף כדי שיהיה נעים ויבש לציפור?',
                     choices: [
-                        { img: 'images/solve/nestfix/dry_leaves.webp', label: 'עלים יבשים רכים', tier: 'best', feedbackText: 'מושלם! העלים היבשים סופגים את הלחות והקן נהיה רך וחמים! מה חשוב שיהיה בתוך קן טוב?' },
-                        { img: 'images/solve/nestfix/wet_newspaper.webp', label: 'נייר עיתון רטוב', tier: 'poor', feedbackText: 'נייר רטוב רק יוסיף עוד לחות לקן... מה כדאי להוסיף שיהיה יבש?' },
-                        { img: 'images/solve/nestfix/more_water.webp', label: 'עוד מים', tier: 'poor', feedbackText: 'זה יעשה את הקן רטוב יותר! מה עוזר לייבש דברים?' }
+                        { img: 'images/solve/nestfix/dry_leaves2.webp', label: 'עלים יבשים רכים', tier: 'best', feedbackText: 'מושלם! העלים היבשים סופגים את הלחות והקן נהיה רך וחמים! מה חשוב שיהיה בתוך קן טוב?' },
+                        { img: 'images/solve/nestfix/wet_newspaper2.webp', label: 'נייר עיתון רטוב', tier: 'poor', feedbackText: 'נייר רטוב רק יוסיף עוד לחות לקן... מה כדאי להוסיף שיהיה יבש?' },
+                        { img: 'images/solve/nestfix/more_water2.webp', label: 'עוד מים', tier: 'poor', feedbackText: 'זה יעשה את הקן רטוב יותר! מה עוזר לייבש דברים?' }
                     ]
                 }
             ]
@@ -17214,7 +17217,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         SOLVE_GAMES.stopthink = {
             rounds: [
                 {
-                    scene: 'videos/solve/stopthink_tower.mp4',
+                    scene: 'images/solve/stopthink/tower_fall.webp',
                     prompt: 'רועי ניסה לבנות מגדל קוביות גבוה מאוד, אבל הוא נפל כי הבסיס היה צר מדי. מה הכי חכם לחשוב עכשיו?',
                     choices: [
                         { img: 'images/solve/stopthink/wider_base.webp', label: 'בפעם הבאה אבנה בסיס רחב יותר', tier: 'best', feedbackText: 'זו בדיוק המחשבה החכמה! למדת מהטעות ותדע איך לבנות מגדל יציב יותר בפעם הבאה!' },
@@ -17238,7 +17241,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         SOLVE_GAMES.together2 = {
             rounds: [
                 {
-                    scene: 'images/solve/together2/blocks_dilemma.webp',
+                    scene: 'images/solve/together2/five_blocks.webp',
                     prompt: 'יש רק 5 קוביות, ושני ילדים רוצים לבנות גשר ביחד. מה עושים?',
                     choices: [
                         { img: 'images/solve/together2/talk_together.webp', label: 'לדבר ולהחליט ביחד איך לחלק', tier: 'best', feedbackText: 'מצוין! כשמדברים ומחליטים ביחד, בונים גשר יפה ושניכם שותפים בו! איך הגעתם להחלטה משותפת?' },
@@ -17247,7 +17250,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     ]
                 },
                 {
-                    scene: 'images/solve/together2/game_choice_dilemma.webp',
+                    scene: 'images/solve/together2/game_choice.webp',
                     prompt: 'שני ילדים לא מסכימים באיזה משחק לשחק עכשיו. מה עושים?',
                     choices: [
                         { img: 'images/solve/together2/propose_and_choose.webp', label: 'כל אחד מציע רעיון ובוחרים ביחד', tier: 'best', feedbackText: 'איזה פתרון הוגן! כששומעים את שני הרעיונות ובוחרים ביחד, כולם מרגישים שמחים! איך בחרתם בסוף?' },
@@ -17717,60 +17720,32 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים לבלשי הרגשות! המטרה שלנו היא לעזור לילדים בגינה לפתור בעיות, להבין מה הם מרגישים ולמצוא פתרון הוגן לכולם. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #81d4fa, #e1f5fe); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect y="160" width="400" height="60" fill="#81c784"/>
-                                <path d="M 0 160 Q 100 130 200 160 Q 300 180 400 160 L 400 220 L 0 220 Z" fill="#81c784"/>
-                                <!-- Tree -->
-                                <path d="M 330 160 L 330 90 L 345 90 L 345 160 Z" fill="#8d6e63"/>
-                                <circle cx="338" cy="75" r="30" fill="#2e7d32"/>
-                                <circle cx="320" cy="85" r="20" fill="#4caf50"/>
-                                <circle cx="355" cy="80" r="22" fill="#4caf50"/>
-                                <!-- Swing Frame -->
-                                <line x1="150" y1="15" x2="250" y2="15" stroke="#455a64" stroke-width="6" stroke-linecap="round"/>
-                                <line x1="150" y1="15" x2="135" y2="170" stroke="#455a64" stroke-width="4"/>
-                                <line x1="250" y1="15" x2="265" y2="170" stroke="#455a64" stroke-width="4"/>
-                                <!-- Swaying Swing Group -->
-                                <g class="anim-swing">
-                                    <line x1="185" y1="15" x2="185" y2="125" stroke="#b0bec5" stroke-width="2"/>
-                                    <line x1="215" y1="15" x2="215" y2="125" stroke="#b0bec5" stroke-width="2"/>
-                                    <rect x="175" y="125" width="50" height="8" fill="#a1887f" rx="3"/>
-                                    <text x="200" y="115" font-size="32" text-anchor="middle">👦</text>
-                                </g>
-                                <!-- Crying Child on Grass -->
-                                <text x="80" y="180" font-size="38" text-anchor="middle">😭</text>
-                                <text x="80" y="196" font-size="12" fill="#d32f2f" font-weight="bold" text-anchor="middle">🩹 ברך</text>
-                            </svg>`,
+                    scene: "images/gemini/gem_fairswing/gem_fairswing.webp",
                     prompt: "שני ילדים רוצים להתנדנד בנדנדה. אחד מתנדנד המון זמן, והשני כרגע הגיע, נפל ונפצע. מה עושים?",
                     clues: [
-                        { x: 20, y: 70, revealedText: "רמז 1: הילד שנפל בוכה וכואב לו מאוד בגלל השריטה בברך 😢" },
-                        { x: 50, y: 50, revealedText: "רמז 2: הילד בנדנדה מתנדנד כבר זמן רב ולא רוצה לרדת 😐" }
+                        { x: 17, y: 70, revealedText: "רמז 1: הילד שנפל בוכה וכואב לו מאוד בגלל השריטה בברך 😢" },
+                        { x: 69, y: 45, revealedText: "רמז 2: הילד בנדנדה מתנדנד כבר זמן רב ולא רוצה לרדת 😐" }
                     ],
                     choices: [
                         {
                             label: "להכריח את הילד לרדת מיד",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">🛑</text></svg>`,
+                            img: "images/gemini/gem_fairswing/force_off.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><rect y="160" width="400" height="60" fill="#e57373"/><text x="150" y="140" font-size="50" text-anchor="middle">😠</text><text x="250" y="140" font-size="50" text-anchor="middle">😢</text><text x="200" y="70" font-size="40" text-anchor="middle">💔</text></svg>`,
+                            outcomeScene: "images/gemini/gem_fairswing/force_off.webp",
                             feedbackText: "אוי, הילד הראשון כועס ועצוב כי הכרחנו אותו לרדת בכוח! בואו נחזור בזמן ונמצא פתרון הוגן יותר לשניהם."
                         },
                         {
                             label: "להפעיל טיימר של 2 דקות",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">⏳</text></svg>`,
+                            img: "images/gemini/gem_fairswing/timer.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #a5d6a7, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <circle cx="200" cy="70" r="45" fill="#ffd54f" class="anim-chest" opacity="0.4"/>
-                                <text x="200" y="85" font-size="55" text-anchor="middle">⏱️</text>
-                                <text x="130" y="165" font-size="45" text-anchor="middle">👦😊</text>
-                                <text x="270" y="165" font-size="45" text-anchor="middle">👧😊</text>
-                                <text x="200" y="195" font-size="20" fill="#1b5e20" font-weight="bold" text-anchor="middle">משחקים יחד בהגינות! 🤝</text>
-                            </svg>`,
+                            outcomeScene: "images/gemini/gem_fairswing/timer.webp",
                             feedbackText: "איזה יופי! הפעלנו טיימר, שני הילדים הסכימו לחלוק את הזמן וכולם שמחים וחברים טובים!"
                         },
                         {
                             label: "לשלוח את הילד לנדנדה ישנה",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">🏚️</text></svg>`,
+                            img: "images/gemini/gem_fairswing/broken_swing.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#cfd8dc; width:100%; max-height:30vh; border-radius:20px;"><rect y="160" width="400" height="60" fill="#90a4ae"/><text x="120" y="140" font-size="45" text-anchor="middle">😢</text><text x="280" y="140" font-size="45" text-anchor="middle">😐</text></svg>`,
+                            outcomeScene: "images/gemini/gem_fairswing/broken_swing.webp",
                             feedbackText: "הילד הפצוע מרגיש בודד ועצוב בנדנדה הישנה בצד. בואו נחזור בזמן ונמצא פתרון משותף והוגן."
                         }
                     ],
@@ -17788,46 +17763,25 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים למעבדת הצמחים הקסומה! המטרה שלנו היא לעזור לצמח הנבול לצמוח ולפרוח על ידי בדיקת הרמזים בחדר ובחירת המשפך הנכון. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #37474f, #263238); width:100%; max-height:30vh; border-radius:20px;">
-                                <!-- Lab Shelves -->
-                                <rect x="30" y="40" width="100" height="8" fill="#8d6e63"/>
-                                <text x="50" y="32" font-size="20">🧪</text>
-                                <text x="90" y="32" font-size="20">🔮</text>
-                                <!-- Wall Guide Drawing -->
-                                <rect x="280" y="30" width="90" height="60" fill="#cfd8dc" rx="5" stroke="#78909c" stroke-width="3"/>
-                                <text x="325" y="65" font-size="24" text-anchor="middle">🌧️➡️🌱</text>
-                                <!-- Lab Table with flower -->
-                                <rect x="130" y="160" width="140" height="15" fill="#8d6e63" rx="4"/>
-                                <rect x="180" y="145" width="40" height="20" fill="#b0bec5" rx="3"/>
-                                <g class="anim-wilt">
-                                    <text x="200" y="125" font-size="48" text-anchor="middle">🥀</text>
-                                </g>
-                            </svg>`,
+                    scene: "images/gemini/gem_cluegrow/scene_cluegrow.webp",
                     prompt: "עזרו לצמח הקסום והנבול לצמוח ולפרוח! יש לנו שני משפכים – אדום וכחול. באיזה לבחור?",
                     clues: [
-                        { x: 80, y: 25, revealedText: "רמז 1: הציור על הקיר מראה שמים של ענן גשם כחול גורמים לצמחים לפרוח 🌱" },
-                        { x: 50, y: 60, revealedText: "רמז 2: הצמח נבול ויבש וזקוק נואשות למים מתאימים 🥀" }
+                        { x: 72, y: 27, revealedText: "רמז 1: הציור על הקיר מראה שמים של ענן גשם כחול גורמים לצמחים לפרוח 🌱" },
+                        { x: 33, y: 50, revealedText: "רמז 2: הצמח נבול ויבש וזקוק נואשות למים מתאימים 🥀" }
                     ],
                     choices: [
                         {
                             label: "משפך אדום (חום ושמש)",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">🔴</text></svg>`,
+                            img: "images/gemini/gem_cluegrow/can_red.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffe0b2; width:100%; max-height:30vh; border-radius:20px;"><rect x="130" y="160" width="140" height="15" fill="#8d6e63"/><text x="200" y="130" font-size="50" text-anchor="middle">🍂</text><text x="200" y="70" font-size="60" text-anchor="middle" class="anim-wilt">☀️</text></svg>`,
+                            outcomeScene: "images/gemini/gem_cluegrow/plant_dried.webp",
                             feedbackText: "אופס! המשפך האדום ייבש את הצמח עוד יותר והעלים שלו נשרו! בואו נחזור בזמן וננסה משפך אחר."
                         },
                         {
                             label: "משפך כחול (מים וגשם)",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">🔵</text></svg>`,
+                            img: "images/gemini/gem_cluegrow/can_blue.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #e8f5e9, #c8e6c9); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect x="130" y="160" width="140" height="15" fill="#8d6e63"/>
-                                <rect x="180" y="145" width="40" height="20" fill="#b0bec5"/>
-                                <text x="200" y="120" font-size="70" text-anchor="middle" class="anim-chest">🌸</text>
-                                <text x="200" y="50" font-size="40" text-anchor="middle" class="anim-rain1">🌧️</text>
-                                <text x="140" y="80" font-size="20">✨</text>
-                                <text x="260" y="70" font-size="20">✨</text>
-                            </svg>`,
+                            outcomeScene: "images/gemini/gem_cluegrow/plant_bloom.webp",
                             feedbackText: "כל הכבוד! המשפך הכחול נתן לצמח את המים שהוא היה צריך והוא פרח לפרח קסום ויפה!"
                         }
                     ],
@@ -17845,46 +17799,32 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים לחדר הצעצועים השבירים! המטרה שלנו היא לעזור לילד להגיע לתיבת האוצר בבטחה בלי לשבור את הצעצועים העדינים שבדרך. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #ffe0b2, #fff); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect y="170" width="400" height="50" fill="#d7ccc8"/>
-                                <!-- Kid -->
-                                <text x="350" y="145" font-size="36" text-anchor="middle">🏃</text>
-                                <!-- Golden Chest -->
-                                <g class="anim-chest">
-                                    <text x="50" y="150" font-size="50" text-anchor="middle">🎁</text>
-                                </g>
-                                <!-- Fragile toys line -->
-                                <text x="250" y="150" font-size="32" text-anchor="middle">🏺</text>
-                                <text x="180" y="150" font-size="32" text-anchor="middle">🤖</text>
-                                <text x="110" y="150" font-size="32" text-anchor="middle">✈️</text>
-                                <rect x="80" y="20" width="240" height="35" fill="#ff5722" rx="10"/>
-                                <text x="200" y="44" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle">⚠️ סכנה: צעצועים שבירים בדרך!</text>
-                            </svg>`,
+                    scene: "images/gemini/gem_carefulfast/gem_carefulfast.webp",
                     prompt: "הילד רוצה להגיע לתיבת הפרסים בקצה החדר, אך הדרך מלאה בצעצועים שבירים ומפתים. איך כדאי לנוע?",
                     clues: [
                         { x: 45, y: 60, revealedText: "רמז 1: הצעצועים בדרך יקרים ושבירים מאוד, כל מכה קטנה תהרוס אותם 🏺" },
-                        { x: 12, y: 60, revealedText: "רמז 2: התיבה בקצה השני מכילה פרס נהדר שמחכה לנו 🎁" }
+                        { x: 92, y: 60, revealedText: "רמז 2: התיבה בקצה השני מכילה פרס נהדר שמחכה לנו 🎁" }
                     ],
                     choices: [
                         {
                             label: "לרוץ מהר אל התיבה",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">⚡</text></svg>`,
+                            img: "images/gemini/gem_carefulfast/run_fast.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffcdd2; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="60" text-anchor="middle">💥🏺🩹</text><text x="200" y="190" font-size="20" fill="#b71c1c" font-weight="bold" text-anchor="middle">הכל נשבר ונהרס! 😭</text></svg>`,
+                            outcomeScene: "images/gemini/gem_carefulfast/run_fast.webp",
                             feedbackText: "אוי לא! רצנו מהר מדי, נתקלנו בכד השבירו והוא נשבר לרסיסים! בואו נחזור בזמן ונמצא דרך בטוחה יותר."
                         },
                         {
                             label: "ללכת בזהירות רבה",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">🚶</text></svg>`,
+                            img: "images/gemini/gem_carefulfast/tiptoe.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#e8f5e9; width:100%; max-height:30vh; border-radius:20px;"><text x="100" y="150" font-size="45" text-anchor="middle">🚶😊</text><text x="50" y="150" font-size="55" text-anchor="middle" class="anim-chest">🎁</text><text x="240" y="150" font-size="28" text-anchor="middle">🏺🤖✈️</text><text x="200" y="195" font-size="18" fill="#1b5e20" font-weight="bold" text-anchor="middle">הגענו בבטחה והכל שלם! 🌟</text></svg>`,
+                            outcomeScene: "images/gemini/gem_carefulfast/reach_gift.webp",
                             feedbackText: "מצוין! הלכנו בנחת ובסבלנות, שמרנו על כל הצעצועים שלמים והגענו בהצלחה לתיבת האוצר!"
                         },
                         {
                             label: "לזחול לאט מתחת לשולחן",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">🚼</text></svg>`,
+                            img: "images/gemini/gem_carefulfast/crawl_table.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#eceff1; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="40" text-anchor="middle">🕸️  😣</text></svg>`,
+                            outcomeScene: "images/gemini/gem_carefulfast/crawl_table.webp",
                             feedbackText: "זה לקח המון זמן והילד התעייף והתלכלך מתחת לשולחנות. בואו נחזור בזמן ונבחר דרך מתאימה יותר."
                         }
                     ],
@@ -17902,51 +17842,33 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים למחסה לציפור! המטרה שלנו היא לבנות גג מגן לקן הציפור מפני הגשם בעזרת חומרים קלים וחזקים. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #37474f, #78909c); width:100%; max-height:30vh; border-radius:20px;">
-                                <!-- Animated Rain Drops -->
-                                <line x1="50" y1="10" x2="40" y2="40" stroke="#80deea" stroke-width="2" class="anim-rain1"/>
-                                <line x1="150" y1="20" x2="140" y2="50" stroke="#80deea" stroke-width="2" class="anim-rain2"/>
-                                <line x1="250" y1="10" x2="240" y2="40" stroke="#80deea" stroke-width="2" class="anim-rain1"/>
-                                <line x1="350" y1="30" x2="340" y2="60" stroke="#80deea" stroke-width="2" class="anim-rain2"/>
-                                <!-- Branch and Nest -->
-                                <path d="M 0 130 Q 150 160 300 130" fill="none" stroke="#5d4037" stroke-width="12"/>
-                                <path d="M 140 135 Q 200 185 260 135" fill="none" stroke="#8d6e63" stroke-width="8"/>
-                                <text x="200" y="125" font-size="42" text-anchor="middle" class="anim-wilt">🐦</text>
-                                <text x="60" y="70" font-size="28">🪨</text>
-                                <text x="340" y="70" font-size="28">🍃</text>
-                                <text x="200" y="200" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle">🥛 כוס פלסטיק</text>
-                            </svg>`,
+                    scene: "images/gemini/gem_nestfix/scene_nest_rain.webp",
                     prompt: "יורד גשם חזק וקן הציפור הקטן נשבר. מאיזה חומר כדאי לבנות לה גג מגן?",
                     clues: [
-                        { x: 50, y: 60, revealedText: "רמז 1: הציפור רועדת מקור וצריכה גג אטום שלא יכניס מים 🐦" },
-                        { x: 20, y: 35, revealedText: "רמז 2: האבנים חזקות אך כבדות מאוד ויכולות למעוך את הקן הדק 🪨" },
-                        { x: 50, y: 90, revealedText: "רמז 3: כוס הפלסטיק קלה, חזקה ואטומה לגמרי לגשם 🥛" }
+                        { x: 33, y: 42, revealedText: "רמז 1: הציפור רועדת מקור וצריכה גג אטום שלא יכניס מים 🐦" },
+                        { x: 92, y: 65, revealedText: "רמז 2: האבנים חזקות אך כבדות מאוד ויכולות למעוך את הקן הדק 🪨" },
+                        { x: 64, y: 60, revealedText: "רמז 3: כוס הפלסטיק קלה, חזקה ואטומה לגמרי לגשם 🥛" }
                     ],
                     choices: [
                         {
                             label: "גג מאבנים כבדות",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">🪨</text></svg>`,
+                            img: "images/gemini/gem_nestfix/roof_stones.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffcdd2; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="60" text-anchor="middle">💥🪹😭</text></svg>`,
+                            outcomeScene: "images/gemini/gem_nestfix/roof_stones.webp",
                             feedbackText: "אוי לא! האבנים היו כבדות מדי ומעכו את הקן והענף של הציפור! בואו נחזור בזמן ונבחר חומר קל יותר."
                         },
                         {
                             label: "גג מעלים יבשים",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">🍃</text></svg>`,
+                            img: "images/gemini/gem_nestfix/roof_leaves.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#b0bec5; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🐦💦😭</text></svg>`,
+                            outcomeScene: "images/gemini/gem_nestfix/roof_leaves.webp",
                             feedbackText: "הגשם חילחל דרך העלים והציפור נשארה רטובה וקרה. בואו נחזור בזמן ונמצא חומר אטום למים."
                         },
                         {
                             label: "גג מכוס פלסטיק",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">🥛</text></svg>`,
+                            img: "images/gemini/gem_nestfix/roof_cup.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <path d="M 150 140 Q 200 155 250 140" fill="none" stroke="#8d6e63" stroke-width="8"/>
-                                <path d="M 160 90 L 240 90 L 230 60 L 170 60 Z" fill="#b2dfdb" opacity="0.9" stroke="#00838f" stroke-dasharray="2"/>
-                                <text x="200" y="125" font-size="50" text-anchor="middle">🐦😊</text>
-                                <text x="200" y="55" font-size="30" text-anchor="middle" class="anim-chest">☔</text>
-                            </svg>`,
+                            outcomeScene: "images/gemini/gem_nestfix/roof_cup.webp",
                             feedbackText: "מדהים! כוס הפלסטיק הגנה על הציפור כמו מטריה חזקה וקלה, והיא יבשה ומאושרת!"
                         }
                     ],
@@ -17964,43 +17886,33 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים לתעלומת הכד השבור! המטרה שלנו היא לחקור את החדר, למצוא רמזים ולהסביר מי לדעתכם הפיל את הכד ולמה. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #ffe082, #ffecb3); width:100%; max-height:30vh; border-radius:20px;">
-                                <line x1="0" y1="180" x2="400" y2="180" stroke="#5d4037" stroke-width="4"/>
-                                <text x="80" y="150" font-size="45">👦?</text>
-                                <text x="320" y="170" font-size="45">🐶</text>
-                                <text x="200" y="172" font-size="40" text-anchor="middle">🏺💥</text>
-                                <!-- Waving Curtain Window -->
-                                <g class="anim-curtain">
-                                    <rect x="180" y="10" width="60" height="80" fill="#e0f7fa" stroke="#00acc1" stroke-width="3"/>
-                                    <path d="M 180 10 Q 160 50 180 90 L 190 90 Q 170 50 190 10 Z" fill="#ff8a80"/>
-                                </g>
-                            </svg>`,
+                    scene: "images/gemini/gem_stopthink/gem_stopthink.webp",
                     prompt: "הכד היפה על השולחן נשבר. הילד אומר שזה לא הוא, הכלב מתחבא והחלון פתוח ויש רוח. מי שבר את הכד?",
                     clues: [
-                        { x: 20, y: 70, revealedText: "רמז 1: הילד מופתע ואומר שהוא רק נכנס לחדר וראה את הכד שבור 👦" },
-                        { x: 80, y: 75, revealedText: "רמז 2: הכלב מפוחד, רועד ומתחבא מתחת לשולחן בצד 🐶" },
-                        { x: 52, y: 30, revealedText: "רמז 3: החלון פתוח לרווחה והרוח מעיפה את הווילונות בחוזקה 💨" }
+                        { x: 13, y: 40, revealedText: "רמז 1: הילד מופתע ואומר שהוא רק נכנס לחדר וראה את הכד שבור 👦" },
+                        { x: 87, y: 81, revealedText: "רמז 2: הכלב מפוחד, רועד ומתחבא מתחת לשולחן בצד 🐶" },
+                        { x: 71, y: 25, revealedText: "רמז 3: החלון פתוח לרווחה והרוח מעיפה את הווילונות בחוזקה 💨" }
                     ],
                     choices: [
                         {
                             label: "הילד שבר אותו",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">👦</text></svg>`,
+                            img: "images/gemini/gem_stopthink/vase_boy.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#eceff1; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="45" text-anchor="middle">👦😔 "מצטער"</text></svg>`,
+                            outcomeScene: "images/gemini/gem_stopthink/vase_boy.webp",
                             feedbackText: "בחרת בילד. ההסבר שלך הגיוני, ייתכן שהוא שיחק קרוב מדי והפיל אותו בטעות."
                         },
                         {
                             label: "הכלב שבר אותו",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">🐶</text></svg>`,
+                            img: "images/gemini/gem_stopthink/vase_dog.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#eceff1; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="45" text-anchor="middle">🐶🐾 "אני מצטער"</text></svg>`,
+                            outcomeScene: "images/gemini/gem_stopthink/vase_dog.webp",
                             feedbackText: "בחרת בכלב. זה מאוד הגיוני, כלבים אוהבים לקפוץ ולכשכש בזנב ולהפיל דברים בטעות."
                         },
                         {
                             label: "הרוח הפילה אותו",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">💨</text></svg>`,
+                            img: "images/gemini/gem_stopthink/vase_wind.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#eceff1; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="45" text-anchor="middle">💨🌀🏺 "רוח חזקה"</text></svg>`,
+                            outcomeScene: "images/gemini/gem_stopthink/vase_wind.webp",
                             feedbackText: "בחרת ברוח החזקה. זה הסבר מעולה! לפעמים הטבע עושה דברים שנראים כמו תעלומות."
                         }
                     ],
@@ -18018,46 +17930,32 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים למשפט היער! המטרה שלנו היא לעזור לדוב ולסנאי לפתור את בעיית האוכל בצורה מוסרית והוגנת לשניהם. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #a1887f, #d7ccc8); width:100%; max-height:30vh; border-radius:20px;">
-                                <!-- Forest Background -->
-                                <circle cx="50" cy="80" r="40" fill="#2e7d32" opacity="0.3"/>
-                                <circle cx="350" cy="80" r="40" fill="#2e7d32" opacity="0.3"/>
-                                <rect y="170" width="400" height="50" fill="#8d6e63"/>
-                                <text x="100" y="140" font-size="45" text-anchor="middle">🐻🍽️</text>
-                                <g class="anim-tail">
-                                    <text x="300" y="140" font-size="45" text-anchor="middle">🐿️</text>
-                                </g>
-                                <text x="270" y="130" font-size="20">🥜</text>
-                            </svg>`,
+                    scene: "images/gemini/gem_together2/gem_together2.webp",
                     prompt: "הסנאי הרעב לקח אגוזים מערימת האוכל של הדוב, אבל הדוב עבד קשה מאוד כדי לאסוף אותם לחורף. מה הפתרון ההוגן?",
                     clues: [
-                        { x: 25, y: 65, revealedText: "רמז 1: הדוב עבד שעות רבות בשמש כדי לאסוף מזון לחורף הקר 🐻" },
-                        { x: 75, y: 65, revealedText: "רמז 2: הסנאי קטן ורעב מאוד, ואין לו אוכל בכלל ביער 🐿️" }
+                        { x: 22, y: 30, revealedText: "רמז 1: הדוב עבד שעות רבות בשמש כדי לאסוף מזון לחורף הקר 🐻" },
+                        { x: 84, y: 60, revealedText: "רמז 2: הסנאי קטן ורעב מאוד, ואין לו אוכל בכלל ביער 🐿️" }
                     ],
                     choices: [
                         {
                             label: "הסנאי ישמור הכל",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">🐿️</text></svg>`,
+                            img: "images/gemini/gem_together2/squirrel_all.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="100" y="140" font-size="40">🐻😭</text><text x="300" y="140" font-size="40">🐿️😋</text></svg>`,
+                            outcomeScene: "images/gemini/gem_together2/squirrel_all.webp",
                             feedbackText: "זה לא הוגן! הדוב עבד קשה וייגווע ברעב בחורף. בואו נחזור בזמן ונמצא פתרון שמתחשב בשניהם."
                         },
                         {
                             label: "להחזיר הכל לדוב",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">🐻</text></svg>`,
+                            img: "images/gemini/gem_together2/bear_all.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="100" y="140" font-size="40">🐻😋</text><text x="300" y="140" font-size="40">🐿️😭</text></svg>`,
+                            outcomeScene: "images/gemini/gem_together2/bear_all.webp",
                             feedbackText: "עכשיו הסנאי הקטן יישאר רעב ועצוב. בואו נחזור בזמן ונחפש פתרון של שיתוף פעולה והבנה."
                         },
                         {
                             label: "להתחלק חצי-חצי",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">🤝</text></svg>`,
+                            img: "images/gemini/gem_together2/share_half.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#e8f5e9; width:100%; max-height:30vh; border-radius:20px;">
-                                <text x="120" y="140" font-size="45" text-anchor="middle" class="anim-chest">🐻😊</text>
-                                <text x="280" y="140" font-size="45" text-anchor="middle" class="anim-wilt">🐿️😊</text>
-                                <text x="200" y="140" font-size="30" text-anchor="middle">🥜</text>
-                            </svg>`,
+                            outcomeScene: "images/gemini/gem_together2/share_half.webp",
                             feedbackText: "איזה יופי! שיתוף והתחלקות הוגנת עוזרים לשני החברים ביער לשרוד את החורף יחד בשמחה!"
                         }
                     ],
@@ -18075,34 +17973,25 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים לתיק למסע! המטרה שלנו היא לעזור לילד לתעדף ולארוז רק את שלושת הדברים הכי מתאימים וחשובים לטיול שלו בשלג. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #80deea, #e0f7fa); width:100%; max-height:30vh; border-radius:20px;">
-                                <!-- Animated Snowflakes -->
-                                <circle cx="80" cy="20" r="3" fill="#fff" class="anim-snow"/>
-                                <circle cx="180" cy="40" r="3.5" fill="#fff" class="anim-snow"/>
-                                <circle cx="280" cy="15" r="2.5" fill="#fff" class="anim-snow"/>
-                                <text x="200" y="110" font-size="60" text-anchor="middle">🏔️❄️</text>
-                                <text x="80" y="170" font-size="50" text-anchor="middle">🎒</text>
-                                <text x="180" y="170" font-size="35" text-anchor="middle">🤠🥾🕶️</text>
-                                <text x="300" y="170" font-size="35" text-anchor="middle">🩳🏐</text>
-                            </svg>`,
+                    scene: "images/gemini/gem_inventor/gem_inventor.webp",
                     prompt: "הילד יוצא למסע בהרים מושלגים וקרים. יש לו מקום רק ל-3 חפצים בתיק שלו. מה כדאי לארוז?",
                     clues: [
-                        { x: 50, y: 50, revealedText: "רמז 1: בהרים המושלגים קר מאוד ויש שלג רב על האדמה ❄️" },
-                        { x: 60, y: 75, revealedText: "רמז 2: התיק קטן ויכול להכיל רק שלושה פריטים חיוניים 🎒" }
+                        { x: 56, y: 18, revealedText: "רמז 1: בהרים המושלגים קר מאוד ויש שלג רב על האדמה ❄️" },
+                        { x: 8, y: 83, revealedText: "רמז 2: התיק קטן ויכול להכיל רק שלושה פריטים חיוניים 🎒" }
                     ],
                     choices: [
                         {
                             label: "בגדי חורף ומשקפי שמש",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="40" text-anchor="middle">🤠🥾🕶️</text></svg>`,
+                            img: "images/gemini/gem_inventor/winter_gear.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#e8f5e9; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="110" font-size="55" text-anchor="middle" class="anim-chest">🏔️🚶🤠🥾😊</text></svg>`,
+                            outcomeScene: "images/gemini/gem_inventor/hiker_warm.webp",
                             feedbackText: "מעולה! הילד לבוש חם, הרגליים שלו יבשות והעיניים שלו מוגנות מהשמש של השלג!"
                         },
                         {
                             label: "בגדי קיץ וגלגל ים",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="40" text-anchor="middle">🩳🏐🕶️</text></svg>`,
+                            img: "images/gemini/gem_inventor/summer_gear.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="120" font-size="50" text-anchor="middle">🏔️🥶🩳😭</text></svg>`,
+                            outcomeScene: "images/gemini/gem_inventor/hiker_cold.webp",
                             feedbackText: "אוי לא! לבוש כזה לא מתאים לשלג והילד קופא מקור! בואו נחזור בזמן ונארוז לו בגדים חמים."
                         }
                     ],
@@ -18120,33 +18009,25 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים למפה לאיבוד! המטרה שלנו היא לתקן את השביל השבור לטירה באמצעות התאמת האריח הגיאומטרי הנכון. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #b39ddb, #ede7f6); width:100%; max-height:30vh; border-radius:20px;">
-                                <path d="M 20 180 L 150 180 L 250 180 L 380 180" stroke="#78909c" stroke-width="12" fill="none"/>
-                                <polygon points="170,165 170,195 230,195 230,165" fill="#fff" stroke="#9575cd" stroke-width="3" stroke-dasharray="4"/>
-                                <text x="50" y="150" font-size="40">🚶</text>
-                                <!-- Castle Flag Waving -->
-                                <g class="anim-flag">
-                                    <text x="350" y="150" font-size="45">🏰</text>
-                                </g>
-                            </svg>`,
+                    scene: "images/gemini/gem_predict/gem_predict.webp",
                     prompt: "הילד רוצה להגיע לטירה, אך חסר חלק מלבני בשביל האבנים. מהו האריח המתאים להשלמה?",
                     clues: [
-                        { x: 50, y: 80, revealedText: "רמז 1: החלק החסר בשביל הוא בעל צורה מלבנית ארוכה וישרה 📏" },
-                        { x: 88, y: 68, revealedText: "רמז 2: שאר האבנים בשביל הן מלבנים מרובעים וחלקים 🧱" }
+                        { x: 48, y: 72, revealedText: "רמז 1: החלק החסר בשביל הוא בעל צורה מלבנית ארוכה וישרה 📏" },
+                        { x: 21, y: 72, revealedText: "רמז 2: שאר האבנים בשביל הן מלבנים מרובעים וחלקים 🧱" }
                     ],
                     choices: [
                         {
                             label: "אריח מלבני מתאים",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><rect x="15" y="35" width="70" height="30" fill="#9575cd"/></svg>`,
+                            img: "images/gemini/gem_predict/tile_rect.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#e8f5e9; width:100%; max-height:30vh; border-radius:20px;"><path d="M 20 180 L 380 180" stroke="#78909c" stroke-width="12"/><text x="320" y="165" font-size="40" class="anim-chest">🚶😊</text><text x="360" y="150" font-size="45">🏰</text></svg>`,
+                            outcomeScene: "images/gemini/gem_predict/castle_walk.webp",
                             feedbackText: "נהדר! החלק המלבני התאים בדיוק, השביל תוקן והילד הגיע בבטחה אל הטירה!"
                         },
                         {
                             label: "אריח עגול קטן",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><circle cx="50" cy="50" r="20" fill="#9575cd"/></svg>`,
+                            img: "images/gemini/gem_predict/tile_round.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🚶💥😣</text></svg>`,
+                            outcomeScene: "images/gemini/gem_predict/gap_trip.webp",
                             feedbackText: "אופס! העיגול קטן מדי והשאיר בור בשביל, הילד נתקל בו ונפל! בואו נחזור בזמן ונתקן את זה."
                         }
                     ],
@@ -18163,34 +18044,25 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים לגשר התבניות! המטרה שלנו היא להשלים את החלק החסר בגשר לפי סדר הצבעים הקבוע כדי שהמכונית תעבור. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #80deea, #fff); width:100%; max-height:30vh; border-radius:20px;">
-                                <!-- River Flowing -->
-                                <rect y="160" width="400" height="60" fill="#0097a7" class="anim-water"/>
-                                <text x="50" y="140" font-size="35" text-anchor="middle">🔴</text>
-                                <text x="110" y="140" font-size="35" text-anchor="middle">🟦</text>
-                                <text x="170" y="140" font-size="35" text-anchor="middle">🔴</text>
-                                <text x="230" y="140" font-size="35" text-anchor="middle">🟦</text>
-                                <rect x="275" y="110" width="40" height="40" fill="none" stroke="#00bcd4" stroke-width="3" stroke-dasharray="4"/>
-                                <text x="360" y="135" font-size="40" text-anchor="middle">🚗</text>
-                            </svg>`,
+                    scene: "images/gemini/gem_bridge/gem_bridge.webp",
                     prompt: "הגשר בנוי לפי סדר קבוע של צבעים וצורות. איזה חלק מגיע עכשיו כדי שהמכונית תעבור?",
                     clues: [
-                        { x: 35, y: 60, revealedText: "רמז 1: הסדר בגשר הוא עיגול אדום, ואז ריבוע כחול, ואז שוב עיגול אדום וריבוע כחול 🔴🟦" },
-                        { x: 75, y: 60, revealedText: "רמז 2: הרווח החסר נמצא מיד אחרי ריבוע כחול 🟦" }
+                        { x: 40, y: 44, revealedText: "רמז 1: הסדר בגשר הוא עיגול אדום, ואז ריבוע כחול, ואז שוב עיגול אדום וריבוע כחול 🔴🟦" },
+                        { x: 83, y: 44, revealedText: "רמז 2: הרווח החסר נמצא מיד אחרי ריבוע כחול 🟦" }
                     ],
                     choices: [
                         {
                             label: "עיגול אדום 🔴",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">🔴</text></svg>`,
+                            img: "images/gemini/gem_bridge/red_circle.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#e8f5e9; width:100%; max-height:30vh; border-radius:20px;"><rect y="160" width="400" height="60" fill="#4caf50"/><text x="200" y="135" font-size="40" text-anchor="middle" class="anim-chest">🚗💨😊</text></svg>`,
+                            outcomeScene: "images/gemini/gem_bridge/car_cross.webp",
                             feedbackText: "נכון מאוד! העיגול האדום ממשיך את התבנית הקבועה, הגשר הושלם והמכונית עברה בשלום!"
                         },
                         {
                             label: "ריבוע כחול 🟦",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">🟦</text></svg>`,
+                            img: "images/gemini/gem_bridge/blue_square.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">💥🚗😭</text></svg>`,
+                            outcomeScene: "images/gemini/gem_bridge/car_stuck.webp",
                             feedbackText: "אופס! שמנו שני ריבועים כחולים ברצף, זה שבר את החוקיות והגשר קרס! בואו נחזור בזמן וננסה שוב."
                         }
                     ],
@@ -18207,39 +18079,25 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים למכונת הזמן של הטעויות! המטרה שלנו היא לעזור לילד ללמוד מהטעות שלו, לבנות מגדל יציב מחדש ולהתמודד עם תסכול. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #ffe082, #fff); width:100%; max-height:30vh; border-radius:20px;">
-                                <!-- Portal Spinning -->
-                                <circle cx="200" cy="110" r="75" fill="none" stroke="#ba68c8" stroke-width="4" stroke-dasharray="10 5" class="anim-portal"/>
-                                <text x="120" y="170" font-size="50" text-anchor="middle">😭</text>
-                                <rect x="250" y="150" width="40" height="20" fill="#ff7043"/>
-                                <rect x="230" y="170" width="80" height="20" fill="#26a69a"/>
-                                <text x="270" y="130" font-size="30" text-anchor="middle">💥</text>
-                                <text x="200" y="50" font-size="20" fill="#ff8f00" font-weight="bold" text-anchor="middle">המגדל קרס!</text>
-                            </svg>`,
+                    scene: "images/gemini/gem_rescue2/scene_tower_fall.webp",
                     prompt: "בנינו מגדל קוביות גבוה מאוד אבל הוא נפל בגלל שהבסיס שלו היה צר מדי. הילד עצוב וכועס מאוד. מה כדאי לעשות?",
                     clues: [
-                        { x: 30, y: 75, revealedText: "רמז 1: מגדלים נופלים בדרך כלל כשהבסיס שלו צר וחלש מדי 🗼" },
-                        { x: 68, y: 75, revealedText: "רמז 2: כעס ובכי לא יעזרו לבנות את המגדל מחדש 😭" }
+                        { x: 43, y: 86, revealedText: "רמז 1: מגדלים נופלים בדרך כלל כשהבסיס שלו צר וחלש מדי 🗼" },
+                        { x: 18, y: 45, revealedText: "רמז 2: כעס ובכי לא יעזרו לבנות את המגדל מחדש 😭" }
                     ],
                     choices: [
                         {
                             label: "לבכות ולהרוס משחקים",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">😭</text></svg>`,
+                            img: "images/gemini/gem_rescue2/wreck_toys.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">😭😠💔</text></svg>`,
+                            outcomeScene: "images/gemini/gem_rescue2/wreck_toys.webp",
                             feedbackText: "זה לא פותר את הבעיה והילד נשאר עצוב וכועס יותר. בואו נחזור בזמן ונמצא דרך חכמה להתמודד."
                         },
                         {
                             label: "לבדוק למה נפל ולבנות מחדש",
-                            img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><text x="50" y="65" font-size="50" text-anchor="middle">🗼</text></svg>`,
+                            img: "images/gemini/gem_rescue2/rebuild_wide.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect x="160" y="160" width="80" height="20" fill="#26a69a"/>
-                                <rect x="180" y="120" width="40" height="40" fill="#ff7043"/>
-                                <rect x="190" y="80" width="20" height="40" fill="#ab47bc"/>
-                                <text x="200" y="70" font-size="20">🚩</text>
-                                <text x="90" y="160" font-size="45" class="anim-chest">😊</text>
-                            </svg>`,
+                            outcomeScene: "images/gemini/gem_rescue2/rebuild_wide.webp",
                             feedbackText: "כל הכבוד! למדנו מהטעות, בנינו מגדל חדש עם בסיס רחב ויציב, והפעם הוא עומד חזק ויפה!"
                         }
                     ],
@@ -18256,22 +18114,18 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים למשחק מזהים את החסר! עלינו למצוא את המידע החסר כדי לפתור את האתגרים. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: "images/gen_missing_r1.webp",
+                    scene: "images/genius/gen_missing/gen_missing1.webp",
                     prompt: "הכספת הזו סגורה עם קוד סודי, אבל חסר לנו מספר אחד בקוד כדי לפתוח אותה! מה יעזור לנו לגלות את המספר החסר?",
                     clues: [
-                        { x: 12, y: 70, revealedText: "רמז 1: זכוכית מגדלת עוזרת להסתכל מקרוב על רשימות או פנקסים! 🔎" },
-                        { x: 78, y: 68, revealedText: "רמז 2: בפנקס של רועי רשומה סדרה בקפיצות של 2: 2, 4, 6, 8 📝" }
+                        { x: 24, y: 32, revealedText: "רמז 1: זכוכית מגדלת עוזרת להסתכל מקרוב על רשימות או פנקסים! 🔎" },
+                        { x: 85, y: 67, revealedText: "רמז 2: בפנקס של רועי רשומה סדרה בקפיצות של 2: 2, 4, 6, 8 📝" }
                     ],
                     choices: [
                         {
                             label: "המספר 6",
                             img: "images/genius/gen_missing/num6.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #a5d6a7, #c8e6c9); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect x="150" y="60" width="100" height="110" fill="#78909c" rx="10"/>
-                                <rect x="150" y="40" width="100" height="20" fill="#ffd54f" rx="3"/>
-                                <text x="200" y="125" font-size="45" class="anim-chest" text-anchor="middle">💎🥳</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_missing/safe_open.webp",
                             feedbackText: "נכון מאוד! לפי הפנקס על השולחן, הסדרה היא בקפיצות של 2, ולכן המספר החסר הוא 6!"
                         },
                         {
@@ -18285,7 +18139,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                             label: "פטיש כבד",
                             img: "images/genius/gen_missing/hammer.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">💥💥💥</text></svg>`,
+                            outcomeScene: "images/genius/gen_missing/hammer.webp",
                             feedbackText: "פטיש עלול לשבור את הכספת, אנחנו רוצים לפתוח אותה בצורה חכמה על ידי פתרון הקוד!"
                         }
                     ],
@@ -18295,22 +18149,18 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     ]
                 },
                 {
-                    scene: "images/genius/gen_missing/cabinet_scene.webp",
+                    scene: "images/genius/gen_missing/gen_missing2.webp",
                     prompt: "הקוף החמוד רוצה להיכנס לכלוב הצעצועים, אבל המפתח של המנעול אבד! המנעול בצורת פלוס. מה יעזור לנו לדעת איזה מפתח מתאים?",
                     clues: [
-                        { x: 68, y: 55, revealedText: "רמז 1: צורת המפתח צריכה להתאים בדיוק לצורת החור במנעול 🔑" },
-                        { x: 25, y: 70, revealedText: "רמז 2: הקוף מצביע על המנעול שצורתו היא צורת פלוס (+)" }
+                        { x: 56, y: 53, revealedText: "רמז 1: צורת המפתח צריכה להתאים בדיוק לצורת החור במנעול 🔑" },
+                        { x: 20, y: 45, revealedText: "רמז 2: הקוף מצביע על המנעול שצורתו היא צורת פלוס (+)" }
                     ],
                     choices: [
                         {
                             label: "מפתח פלוס",
                             img: "images/genius/gen_missing/key_plus.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect x="230" y="60" width="90" height="120" fill="#a1887f" rx="8"/>
-                                <rect x="200" y="90" width="50" height="60" fill="#8d6e63" rx="4" class="anim-chest"/>
-                                <text x="100" y="140" font-size="50" class="anim-bounce">🐵🎉</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_missing/toys_open.webp",
                             feedbackText: "מעולה! מפתח בצורת פלוס מתאים בדיוק למנעול הפלוס של הכלוב והקוף שמח מאוד!"
                         },
                         {
@@ -18333,37 +18183,32 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים למשחק צוות המשימה! המטרה היא לבחור את בעל החיים בעל הכישורים המתאימים ביותר לכל משימה. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: "images/gen_team_r1.webp",
+                    scene: "images/genius/gen_team/gen_team1.webp",
                     prompt: "אנחנו רוצים לבנות גשר קטן מעבר לנהר כדי לחצות אותו בבטחה. מי מבין בעלי החיים יעזור לנו הכי טוב לכרות את גזע העץ?",
                     clues: [
-                        { x: 80, y: 45, revealedText: "רמז 1: גזע העץ הזה חזק, וצריך מישהו שיכול לחתוך ולנסר אותו 🌲" },
-                        { x: 15, y: 65, revealedText: "רמז 2: לבונה יש שיניים קדמיות חזקות וחדות במיוחד שמיועדות לכרסום עצים 🦫" }
+                        { x: 12, y: 25, revealedText: "רמז 1: גזע העץ הזה חזק, וצריך מישהו שיכול לחתוך ולנסר אותו 🌲" },
+                        { x: 14, y: 65, revealedText: "רמז 2: לבונה יש שיניים קדמיות חזקות וחדות במיוחד שמיועדות לכרסום עצים 🦫" }
                     ],
                     choices: [
                         {
                             label: "הבונה",
                             img: "images/genius/gen_team/beaver.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect x="0" y="160" width="140" height="60" fill="#8d6e63"/>
-                                <rect x="260" y="160" width="140" height="60" fill="#8d6e63"/>
-                                <rect x="120" y="160" width="160" height="15" fill="#5d4037" rx="5" class="anim-chest"/>
-                                <text x="80" y="140" font-size="40">🦫😊🎉</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_team/beaver_bridge.webp",
                             feedbackText: "נכון מאוד! לבונה יש שיניים חזקות במיוחד המותאמות בדיוק לחיתוך גזעי עצים ובניית סכרים!"
                         },
                         {
                             label: "הג'ירפה",
                             img: "images/genius/gen_team/giraffe.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🦒🤷‍♂️🌊</text></svg>`,
+                            outcomeScene: "images/genius/gen_team/giraffe.webp",
                             feedbackText: "הג'ירפה גבוהה מאוד, אך היא לא יכולה לכרות עץ כדי להכין ממנו גשר."
                         },
                         {
                             label: "הסנאי",
                             img: "images/genius/gen_team/squirrel.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🐿️🌲🧐</text></svg>`,
+                            outcomeScene: "images/genius/gen_team/squirrel.webp",
                             feedbackText: "הסנאי חמוד וזריז, אך הוא קטן מדי מכדי לכרות גזע עץ גדול."
                         }
                     ],
@@ -18373,30 +18218,25 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     ]
                 },
                 {
-                    scene: "images/genius/gen_team/tree_scene.webp",
+                    scene: "images/genius/gen_team/gen_team2.webp",
                     prompt: "צריך להוריד כדור אדום שנתקע על ענף גבוה מאוד של עץ האלון. מי מהצוות הכי מתאים למשימה?",
                     clues: [
-                        { x: 62, y: 25, revealedText: "רמז 1: הכדור האדום תקוע גבוה בין הענפים הדקים והעדינים של העץ ⚽" },
-                        { x: 18, y: 75, revealedText: "רמז 2: הקוף הוא מטפס מומחה, קל משקל וזריז מאוד 🐒" }
+                        { x: 71, y: 10, revealedText: "רמז 1: הכדור האדום תקוע גבוה בין הענפים הדקים והעדינים של העץ ⚽" },
+                        { x: 79, y: 75, revealedText: "רמז 2: הקוף הוא מטפס מומחה, קל משקל וזריז מאוד 🐒" }
                     ],
                     choices: [
                         {
                             label: "הקוף",
                             img: "images/genius/gen_team/monkey.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect x="250" y="90" width="30" height="110" fill="#a1887f"/>
-                                <path d="M220,90 Q265,30 310,90 Z" fill="#2e7d32"/>
-                                <text x="245" y="60" font-size="30" class="anim-chest">🐒🔴</text>
-                                <text x="100" y="160" font-size="40" class="anim-bounce">😊🎉</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_team/monkey_ball.webp",
                             feedbackText: "כל הכבוד! הקוף זריז ויכול לטפס על ענפים דקים ולהביא את הכדור בבטחה!"
                         },
                         {
                             label: "הפיל",
                             img: "images/genius/gen_team/elephant.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🐘🌴💥</text></svg>`,
+                            outcomeScene: "images/genius/gen_team/elephant.webp",
                             feedbackText: "הפיל חזק מאוד, אך הוא כבד מדי מכדי לטפס על הענף הדק שעליו נמצא הכדור."
                         }
                     ],
@@ -18412,36 +18252,32 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים למשחק סכנת ההצפה! המטרה היא להסתגל לשינויים מפתיעים ולמצוא פתרונות מהירים. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: "images/gen_unexpected_r1.webp",
+                    scene: "images/genius/gen_unexpected/gen_unexpected1.webp",
                     prompt: "החברים עורכים פיקניק נחמד בגינה, אבל פתאום מגיעים עננים כהים ומתחיל לרדת גשם! מה עליהם לעשות כדי שהאוכל והבגדים לא יירטבו?",
                     clues: [
-                        { x: 38, y: 25, revealedText: "רמז 1: גשם מרטיב את האוכל והבגדים ועלול לקלקל את הפיקניק 🌧️" },
-                        { x: 78, y: 55, revealedText: "רמז 2: הסככה (הגזיבו) בצד ימין היא מקום יבש עם גג חזק ומגן 🛖" }
+                        { x: 42, y: 20, revealedText: "רמז 1: גשם מרטיב את האוכל והבגדים ועלול לקלקל את הפיקניק 🌧️" },
+                        { x: 84, y: 40, revealedText: "רמז 2: הסככה (הגזיבו) בצד ימין היא מקום יבש עם גג חזק ומגן 🛖" }
                     ],
                     choices: [
                         {
                             label: "לעבור אל הסככה",
                             img: "images/genius/gen_unexpected/gazebo.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #a5d6a7, #c8e6c9); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect x="270" y="90" width="90" height="70" fill="none" stroke="#8d6e63" stroke-width="4"/>
-                                <polygon points="250,90 380,90 315,50" fill="#a1887f"/>
-                                <text x="315" y="130" font-size="22" text-anchor="middle">🍉🥪😊🎉</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_unexpected/picnic_dry.webp",
                             feedbackText: "מעולה! המעבר המהיר לסככה שומר עלינו ועל האוכל הטעים שלנו יבשים ושמחים!"
                         },
                         {
                             label: "להישאר במקום",
                             img: "images/genius/gen_unexpected/stay_exposed.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🌧️😣🥪💦</text></svg>`,
+                            outcomeScene: "images/genius/gen_unexpected/stay_exposed.webp",
                             feedbackText: "אם נישאר במקום, הגשם ירטיב אותנו ואת כל האוכל והפיקניק ייהרס!"
                         },
                         {
                             label: "להדליק מאוורר",
                             img: "images/genius/gen_unexpected/fan.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">💨🌧️🥶</text></svg>`,
+                            outcomeScene: "images/genius/gen_unexpected/fan.webp",
                             feedbackText: "מאוורר לא יעצור את הגשם היורד מלמעלה, הוא רק יעשה לנו קר ורטוב יותר!"
                         }
                     ],
@@ -18451,29 +18287,25 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     ]
                 },
                 {
-                    scene: "images/genius/gen_unexpected/pipe_scene.webp",
+                    scene: "images/genius/gen_unexpected/gen_unexpected2.webp",
                     prompt: "צינור המים בגינה התחיל לנזול ולהציף את הדשא! מהי הפעולה המהירה והנכונה ביותר לעשות כדי לעצור את ההצפה?",
                     clues: [
-                        { x: 68, y: 55, revealedText: "רמז 1: המים זורמים בלחץ מהצינור השבור ומציפים את הכל 💦" },
-                        { x: 24, y: 72, revealedText: "רמז 2: הברז האדום הגדול (השיבר) שולט על זרימת המים הראשית 🛑" }
+                        { x: 45, y: 50, revealedText: "רמז 1: המים זורמים בלחץ מהצינור השבור ומציפים את הכל 💦" },
+                        { x: 15, y: 45, revealedText: "רמז 2: הברז האדום הגדול (השיבר) שולט על זרימת המים הראשית 🛑" }
                     ],
                     choices: [
                         {
                             label: "לסגור ברז ראשי",
-                            img: "images/genius/gen_unexpected/close_valve.webp",
+                            img: "images/genius/gen_unexpected/close_valve2.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect x="80" y="80" width="120" height="100" fill="#78909c" rx="5"/>
-                                <text x="250" y="140" font-size="40" class="anim-chest">👍😊🎉</text>
-                                <text x="200" y="50" font-size="20" fill="#2e7d32" font-weight="bold" text-anchor="middle">הנזילה נפסקה!</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_unexpected/pipe_fixed.webp",
                             feedbackText: "מצוין! סגירת הברז הראשי מפסיקה מיד את זרם המים בצינור ומונעת הצפה נוספת!"
                         },
                         {
                             label: "להניח סמרטוט",
-                            img: "images/genius/gen_unexpected/rag.webp",
+                            img: "images/genius/gen_unexpected/rag_pipe.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🌊💦😣💦</text></svg>`,
+                            outcomeScene: "images/genius/gen_unexpected/rag_pipe.webp",
                             feedbackText: "סמרטוט יכול לספוג מעט מים, אך זרם המים חזק מדי וההצפה תימשך!"
                         }
                     ],
@@ -18489,35 +18321,32 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים למשחק אלוף השאלות! המטרה היא לשאול שאלות חכמות שיעזרו לנו לגלות דברים נסתרים. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: "images/gen_inquiry_r1.webp",
+                    scene: "images/genius/gen_inquiry/gen_inquiry1.webp",
                     prompt: "חיה מסתורית מתחבאת מאחורי הווילון הסגול הגדול! אנחנו רוצים לגלות מי היא. איזו שאלה תעזור לנו לצמצם את האפשרויות בצורה הטובה ביותר?",
                     clues: [
-                        { x: 50, y: 45, revealedText: "רמז 1: מאחורי הווילון רואים צללית עגולה ורכה ונושרות ממנה נוצות קטנות 🪶" },
-                        { x: 12, y: 55, revealedText: "רמז 2: שאלת מיון טובה עוזרת להבין אם לחיה יש כנפיים והיא יכולה לעוף 🐦" }
+                        { x: 60, y: 45, revealedText: "רמז 1: מאחורי הווילון רואים צללית עגולה ורכה ונושרות ממנה נוצות קטנות 🪶" },
+                        { x: 22, y: 45, revealedText: "רמז 2: שאלת מיון טובה עוזרת להבין אם לחיה יש כנפיים והיא יכולה לעוף 🐦" }
                     ],
                     choices: [
                         {
                             label: "האם היא עפה?",
                             img: "images/genius/gen_inquiry/does_it_fly.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect x="80" y="40" width="240" height="150" fill="#9c27b0" rx="5" opacity="0.3"/>
-                                <text x="200" y="130" font-size="55" class="anim-chest" text-anchor="middle">🦉🎉</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_inquiry/bird_out.webp",
                             feedbackText: "כל הכבוד! זו שאלה מצוינת שמסייעת לנו לדעת מיד אם מדובר בציפור או בחיה אחרת!"
                         },
                         {
                             label: "מה צבע הווילון?",
                             img: "images/genius/gen_inquiry/curtain_color.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">💜🤷‍♂️❓</text></svg>`,
+                            outcomeScene: "images/genius/gen_inquiry/curtain_color.webp",
                             feedbackText: "צבע הווילון הוא סגול, אך זה לא נותן לנו שום מידע על החיה שמתחבאת מאחוריו!"
                         },
                         {
                             label: "האם היא אוהבת שוקולד?",
                             img: "images/genius/gen_inquiry/chocolate.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🍫❓🤔</text></svg>`,
+                            outcomeScene: "images/genius/gen_inquiry/chocolate.webp",
                             feedbackText: "רוב בעלי החיים בטבע אינם אוכלים שוקולד, כך ששאלה זו לא תעזור לנו לזהות את החיה."
                         }
                     ],
@@ -18527,28 +18356,25 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     ]
                 },
                 {
-                    scene: "images/genius/gen_inquiry/mystery_box.webp",
+                    scene: "images/genius/gen_inquiry/gen_inquiry2.webp",
                     prompt: "רועי החביא צעצוע בקופסה. נשמע רעש של גלגלים מסתובבים כשמזיזים אותה! איזו שאלה הכי כדאי לשאול?",
                     clues: [
-                        { x: 38, y: 55, revealedText: "רמז 1: הקופסה סגורה היטב, אך תנועת הגלגלים משמיעה צליל נסיעה ייחודי 🚗" },
-                        { x: 74, y: 58, revealedText: "רמז 2: שאלת קיום גלגלים תעזור לנו לדעת אם מדובר בכלי רכב!" }
+                        { x: 65, y: 45, revealedText: "רמז 1: הקופסה סגורה היטב, אך תנועת הגלגלים משמיעה צליל נסיעה ייחודי 🚗" },
+                        { x: 80, y: 25, revealedText: "רמז 2: שאלת קיום גלגלים תעזור לנו לדעת אם מדובר בכלי רכב!" }
                     ],
                     choices: [
                         {
                             label: "האם יש לו גלגלים?",
                             img: "images/genius/gen_inquiry/wheels.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect x="140" y="80" width="120" height="90" fill="#8d6e63" rx="5" opacity="0.3"/>
-                                <text x="200" y="140" font-size="50" class="anim-chest" text-anchor="middle">🏎️🎉</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_inquiry/toycar_out.webp",
                             feedbackText: "מעולה! שאלת הגלגלים מאשרת מיד את הרעש ששמענו ומכוונת אותנו למכונית צעצוע!"
                         },
                         {
                             label: "האם הוא טעים?",
                             img: "images/genius/gen_inquiry/tasty.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🤮🔒🤔</text></svg>`,
+                            outcomeScene: "images/genius/gen_inquiry/tasty.webp",
                             feedbackText: "צעצועים אינם מיועדים למאכל, כך ששאלה זו אינה מסייעת בפתרון התעלומה."
                         }
                     ],
@@ -18564,35 +18390,32 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים למשחק החלופה הטובה ביותר! המטרה היא להשוות בין בחירות שונות ולבחור את זו המתאימה ביותר. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: "images/gen_better_r1.webp",
+                    scene: "images/genius/gen_better/gen_better1.webp",
                     prompt: "אנחנו צריכים להעביר 5 ארגזי צעצועים כבדים מהחצר אל תוך הבית שנמצא במרחק קצר. מהו הכלי הטוב ביותר למשימה?",
                     clues: [
-                        { x: 18, y: 70, revealedText: "רמז 1: הארגזים כבדים מאוד וקשה לשאת את כולם בידיים יחד 📦" },
-                        { x: 68, y: 75, revealedText: "רמז 2: מריצה בעלת גלגל חזק ושטח פתוח יכולה לשאת משקל רב ביציבות 🛒" }
+                        { x: 14, y: 65, revealedText: "רמז 1: הארגזים כבדים מאוד וקשה לשאת את כולם בידיים יחד 📦" },
+                        { x: 66, y: 62, revealedText: "רמז 2: מריצה בעלת גלגל חזק ושטח פתוח יכולה לשאת משקל רב ביציבות 🛒" }
                     ],
                     choices: [
                         {
                             label: "מריצה גדולה",
                             img: "images/genius/gen_better/wheelbarrow.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect x="250" y="120" width="130" height="70" fill="#a1887f" rx="5"/>
-                                <text x="120" y="160" font-size="45" class="anim-chest">🛒📦📦😊</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_better/wheelbarrow_go.webp",
                             feedbackText: "נכון מאוד! המריצה יציבה, יכולה להכיל את כל הארגזים יחד ומאפשרת להוביל אותם בקלות!"
                         },
                         {
                             label: "שקית נייר",
                             img: "images/genius/gen_better/paper_bag.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🛍️💥💔😭</text></svg>`,
+                            outcomeScene: "images/genius/gen_better/paper_bag.webp",
                             feedbackText: "שקית נייר עדינה תיקרע מיד תחת המשקל הכבד של הארגזים."
                         },
                         {
                             label: "סקייטבורד",
                             img: "images/genius/gen_better/skateboard.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🛹💥🛹🧐</text></svg>`,
+                            outcomeScene: "images/genius/gen_better/skateboard.webp",
                             feedbackText: "הסקייטבורד מהיר, אך הוא לא יציב מספיק והארגזים ייפלו ויישברו בדרך!"
                         }
                     ],
@@ -18602,29 +18425,25 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     ]
                 },
                 {
-                    scene: "images/genius/gen_better/mud_puddle.webp",
+                    scene: "images/genius/gen_better/gen_better2.webp",
                     prompt: "אנחנו צריכים לחצות שלולית בוץ ענקית ועמוקה כדי להגיע לגן. מהי החלופה הטובה ביותר לעבור מבלי להתלכלך?",
                     clues: [
-                        { x: 50, y: 75, revealedText: "רמז 1: שלולית הבוץ עמוקה ורטובה מאוד ואי אפשר לקפוץ מעליה 💦" },
-                        { x: 80, y: 70, revealedText: "רמז 2: הנחת קרשי עץ ארוכים מעל השלולית תיצור גשר יציב ובטוח 🪵" }
+                        { x: 45, y: 72, revealedText: "רמז 1: שלולית הבוץ עמוקה ורטובה מאוד ואי אפשר לקפוץ מעליה 💦" },
+                        { x: 85, y: 85, revealedText: "רמז 2: הנחת קרשי עץ ארוכים מעל השלולית תיצור גשר יציב ובטוח 🪵" }
                     ],
                     choices: [
                         {
                             label: "קרשי עץ",
                             img: "images/genius/gen_better/wood_planks.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <ellipse cx="200" cy="175" rx="90" ry="25" fill="#5d4037"/>
-                                <rect x="120" y="165" width="160" height="10" fill="#a1887f"/>
-                                <text x="200" y="155" font-size="35" class="anim-chest">🚶😊🎉</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_better/planks_cross.webp",
                             feedbackText: "מצוין! הנחת הקרשים מעל השלולית יוצרת גשר בטוח שעליו נוכל ללכת מבלי לגעת בבוץ!"
                         },
                         {
                             label: "נעלי ספורט",
                             img: "images/genius/gen_better/sneakers.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">👟💦💩😣</text></svg>`,
+                            outcomeScene: "images/genius/gen_better/sneakers.webp",
                             feedbackText: "נעלי הספורט יירטבו ויתמלאו בבוץ רטוב מיד כשניכנס לתוך השלולית העמוקה."
                         }
                     ],
@@ -18640,36 +18459,32 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים למשחק דרך אחרת! המטרה היא להפגין גמישות מחשבתית ולמצוא פתרונות עקיפים ומגוונים. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: "images/gen_flexibility_r1.webp",
+                    scene: "images/genius/gen_flexibility/gen_flexibility1.webp",
                     prompt: "השביל הראשי לבית העץ חסום על ידי דב גדול שישן שנת ישרים! אנחנו רוצים להגיע למעלה מבלי להעיר אותו. מצאו את הדרך החלופית.",
                     clues: [
-                        { x: 74, y: 68, revealedText: "רמז 1: הדב הישן קרוב מאוד לסולם הראשי, ואסור לנו לעשות רעש או להפריע לו 🐻" },
-                        { x: 45, y: 35, revealedText: "רמז 2: חבל הטיפוס התלוי מהענף השמאלי מאפשר לעלות בצורה עקיפה ובטוחה 🧗" }
+                        { x: 70, y: 50, revealedText: "רמז 1: הדב הישן קרוב מאוד לסולם הראשי, ואסור לנו לעשות רעש או להפריע לו 🐻" },
+                        { x: 17, y: 40, revealedText: "רמז 2: חבל הטיפוס התלוי מהענף השמאלי מאפשר לעלות בצורה עקיפה ובטוחה 🧗" }
                     ],
                     choices: [
                         {
                             label: "חבל טיפוס",
                             img: "images/genius/gen_flexibility/rope.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect x="250" y="100" width="120" height="120" fill="#8d6e63"/>
-                                <text x="310" y="70" font-size="40" class="anim-chest">🧑😊🎉</text>
-                                <text x="120" y="160" font-size="26">🐻💤</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_flexibility/rope_climb.webp",
                             feedbackText: "מעולה! טיפוס בחבל מהצד הוא פתרון עקיף חכם שמונע לחלוטין את העברת הדב הישן!"
                         },
                         {
                             label: "לעבור ליד הדב",
                             img: "images/genius/gen_flexibility/walk_past_bear.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🐻💥😡😱</text></svg>`,
+                            outcomeScene: "images/genius/gen_flexibility/walk_past_bear.webp",
                             feedbackText: "הדב קרוב מדי לסולם, מעבר ישיר לידו עלול להעיר אותו ולהיות מסוכן מאוד!"
                         },
                         {
                             label: "להעיר את הדב",
                             img: "images/genius/gen_flexibility/megaphone.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🐻💥🤬😭</text></svg>`,
+                            outcomeScene: "images/genius/gen_flexibility/megaphone.webp",
                             feedbackText: "להעיר דב פראי ישן זהו רעיון לא בטוח שעלול להפחיד אותו ואותנו."
                         }
                     ],
@@ -18679,32 +18494,25 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     ]
                 },
                 {
-                    scene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #cfd8dc, #b0bec5); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect x="180" y="60" width="40" height="160" fill="#37474f"/>
-                                <circle cx="200" cy="180" r="10" fill="#ffd54f" class="anim-bounce"/>
-                                <text x="200" y="185" font-size="12" fill="#000" font-weight="bold" text-anchor="middle">🔑</text>
-                            </svg>`,
+                    scene: "images/genius/gen_flexibility/gen_flexibility2.webp",
                     prompt: "מפתח הזהב נפל לצינור מים צר ועמוק באדמה. אי אפשר להגיע אליו עם הידיים. איזו דרך חלופית תעזור לנו להוציא אותו?",
                     clues: [
-                        { x: 50, y: 78, revealedText: "רמז 1: המפתח עשוי ממתכת ברזל כבדה, והצינור צר ואי אפשר להכניס יד 🔑" },
-                        { x: 30, y: 55, revealedText: "רמז 2: מגנט מושך אליו חפצי מתכת חזק מאוד ונקשר בקלות לחוט 🧲" }
+                        { x: 50, y: 88, revealedText: "רמז 1: המפתח עשוי ממתכת ברזל כבדה, והצינור צר ואי אפשר להכניס יד 🔑" },
+                        { x: 36, y: 16, revealedText: "רמז 2: מגנט מושך אליו חפצי מתכת חזק מאוד ונקשר בקלות לחוט 🧲" }
                     ],
                     choices: [
                         {
                             label: "ענף עם מגנט",
-                            img: "images/genius/gen_flexibility/magnet_stick.webp",
+                            img: "images/genius/gen_flexibility/branch_magnet.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect x="180" y="60" width="40" height="160" fill="#37474f"/>
-                                <text x="200" y="80" font-size="30" class="anim-chest">🧲🔑😊🎉</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_flexibility/key_out.webp",
                             feedbackText: "מדהים! מפתח הזהב עשוי מתכת ולכן המגנט יימשך אליו ויאפשר למשוך אותו החוצה בקלות!"
                         },
                         {
                             label: "לשפוך חול",
                             img: "images/genius/gen_flexibility/sand.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🕳️❌🏜️🧐</text></svg>`,
+                            outcomeScene: "images/genius/gen_flexibility/sand.webp",
                             feedbackText: "שפיכת חול לתוך הצינור רק תכסה ותקבור את המפתח עמוק יותר באדמה!"
                         }
                     ],
@@ -18720,25 +18528,18 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים למשחק מפענחי התבניות! עלינו לזהות את החוקיות ולגלות מה מגיע בהמשך הסדרה. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: "images/gen_patterns_r1.webp",
+                    scene: "images/genius/gen_patterns/gen_patterns1.webp",
                     prompt: "שער המקדש ייפתח רק אם נשלים את סדרת הצבעים שעל הדלת! מהו העיגול הבא שצריך לשים בתבנית?",
                     clues: [
-                        { x: 35, y: 55, revealedText: "רמז 1: הסדרה מראה צבעים שחוזרים על עצמם לסירוגין: אדום, כחול, אדום, כחול... 🔴🔵" },
-                        { x: 74, y: 55, revealedText: "רמז 2: המקום הריק מגיע מיד לאחר העיגול הכחול האחרון בסדרה 🔍" }
+                        { x: 40, y: 47, revealedText: "רמז 1: הסדרה מראה צבעים שחוזרים על עצמם לסירוגין: אדום, כחול, אדום, כחול... 🔴🔵" },
+                        { x: 82, y: 47, revealedText: "רמז 2: המקום הריק מגיע מיד לאחר העיגול הכחול האחרון בסדרה 🔍" }
                     ],
                     choices: [
                         {
                             label: "עיגול אדום",
                             img: `<svg viewBox="0 0 100 100" style="width:100%;height:100%;"><circle cx="50" cy="50" r="30" fill="#f44336"/></svg>`,
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <circle cx="90" cy="115" r="20" fill="#f44336"/>
-                                <circle cx="140" cy="115" r="20" fill="#2196f3"/>
-                                <circle cx="190" cy="115" r="20" fill="#f44336"/>
-                                <circle cx="240" cy="115" r="20" fill="#2196f3"/>
-                                <circle cx="290" cy="115" r="20" fill="#f44336" class="anim-chest"/>
-                                <text x="200" y="50" font-size="24" fill="#2e7d32" font-weight="bold" text-anchor="middle">השער נפתח! 🔓🎉</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_patterns/temple_open.webp",
                             feedbackText: "נכון מאוד! התבנית מתחלפת בין אדום לכחול. אחרי עיגול כחול מגיע תורו של העיגול האדום!"
                         },
                         {
@@ -18755,31 +18556,18 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     ]
                 },
                 {
-                    scene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #e8f5e9, #a5d6a7); width:100%; max-height:30vh; border-radius:20px;">
-                                <path d="M50,150 L350,150" stroke="#8d6e63" stroke-width="8"/>
-                                <text x="80" y="140" font-size="22" class="anim-bounce">⭐</text>
-                                <text x="130" y="140" font-size="22" class="anim-bounce">⭐</text>
-                                <text x="180" y="140" font-size="22">🌙</text>
-                                <text x="230" y="140" font-size="22" class="anim-bounce">⭐</text>
-                                <text x="280" y="140" font-size="22" class="anim-bounce">⭐</text>
-                                <rect x="315" y="115" width="30" height="30" fill="none" stroke="#388e3c" stroke-dasharray="4 2" stroke-width="2"/>
-                                <text x="45" y="145" font-size="22">🐌</text>
-                            </svg>`,
+                    scene: "images/genius/gen_patterns/gen_patterns2.webp",
                     prompt: "צריך לעזור לשבלול הקטן לעבור את השביל לפי תבנית של צורות: כוכב, כוכב, ירח, כוכב, כוכב... מה הצורה הבאה בתור?",
                     clues: [
-                        { x: 38, y: 55, revealedText: "רמז 1: התבנית חוזרת על עצמה: שני כוכבים ואז ירח אחד ⭐⭐🌙" },
-                        { x: 78, y: 55, revealedText: "רמז 2: כרגע מופיעים שני כוכבים ברצף, ולכן אחריהם מגיע..." }
+                        { x: 40, y: 49, revealedText: "רמז 1: התבנית חוזרת על עצמה: שני כוכבים ואז ירח אחד ⭐⭐🌙" },
+                        { x: 90, y: 49, revealedText: "רמז 2: כרגע מופיעים שני כוכבים ברצף, ולכן אחריהם מגיע..." }
                     ],
                     choices: [
                         {
                             label: "ירח",
                             img: "images/genius/gen_patterns/moon.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <path d="M50,150 L350,150" stroke="#8d6e63" stroke-width="8"/>
-                                <text x="325" y="140" font-size="22" class="anim-chest">🌙</text>
-                                <text x="200" y="80" font-size="30" class="anim-bounce">🐌😊🎉</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_patterns/snail_pass.webp",
                             feedbackText: "כל הכבוד! התבנית היא שני כוכבים ולאחריהם ירח. אחרי שני כוכבים מגיע ירח!"
                         },
                         {
@@ -18802,34 +18590,32 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים למשחק מבוך ההחלטות! עלינו לקבל החלטות נבונות ולבחור את המסלול הבטוח ביותר. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: "images/gen_decisions_r1.webp",
+                    scene: "images/genius/gen_decisions/gen_decisions1.webp",
                     prompt: "לפנינו שלושה שבילים שונים המובילים אל בית המשחקים. באיזה שביל הכי בטוח ומהיר ללכת?",
                     clues: [
-                        { x: 68, y: 40, revealedText: "רמז 1: בשביל העליון יש להבות אש חמות, ובשביל התחתון יש שער נעול 🔒" },
-                        { x: 68, y: 76, revealedText: "רמז 2: השביל האמצעי מלא בפרחים יפים והוא פתוח ונקי ממכשולים 🌸" }
+                        { x: 57, y: 12, revealedText: "רמז 1: בשביל העליון יש להבות אש חמות, ובשביל התחתון יש שער נעול 🔒" },
+                        { x: 45, y: 48, revealedText: "רמז 2: השביל האמצעי מלא בפרחים יפים והוא פתוח ונקי ממכשולים 🌸" }
                     ],
                     choices: [
                         {
                             label: "שביל הפרחים",
                             img: "images/genius/gen_decisions/flower_path.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <text x="200" y="130" font-size="50" class="anim-chest" text-anchor="middle">🏡🧑😊🎉</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_decisions/flower_arrive.webp",
                             feedbackText: "מצוין! שביל הפרחים הוא השביל הבטוח והפתוח ביותר להגיע איתו ישר אל היעד!"
                         },
                         {
                             label: "שביל האש",
                             img: "images/genius/gen_decisions/fire_path.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🔥😱😭🚒</text></svg>`,
+                            outcomeScene: "images/genius/gen_decisions/fire_path.webp",
                             feedbackText: "זה שביל מסוכן מאוד! האש עלולה לשרוף אותנו, עדיף להימנע ממנה."
                         },
                         {
                             label: "השביל הנעול",
                             img: "images/genius/gen_decisions/locked_gate.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🚧🔒🤷‍♂️🧐</text></svg>`,
+                            outcomeScene: "images/genius/gen_decisions/locked_gate.webp",
                             feedbackText: "השער נעול ואין לנו מפתח כרגע, השביל הזה חסום ולא נוכל לעבור בו!"
                         }
                     ],
@@ -18839,35 +18625,25 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     ]
                 },
                 {
-                    scene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #eceff1, #b0bec5); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect x="50" y="140" width="300" height="20" fill="#90a4ae"/>
-                                <!-- Rolling stones falling down -->
-                                <circle cx="200" cy="80" r="10" fill="#78909c" class="anim-bounce"/>
-                                <circle cx="230" cy="90" r="8" fill="#78909c" class="anim-bounce"/>
-                                <text x="180" y="70" font-size="16">⚠️ נפילת אבנים</text>
-                                <text x="70" y="130" font-size="30">🧑</text>
-                            </svg>`,
+                    scene: "images/genius/gen_decisions/gen_decisions2.webp",
                     prompt: "אנחנו רוצים לעבור את גשר העץ הרעוע, אבל יש עליו אבנים מתגלגלות. מה יעזור לנו לחצות אותו בבטחה?",
                     clues: [
-                        { x: 50, y: 40, revealedText: "רמז 1: יש סכנה של נפילת אבנים קטנות וקשות מלמעלה על הראש 🪨" },
-                        { x: 74, y: 70, revealedText: "רמז 2: קדת בטיחות מיועדת להגן על הראש מפני מכות ועצמים נופלים 🪖" }
+                        { x: 49, y: 35, revealedText: "רמז 1: יש סכנה של נפילת אבנים קטנות וקשות מלמעלה על הראש 🪨" },
+                        { x: 12, y: 37, revealedText: "רמז 2: קדת בטיחות מיועדת להגן על הראש מפני מכות ועצמים נופלים 🪖" }
                     ],
                     choices: [
                         {
                             label: "קדת בטיחות",
                             img: "images/genius/gen_decisions/helmet.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect x="50" y="140" width="300" height="20" fill="#90a4ae"/>
-                                <text x="200" y="130" font-size="40" class="anim-chest">🪖🧑😊🎉</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_decisions/helmet_bridge.webp",
                             feedbackText: "מעולה! חבישת קדת בטיחות תשמור על הראש שלנו מוגן מפני אבנים קטנות שעלולות ליפול!"
                         },
                         {
                             label: "משקפי שמש",
                             img: "images/genius/gen_decisions/sunglasses.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🕶️💥🪨😣</text></svg>`,
+                            outcomeScene: "images/genius/gen_decisions/sunglasses.webp",
                             feedbackText: "משקפי שמש מגנים מפני אור השמש, אך הם אינם מגינים על הראש מפני מכות של אבנים."
                         }
                     ],
@@ -18883,35 +18659,32 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים למשחק ניסוי וטעייה! לפעמים צריך לנסות ולתקן כמה פעמים כדי להצליח. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: "images/gen_iteration_r1.webp",
+                    scene: "images/genius/gen_iteration/gen_iteration1.webp",
                     prompt: "רועי רוצה לשגר את רקטת הצעצוע שלו כך שתנחת בדיוק על המשטח הירוק. השיגור הראשון בזווית נמוכה נכשל והיא פגעה באדמה. מה כדאי לעשות?",
                     clues: [
-                        { x: 38, y: 75, revealedText: "רמז 1: הרקטה עפה במסלול נמוך מדי ונפלה מהר בגלל שזווית המשגר הייתה מכוונת למטה 🚀" },
-                        { x: 78, y: 68, revealedText: "רמז 2: אם נרים את כיוון קנה המשגר למעלה, הרקטה תעוף בקשת גבוהה ותגיע רחוק יותר 🗼" }
+                        { x: 57, y: 68, revealedText: "רמז 1: הרקטה עפה במסלול נמוך מדי ונפלה מהר בגלל שזווית המשגר הייתה מכוונת למטה 🚀" },
+                        { x: 22, y: 72, revealedText: "רמז 2: אם נרים את כיוון קנה המשגר למעלה, הרקטה תעוף בקשת גבוהה ותגיע רחוק יותר 🗼" }
                     ],
                     choices: [
                         {
                             label: "להגביה זווית",
-                            img: "images/genius/gen_iteration/rocket_high_angle.webp",
+                            img: "images/genius/gen_iteration/rocket_high.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect x="280" y="150" width="80" height="15" fill="#4caf50" rx="3"/>
-                                <text x="320" y="130" font-size="30" class="anim-chest">🚀😊🎉</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_iteration/rocket_landed.webp",
                             feedbackText: "נכון מאוד! הגבהת הזווית גרמה לרקטה לעוף גבוה ורחוק יותר בדיוק עד למשטח הירוק!"
                         },
                         {
                             label: "להנמיך זווית",
-                            img: "images/genius/gen_iteration/rocket_low_angle.webp",
+                            img: "images/genius/gen_iteration/rocket_low.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🚀💥💥😭</text></svg>`,
+                            outcomeScene: "images/genius/gen_iteration/rocket_low.webp",
                             feedbackText: "אם ננמיך את הזווית עוד יותר, הרקטה תיפול לאדמה מהר יותר ותפספס בגדול."
                         },
                         {
                             label: "לוותר",
                             img: "images/genius/gen_iteration/giving_up.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">❌😔💔🚶‍♂️</text></svg>`,
+                            outcomeScene: "images/genius/gen_iteration/giving_up.webp",
                             feedbackText: "אנחנו לא מוותרים! כדאי לנסות שוב ולשנות את הזווית של המשגר כדי להצליח!"
                         }
                     ],
@@ -18921,37 +18694,25 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     ]
                 },
                 {
-                    scene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #81d4fa, #e1f5fe); width:100%; max-height:30vh; border-radius:20px;">
-                                <circle cx="320" cy="100" r="25" fill="none" stroke="#e91e63" stroke-width="6"/>
-                                <circle cx="320" cy="100" r="10" fill="#e91e63"/>
-                                <!-- Wind blowing left indicator -->
-                                <path d="M120,40 L80,40 M110,30 L85,30 M100,50 L75,50" stroke="#0288d1" stroke-width="3" stroke-linecap="round"/>
-                                <text x="90" y="70" font-size="14" fill="#0288d1" font-weight="bold">רוח שמאלה 💨</text>
-                                <!-- Missed throw path -->
-                                <path d="M60,160 Q150,80 260,110" stroke="#ffd54f" stroke-dasharray="4 2" stroke-width="3" fill="none"/>
-                                <text x="270" y="125" font-size="16">❌</text>
-                            </svg>`,
+                    scene: "images/genius/gen_iteration/gen_iteration2.webp",
                     prompt: "אנחנו מנסים לקלוע את כדור הסל לתוך הסל, אבל יש רוח חזקה שדוחפת את הכדור שמאלה והוא מפספס. איך כדאי לזרוק בפעם הבאה?",
                     clues: [
-                        { x: 23, y: 22, revealedText: "רמז 1: הרוח נושבת בכיוון שמאל ודוחפת את הכדור שמאלה במהלך המעוף שלו 💨" },
-                        { x: 78, y: 48, revealedText: "רמז 2: אם נזרוק מעט ימינה, הרוח תסיט את הכדור שמאלה בדיוק לתוך מרכז הסל 🏀" }
+                        { x: 85, y: 20, revealedText: "רמז 1: הרוח נושבת בכיוון שמאל ודוחפת את הכדור שמאלה במהלך המעוף שלו 💨" },
+                        { x: 57, y: 25, revealedText: "רמז 2: אם נזרוק מעט ימינה, הרוח תסיט את הכדור שמאלה בדיוק לתוך מרכז הסל 🏀" }
                     ],
                     choices: [
                         {
                             label: "לזרוק ימינה",
                             img: "images/genius/gen_iteration/ball_right.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <circle cx="320" cy="100" r="25" fill="none" stroke="#e91e63" stroke-width="6"/>
-                                <text x="320" y="110" font-size="30" class="anim-chest">🏀🏀😊🎉</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_iteration/ball_in.webp",
                             feedbackText: "מעולה! זריקה מעט ימינה מפצה על כיוון הרוח השמאלי והכדור נכנס ישר לתוך הרשת!"
                         },
                         {
                             label: "לזרוק שמאלה",
                             img: "images/genius/gen_iteration/ball_left.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🏀💨💨💨❌</text></svg>`,
+                            outcomeScene: "images/genius/gen_iteration/ball_left.webp",
                             feedbackText: "הרוח כבר דוחפת שמאלה. אם נזרוק שמאלה, הכדור יפספס את הסל במרחק גדול עוד יותר."
                         }
                     ],
@@ -18967,34 +18728,32 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             introGoalText: "ברוכים הבאים למשחק המאמן הצעיר! עלינו ללמד את חברנו הרובוט את השלבים הנכונים לביצוע פעולות יומיות. לחצו על הרמזים כדי להתחיל!",
             rounds: [
                 {
-                    scene: "images/gen_coaching_r1.webp",
+                    scene: "images/genius/gen_coaching/gen_coaching1.webp",
                     prompt: "הרובוט רוצה ללמוד איך לצחצח שיניים בצורה נכונה. מהו השלב הראשון שעלינו ללמד אותו לעשות?",
                     clues: [
-                        { x: 12, y: 65, revealedText: "רמז 1: מברשת השיניים צריכה להיות מוכנה עם משחת שיניים עליה 🪥" },
-                        { x: 30, y: 75, revealedText: "רמז 2: אי אפשר לצחצח ביעילות ללא הנחת משחה תחילה על סיבי המברשת 🧴" }
+                        { x: 64, y: 15, revealedText: "רמז 1: מברשת השיניים צריכה להיות מוכנה עם משחת שיניים עליה 🪥" },
+                        { x: 77, y: 70, revealedText: "רמז 2: אי אפשר לצחצח ביעילות ללא הנחת משחה תחילה על סיבי המברשת 🧴" }
                     ],
                     choices: [
                         {
                             label: "לשים משחה",
                             img: "images/genius/gen_coaching/toothpaste.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <text x="200" y="130" font-size="55" class="anim-chest" text-anchor="middle">🤖🪥✨😊</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_coaching/robot_paste.webp",
                             feedbackText: "נכון מאוד! השלב הראשון והחשוב ביותר הוא להכין את המברשת עם מעט משחת שיניים!"
                         },
                         {
                             label: "לשטוף את הפה",
                             img: "images/genius/gen_coaching/rinse_water.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🥛💦🤖🧐</text></svg>`,
+                            outcomeScene: "images/genius/gen_coaching/rinse_water.webp",
                             feedbackText: "שטיפת הפה במים מיועדת לשלב הסיום, לאחר שכבר ניקינו את השיניים עם המברשת!"
                         },
                         {
                             label: "להחזיר לארון",
                             img: "images/genius/gen_coaching/cabinet.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🚪🔒🤖😔</text></svg>`,
+                            outcomeScene: "images/genius/gen_coaching/cabinet.webp",
                             feedbackText: "אם נחזיר את המברשת לארון מיד לפני שהתחלנו, הרובוט לא יצליח לצחצח את שיניו!"
                         }
                     ],
@@ -19004,34 +18763,25 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     ]
                 },
                 {
-                    scene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #fff8e1, #ffe082); width:100%; max-height:30vh; border-radius:20px;">
-                                <rect x="260" y="130" width="80" height="70" fill="#8d6e63" rx="10"/>
-                                <rect x="280" y="150" width="40" height="50" fill="#5d4037" rx="3"/>
-                                <text x="100" y="170" font-size="50" class="anim-floating">🤖</text>
-                                <text x="100" y="110" font-size="14" fill="#3e2723" font-weight="bold">רובי רוצה לשתול פרח!</text>
-                                <rect x="30" y="120" width="30" height="20" fill="#ffd54f" class="anim-bounce"/>
-                                <text x="45" y="155" font-size="12" font-weight="bold">זרעים 🌱</text>
-                            </svg>`,
+                    scene: "images/genius/gen_coaching/gen_coaching2.webp",
                     prompt: "אנחנו רוצים ללמד את רובי הרובוט כיצד לשתול פרח יפה בעציץ שלו. מהו השלב הראשון שעליו לבצע?",
                     clues: [
-                        { x: 74, y: 70, revealedText: "רמז 1: כדי להניח את הזרעים באדמה בצורה בטוחה, צריך קודם כל שיהיה להם מקום 🕳️" },
-                        { x: 12, y: 68, revealedText: "רמז 2: כף החפירה מיועדת לחפור גומה קטנה ומתאימה בתוך אדמת העציץ 🥄" }
+                        { x: 48, y: 55, revealedText: "רמז 1: כדי להניח את הזרעים באדמה בצורה בטוחה, צריך קודם כל שיהיה להם מקום 🕳️" },
+                        { x: 18, y: 85, revealedText: "רמז 2: כף החפירה מיועדת לחפור גומה קטנה ומתאימה בתוך אדמת העציץ 🥄" }
                     ],
                     choices: [
                         {
                             label: "לחפור גומה",
                             img: "images/genius/gen_coaching/dig_hole.webp",
                             tier: "best",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background: linear-gradient(to bottom, #c8e6c9, #e8f5e9); width:100%; max-height:30vh; border-radius:20px;">
-                                <text x="200" y="130" font-size="50" class="anim-chest" text-anchor="middle">🤖🕳️🌱😊🎉</text>
-                            </svg>`,
+                            outcomeScene: "images/genius/gen_coaching/robot_dig.webp",
                             feedbackText: "כל הכבוד! כדי לשתול זרע, קודם כל צריך לחפור גומה קטנה באדמה שבה נניח את הזרעים!"
                         },
                         {
                             label: "להשקות במים",
                             img: "images/genius/gen_coaching/watering_can.webp",
                             tier: "poor",
-                            outcomeScene: `<svg viewBox="0 0 400 220" style="background:#ffebee; width:100%; max-height:30vh; border-radius:20px;"><text x="200" y="130" font-size="50" text-anchor="middle">🚿💦🤖🤨</text></svg>`,
+                            outcomeScene: "images/genius/gen_coaching/watering_can.webp",
                             feedbackText: "אנחנו משקים במים רק בסוף, לאחר שהזרע כבר מונח בתוך האדמה ומכוסה היטב!"
                         }
                     ],

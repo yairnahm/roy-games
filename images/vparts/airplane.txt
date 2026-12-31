@@ -1,0 +1,5 @@
+Image file: airplane.webp
+Created: 2026-12-31 with ChatGPT
+Cropped from a 3x2 picture sheet, cell: row 2, left; plain side background extended to 16:9
+Prompt:
+Generate a new image, wide landscape 3:2: a picture sheet with exactly 6 equal SQUARE panels, 3 columns and 2 rows, filling the whole image edge to edge with no gaps and no borders. Each panel shows ONE very big vehicle from the side, whole, filling almost the whole panel, on a plain single-color pastel background, a different pastel color in every panel. Same bright friendly 3D cartoon style, no text, no letters, no numbers, no people. Row 1: a red fire truck with a ladder (pale blue background); a yellow school bus (pale green background); a green farm tractor with one huge back wheel and one small front wheel (pale yellow background). Row 2: a white and blue airplane (pale orange background); an orange helicopter with a big rotor on top and a small tail rotor (pale purple background); a purple steam train engine with a chimney (pale pink background).

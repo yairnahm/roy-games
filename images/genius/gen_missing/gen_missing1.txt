@@ -1,0 +1,4 @@
+Image file: gen_missing1.webp
+Created: 2026-12-31 with ChatGPT
+Prompt:
+Generate an image, wide landscape 3:2. Bright friendly 3D cartoon for a young children's thinking game, simple uncluttered background, no letters and no words. Scene: a big friendly metal safe seen straight from the front. On its door is one large horizontal row of exactly FOUR big square tiles: the first tile shows the digit 2, the second tile shows the digit 4, the third tile is EMPTY with a glowing question mark, the fourth tile shows the digit 8. The digits are huge and very clear. On the left stands a 5-year-old boy with short black hair and a yellow T-shirt looking at the tiles through a magnifying glass. On the right, on a small table, lies an open notebook with a drawing of two little apples plus two little apples. Keep everything important inside the middle 75% of the height.

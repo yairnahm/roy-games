@@ -1,0 +1,5 @@
+Image file: garbage.webp
+Created: 2026-12-31 with ChatGPT
+Cropped from a 3x2 picture sheet, cell: row 2, right; plain side background extended to 16:9
+Prompt:
+Generate a new image, wide landscape 3:2: a picture sheet with exactly 6 equal SQUARE panels, 3 columns and 2 rows, filling the whole image edge to edge with no gaps and no borders. Each panel shows ONE very big vehicle from the side, whole, filling almost the whole panel, on a plain single-color pastel background, a different pastel color in every panel. Same bright friendly 3D cartoon style, no text, no letters, no numbers, no people. Row 1: a yellow excavator digger with a raised bucket arm (pale blue background); a pink bicycle (pale green background); a blue sailing boat with a big white sail and a red flag (pale yellow background). Row 2: a silver and red space rocket standing upright with fins (pale purple background); a blue motorcycle (pale orange background); a green garbage truck (pale pink background).

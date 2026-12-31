@@ -1,0 +1,4 @@
+Image file: gem_bridge.webp
+Created: 2026-12-31 with ChatGPT
+Prompt:
+Generate an image, wide landscape 3:2. Bright friendly 3D cartoon for a young children's thinking game, simple uncluttered background, no text and no letters. Scene, straight side view: a bridge over a river made of big flat pattern pieces standing in one row. From left to right the pieces are exactly: a red CIRCLE, a blue SQUARE, a red CIRCLE, a blue SQUARE, and then one EMPTY place, shown as a dashed white outline box with a white question mark inside, right after the last blue square. A small red toy car with friendly worried eyes waits on the left bank to cross. Pieces are large, equal in size and in a perfectly regular row. Keep everything important inside the middle 75% of the height.

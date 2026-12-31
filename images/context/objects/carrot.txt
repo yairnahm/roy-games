@@ -1,0 +1,5 @@
+Image file: carrot.webp
+Created: 2026-12-31 with ChatGPT
+Cropped from a 3x2 picture sheet, cell: row 2, right
+Prompt:
+Generate a new image, wide landscape 3:2: a picture sheet with exactly 6 equal SQUARE panels, 3 columns and 2 rows, filling the whole image edge to edge with no gaps and no borders. Every panel has a plain light cream background and one clear centered mini scene, shown whole, bright friendly 3D cartoon style, no text, no letters, no numbers. The boy is always the same: small boy, short black hair, yellow T-shirt. The robot is always the same: small friendly blue robot. Row 1: the boy wearing a yellow safety helmet walking safely and happily on a wooden bridge, a few small stones lying around; a red toy rocket standing upright on a round green landing pad with the boy cheering next to it; an orange basketball dropping into a basketball hoop with the boy cheering below. Row 2: the blue robot smiling while squeezing toothpaste onto a toothbrush; the blue robot smiling while digging a small hole with a trowel in the soil of a flower pot; one single big orange carrot with green leaves and nothing else.

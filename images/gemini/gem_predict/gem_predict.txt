@@ -1,0 +1,4 @@
+Image file: gem_predict.webp
+Created: 2026-12-31 with ChatGPT
+Prompt:
+Generate an image, wide landscape 3:2. Bright friendly 3D cartoon for a young children's thinking game, simple uncluttered background, no text and no letters. Scene, side view like a puzzle: a straight horizontal path made of identical long RECTANGULAR purple stone slabs laid in one row from left to right over a shallow stream. Exactly ONE slab is missing in the middle, leaving a clear rectangular gap with a dashed white rectangular outline showing the shape of the missing slab. A 5-year-old boy with short black hair and a yellow T-shirt stands on the slabs at the left, stopped just before the gap, looking at it. At the right end stands a beautiful castle. Keep everything important inside the middle 75% of the height.

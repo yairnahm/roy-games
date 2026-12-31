@@ -1,0 +1,4 @@
+Image file: plant_poster.webp
+Created: 2026-12-31 with ChatGPT
+Prompt:
+Generate an image, wide landscape 3:2. Bright friendly 3D cartoon for a young children's thinking game, simple uncluttered background, no text and no letters. Scene: a small sunny greenhouse room. In the center on a wooden table stands a pot with a wilted, drooping, dry brownish plant. On the wall at the upper right hangs a big framed poster, a picture clue in three parts from left to right: a BLUE rain cloud with blue drops, then an arrow, then a tall healthy blooming green plant. The poster is large and easy to understand. Nothing else in the room draws attention. Keep everything important inside the middle 75% of the height.

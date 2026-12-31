@@ -1,0 +1,7 @@
+Image file: gen_iteration1.webp
+Created: 2026-12-31 with ChatGPT
+Prompt:
+Generate a new image, wide landscape 3:2. Same style and same boy, no text and no letters. Scene, side view on a flat green field: on the far left a toy rocket launcher ramp is tilted at a very LOW angle, almost flat to the ground. A dotted white line shows the flight of the red toy rocket: a short low arc that ends early. The rocket has crashed nose-down into the grass in the MIDDLE of the field, with a little dust. On the far right, much further away, stands a big round red and white target on a stand, untouched and with nothing in it. The boy stands beside the launcher, disappointed and thinking. Keep everything important inside the middle 75% of the height.
+
+Follow-up edit prompt:
+Edit this last image: replace the round red and white target on the far right with a big round bright GREEN landing pad lying flat on the ground, empty, with a small green flag beside it. Make the ground of the whole field light sandy yellow instead of grass, so that the green landing pad is the only green surface. The rocket still lies crashed nose-down in the sand in the middle, far before the pad. Keep everything else the same.

@@ -1,0 +1,7 @@
+Image file: gen_better1.webp
+Created: 2026-12-31 with ChatGPT
+Prompt:
+Generate a new image, wide landscape 3:2. Same style and same boy with short black hair and yellow T-shirt, no text and no letters. Scene: a garden path. On the left lie exactly FIVE big heavy brown cardboard boxes in a pile. The boy stands beside them, sweating and tired, trying to lift one heavy box. A path leads from the boxes to a cozy house with an open door on the right. In the middle beside the path stands an empty green garden wheelbarrow. No other people. Keep everything important inside the middle 75% of the height.
+
+Follow-up edit prompt:
+Edit this last image: remove the single top box from the pile, so that the pile has exactly FOUR boxes (two on two) and together with the box in the boy's arms there are exactly FIVE boxes in the whole picture. Keep everything else exactly the same.
