@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2026-12-31-v210-taps-landscape-reading -->
+<!DOCTYPE html><!-- build: 2026-12-31-v211-taps-landscape-reading -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -1048,7 +1048,7 @@
         .sharing-img-btn:hover { transform:scale(1.04); box-shadow:0 12px 28px rgba(0,0,0,0.28); }
         .sharing-img-btn:active { transform:scale(0.96); }
         .sharing-img-btn:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
-        .sharing-img-btn.growth-narrate-active { opacity:0.75 !important; border-color:#ffc107 !important; box-shadow:0 0 0 4px rgba(255,193,7,0.4) !important; }
+        .sharing-img-btn.growth-narrate-active { opacity:1 !important; border-color:#ffc107 !important; box-shadow:0 0 0 4px rgba(255,193,7,0.4) !important; }
         .sharing-img-btn.correct-flash { border-color:#4CAF50; box-shadow:0 0 0 6px #4CAF50; }
         .sharing-img-btn.wrong-flash { border-color:#f44336; animation:shake 0.5s ease; }
 
@@ -3318,7 +3318,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v210</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v211</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -10691,10 +10691,11 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         onEndCalled = true;
                         if (onEnd) onEnd();
                     };
-                    var spoken = false;
+                    var run = gameRunId;
                     function useTts() {
                         if (settled) return;
                         settled = true;
+                        if (a !== _currentAudio || run !== gameRunId) { if (run === gameRunId) safeOnEnd(); return; }   // הוחלף או שיצאנו מהמשחק: לא ממשיכים לדבר
                         speakLetter(speakText, 'he', safeOnEnd);
                     }
                     if (onEnd) {
@@ -11684,10 +11685,11 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         onEndCalled = true;
                         if (onEnd) onEnd();
                     };
-                    var spoken = false;
+                    var run = gameRunId;
                     function useTts() {
                         if (settled) return;
                         settled = true;
+                        if (a !== _currentAudio || run !== gameRunId) { if (run === gameRunId) safeOnEnd(); return; }   // הוחלף או שיצאנו מהמשחק: לא ממשיכים לדבר
                         speakLetter(speakText, 'he', safeOnEnd);
                     }
                     if (onEnd) {
@@ -11715,22 +11717,25 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     '<p class="sharing-question" id="sh-q">' + scene.question + ' 🔊</p>' +
                     renderMediaHTML('sh-situation', 'sharing-situation-img', scene.situation) +
                     '<div class="sharing-img-choices" id="sh-choices">' +
-                    '<button class="sharing-img-btn" id="sh-left" disabled>' + renderMediaHTML('', '', leftImg) + '</button>' +
-                    '<button class="sharing-img-btn" id="sh-right" disabled>' + renderMediaHTML('', '', rightImg) + '</button>' +
+                    '<button class="sharing-img-btn" id="sh-left"' + (goodOnRight ? '' : ' data-correct="1"') + '>' + renderMediaHTML('', '', leftImg) + '</button>' +
+                    '<button class="sharing-img-btn" id="sh-right"' + (goodOnRight ? ' data-correct="1"' : '') + '>' + renderMediaHTML('', '', rightImg) + '</button>' +
                     '</div></div>';
 
                 get('sh-q').onclick = function(){ playAudioWithCallback(scene.qAudio, null, scene.speakQ); };
 
                 // מקריאים קודם את השאלה, ואז את שתי הבחירות בזו אחר זו (כשהמוקד מודגש והשנייה מעומעמת),
-                // ורק אחרי ששתיהן הוקראו - מאפשרים לבחור.
+                // אפשר לבחור בכל רגע; בחירה עוצרת את ההקראה.
+                var chosen = false;
                 function narrateChoice(btn, otherBtn, text, audio, onDone) {
+                    if (chosen) return;
                     btn.classList.add('growth-narrate-active');
                     otherBtn.classList.remove('growth-narrate-active');
                     playAudioWithCallback(audio, onDone, text);
                 }
                 playAudioWithCallback(scene.qAudio, function() {
                     var leftBtn = get('sh-left'), rightBtn = get('sh-right');
-                    if (!leftBtn || !rightBtn) return;
+                    if (!leftBtn || !rightBtn || chosen) return;
+                    leftBtn.disabled = false; rightBtn.disabled = false;
                     var leftText  = goodOnRight ? scene.badText  : scene.goodText;
                     var leftAudio = goodOnRight ? scene.badAudio : scene.goodAudio;
                     var rightText  = goodOnRight ? scene.goodText  : scene.badText;
@@ -11739,8 +11744,6 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         narrateChoice(rightBtn, leftBtn, rightText, rightAudio, function() {
                             leftBtn.classList.remove('growth-narrate-active');
                             rightBtn.classList.remove('growth-narrate-active');
-                            leftBtn.disabled = false;
-                            rightBtn.disabled = false;
                         });
                     });
                 }, scene.speakQ);
@@ -11748,6 +11751,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 function onChoice(isCorrect, clickedBtn) {
                     if (isProcessing) return;
                     isProcessing = true;
+                    chosen = true;
+                    ['sh-left', 'sh-right'].forEach(function(x){ get(x).classList.remove('growth-narrate-active'); });
                     get('sh-choices').querySelectorAll('button').forEach(function(b){ b.disabled = true; });
                     if (isCorrect) {
                         clickedBtn.classList.add('correct-flash');
