@@ -1,0 +1,5 @@
+rs_box.webp
+נוצר ב-ChatGPT, 2027-01-01. נחתך מגיליון 3x2: שורה 1, עמודה 1.
+
+פרומפט:
+Generate a new image, wide landscape 3:2: a picture sheet with exactly 6 equal SQUARE panels, 3 columns and 2 rows, filling the whole image edge to edge, no gaps, no borders. Each panel has the same plain pale cream background with just the few objects needed. Bright friendly polished 3D cartoon film style, big clear expressive characters, one obvious situation per panel, whole scene inside the panel. No text, no letters, no numbers. BOY = a 6 year old cartoon boy with messy black hair, yellow t-shirt, olive shorts, blue sneakers. Row 1: BOY standing on a cardboard box stretching up but far below an orange kitten on a high tree branch; happy BOY standing on a ladder leaning on a tree, hugging an orange kitten; BOY looking at a rope that fell in a heap on the grass, orange kitten still high on the branch. Row 2: happy BOY on a ladder leaning on a tree holding a colourful kite; BOY on a cardboard box stretching up but a colourful kite in the tree is still too high; BOY holding scissors startled next to a red balloon that bursts into pieces.

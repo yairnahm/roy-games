@@ -1,0 +1,5 @@
+ob_gemgreen.webp
+נוצר ב-ChatGPT, 2027-01-01. נחתך מגיליון 4x2: שורה 1, עמודה 3.
+
+פרומפט:
+Generate a new image, wide landscape 3:2: a picture sheet with exactly 8 equal panels, 4 columns and 2 rows, filling the whole image edge to edge, no gaps, no borders. Each panel has its own soft plain pastel background and ONE big centred object that fills most of the panel but is fully visible. Bright friendly polished 3D cartoon film style, rich detail. No text, no letters. Row 1: a slice of chocolate cake; a big round shiny RED gem in a bronze ring; a big round shiny GREEN gem in a bronze ring; a big piece of meat on a bone. Row 2: a bowl of green salad leaves; a cute baby dinosaur hatching from an egg; a cardboard gift box; a blue sea with waves and a small sailing boat.

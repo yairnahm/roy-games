@@ -1,0 +1,5 @@
+dc_gate.webp
+נוצר ב-ChatGPT, 2027-01-01. נחתך מגיליון 3x2: שורה 2, עמודה 2.
+
+פרומפט:
+Generate a new image, wide landscape 3:2: a picture sheet with exactly 6 equal SQUARE panels, 3 columns and 2 rows, filling the whole image edge to edge, no gaps, no borders. Each panel has the same plain pale cream background with just the few objects needed. Bright friendly polished 3D cartoon film style, big clear expressive characters, one obvious situation per panel, whole scene inside the panel. No text, no letters, no numbers. BOY = a 6 year old cartoon boy with messy black hair, yellow t-shirt, olive shorts, blue sneakers. Row 1: BOY stuck in a deep brown mud puddle, mud all over his legs and face, unhappy; a big brown bear woken up and roaring next to a frightened BOY holding a red megaphone; a hole in the ground completely filled with yellow sand, BOY kneeling beside it sad, empty bucket. Row 2: BOY stepping back with raised hands from a path blocked by a campfire; BOY pulling sadly at a closed wooden gate with chain and padlock; BOY wearing yellow sunglasses rubbing a small bump on his head, a small pebble bouncing off.

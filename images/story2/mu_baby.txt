@@ -1,0 +1,5 @@
+mu_baby.webp
+נוצר ב-ChatGPT, 2027-01-01. נחתך מגיליון 4x2: שורה 1, עמודה 4.
+
+פרומפט:
+Generate a new image, wide landscape 3:2: a picture sheet with exactly 8 equal panels, 4 columns and 2 rows, filling the whole image edge to edge, no gaps, no borders. Each panel has its own soft plain pastel background and ONE big centred object that fills most of the panel but is fully visible. Bright friendly polished 3D cartoon film style, rich detail. No text, no letters. Row 1: the moon and stars in space; a smiling astronaut in a white suit; a smiling chef with a white hat; a baby with a pacifier. Row 2: a race car driver with helmet and racing suit; four racing car wheels; a pair of red shoes; the African savanna with yellow grass, an acacia tree and a lion.

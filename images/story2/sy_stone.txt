@@ -1,0 +1,5 @@
+sy_stone.webp
+נוצר ב-ChatGPT, 2027-01-01. נחתך מגיליון 3x2: שורה 1, עמודה 2.
+
+פרומפט:
+Generate a new image, wide landscape 3:2: a picture sheet with exactly 6 equal SQUARE panels, 3 columns and 2 rows, filling the whole image edge to edge, no gaps, no borders. Each panel has the same plain pale cream background with just the few objects needed. Bright friendly polished 3D cartoon film style, big clear expressive characters, one obvious situation per panel, whole scene inside the panel. No text, no letters, no numbers. BOY = a 6 year old cartoon boy with messy black hair, yellow t-shirt, olive shorts, blue sneakers. Row 1: BOY carefully entering a dark cave with a shining flashlight; BOY throwing a stone into a dark cave, two frightened eyes inside; BOY pulling a crying little bear cub by the arm. Row 2: BOY kindly giving a jar of honey to a smiling little bear cub; BOY and a little bear cub building a rope bridge with wooden planks over a gap; BOY at the edge of a wide gap between two cliffs looking down scared, one foot lifted, dotted arc too short to reach the other side.

@@ -1,0 +1,5 @@
+cc_dirty.webp
+נוצר ב-ChatGPT, 2027-01-01. נחתך מגיליון 3x2: שורה 1, עמודה 3.
+
+פרומפט:
+Generate a new image, wide landscape 3:2: a picture sheet with exactly 6 equal SQUARE panels, 3 columns and 2 rows, filling the whole image edge to edge, no gaps, no borders. Each panel has the same plain pale cream background with just the few objects needed. Bright friendly polished 3D cartoon film style, big clear expressive characters, one obvious situation per panel, whole scene inside the panel. No text, no letters, no numbers. BOY = a 6 year old cartoon boy with messy black hair, yellow t-shirt, olive shorts, blue sneakers. Row 1: angry BOY kicking a basketball far away; determined smiling BOY throwing a basketball towards a hoop again; a cute white robot with blue lights with dirty stained teeth looking unhappy next to a closed cupboard. Row 2: a cute white robot pouring a watering can into a flower pot that overflows with mud, robot puzzled; a happy red cartoon car driving over a strong complete wooden bridge above water; a scared red cartoon car stuck where a wooden bridge plank has broken, pieces falling to the water.

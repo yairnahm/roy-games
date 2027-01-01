@@ -1,0 +1,5 @@
+ns_dry.webp
+נוצר ב-ChatGPT, 2027-01-01. נחתך מגיליון 3x2: שורה 1, עמודה 3.
+
+פרומפט:
+Generate a new image, wide landscape 3:2: a picture sheet with exactly 6 equal SQUARE panels, 3 columns and 2 rows, filling the whole image edge to edge, no gaps, no borders. Each panel has the same plain pale cream background with just the few objects needed. Bright friendly polished 3D cartoon film style, big clear expressive characters, one obvious situation per panel, whole scene inside the panel. No text, no letters, no numbers. BOY = a 6 year old cartoon boy with messy black hair, yellow t-shirt, olive shorts, blue sneakers. Row 1: a sad wilted plant in a pot half buried in dry yellow sand; a small brown bird shivering in a soaking wet nest full of water; a happy small brown bird sleeping in a cosy nest lined with soft dry golden leaves. Row 2: BOY running with a tray, juice glasses falling and orange juice splashing everywhere; BOY walking slowly and carefully with both hands on a tray with three full glasses of orange juice, calm smile; BOY holding his father's hand, walking together on a zebra crossing with a green walking-man traffic light.

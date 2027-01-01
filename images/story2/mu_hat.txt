@@ -1,0 +1,5 @@
+mu_hat.webp
+נוצר ב-ChatGPT, 2027-01-01. נחתך מגיליון 4x2: שורה 2, עמודה 2.
+
+פרומפט:
+Generate a new image, wide landscape 3:2: a picture sheet with exactly 8 equal panels, 4 columns and 2 rows, filling the whole image edge to edge, no gaps, no borders. Each panel has its own soft plain pastel background and ONE big centred object that fills most of the panel but is fully visible. Bright friendly polished 3D cartoon film style, rich detail. No text, no letters. Row 1: a snowy north pole landscape with igloo and penguin; a pizza; a giraffe eating green leaves from a high tree; a giant blue whale. Row 2: one tiny orange fish with much empty water around it; a straw sun hat; a sea turtle with a strong patterned shell; a pile of big square yellow sandstone blocks in the desert.

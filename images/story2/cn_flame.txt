@@ -1,0 +1,5 @@
+cn_flame.webp
+נוצר ב-ChatGPT, 2027-01-01. נחתך מגיליון 3x2: שורה 1, עמודה 2 (הרקע הורד).
+
+פרומפט:
+Generate a new image, wide landscape 3:2: a sheet with exactly 6 equal square panels, 3 columns and 2 rows, no lines between them. Every panel has exactly the same flat pure bright MAGENTA (#FF00FF) background with no shadow on it, nothing touches the panel edges, no magenta or pink in the objects. Luxurious polished 3D animated-film style, soft fur, warm light, lots of detail. No text, no letters. Row 1: a thick beautifully decorated cream and gold candle with melted wax in an ornate golden candle holder, black wick, NO flame; one single glowing candle flame, yellow and orange, tear shaped; a soft curl of grey white smoke. Row 2: a big round glossy turquoise 3D game button with golden rim showing a cute white cloud face with puffed cheeks blowing wind; the same button pressed down, darker and glowing, the cloud blowing strong wind; a stylised swirl of light blue wind with small sparkles.

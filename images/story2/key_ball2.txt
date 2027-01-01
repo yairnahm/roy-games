@@ -1,0 +1,5 @@
+key_ball2.webp
+נוצר ב-ChatGPT, 2027-01-01. נחתך מגיליון 4x2: שורה 1, עמודה 3.
+
+פרומפט:
+Generate a new image, wide landscape 3:2: a picture sheet with exactly 8 equal panels, 4 columns and 2 rows, filling the whole image edge to edge, no gaps, no borders. Each panel has its own soft plain pastel background and ONE big centred object that fills most of the panel but is fully visible. Bright friendly polished 3D cartoon film style, rich detail. No text, no letters. Row 1: a glossy golden tile with a big orange number 3 on it; a golden key whose working end is a thick PLUS shape; a golden key whose working end is a round ball; a happy brown and white dog. Row 2: an orange goldfish; a colourful red and blue parrot; a red toy car; a brown teddy bear.

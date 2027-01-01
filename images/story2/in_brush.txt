@@ -1,0 +1,5 @@
+in_brush.webp
+נוצר ב-ChatGPT, 2027-01-01. נחתך מגיליון 3x2: שורה 2, עמודה 2.
+
+פרומפט:
+Generate a new image, wide landscape 3:2: a picture sheet with exactly 6 equal SQUARE panels, 3 columns and 2 rows, filling the whole image edge to edge, no gaps, no borders. Each panel has the same plain pale cream background with just the few objects needed. Bright friendly polished 3D cartoon film style, big clear expressive characters, one obvious situation per panel, whole scene inside the panel. No text, no letters, no numbers. BOY = a 6 year old cartoon boy with messy black hair, yellow t-shirt, olive shorts, blue sneakers. Row 1: happy BOY gently pulling a red balloon down from the ceiling with a long broom; BOY standing on a wooden chair stretching up, a red balloon on the ceiling still too high; happy BOY pulling a red cap out from behind a wooden wardrobe with a long wooden stick. Row 2: BOY shocked holding a hammer next to a broken wooden wardrobe with a hole in its door; BOY lying on the floor reaching behind a wardrobe with a short scrubbing brush that is too short, red cap out of reach; a sad wilted plant in a pot covered with dripping red paint.

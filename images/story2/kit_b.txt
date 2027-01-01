@@ -1,0 +1,5 @@
+kit_b.webp
+נוצר ב-ChatGPT, 2027-01-01. נחתך מגיליון 3x3: שורה 3, עמודה 2 (הרקע הורד).
+
+פרומפט:
+Generate one square image: a sheet with exactly 9 equal square panels, 3 columns and 3 rows, no lines between them. Every panel has exactly the same flat pure bright MAGENTA (#FF00FF) background with no shadow on it, nothing touches the panel edges, no magenta or pink in the objects. Luxurious polished 3D animated-film style, soft fur, warm light, lots of detail. No text, no letters. Full body sitting animal facing the viewer, the same animal in the same pose and size along each row. Row 1: the same brown bear cub with a blue scarf: very angry with red cheeks and crossed arms; calmer with half closed eyes; very happy smiling with open arms. Row 2: the same golden puppy with a green collar: frightened, trembling, ears down; calmer; very happy with tongue out. Row 3: the same grey striped kitten with a yellow bow: crying sad with tears; calmer; very happy smiling.
