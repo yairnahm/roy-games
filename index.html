@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2027-01-01-v213-old-webview-overlay -->
+<!DOCTYPE html><!-- build: 2027-01-01-v214-rotation-touch -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -3333,7 +3333,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v213</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v214</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -20924,7 +20924,9 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
 <!-- FIT-START -->
     <!-- ===== טלפון לרוחב + שחרור נעילה (v210) ===== -->
     <style id="fit-layer">
+        img { -webkit-touch-callout: none; -webkit-user-drag: none; }
         @media (orientation: landscape) and (max-height: 520px) {
+            #turn-verification-overlay > * { zoom: 0.78; }
             /* הכפתורים בפינות לא מכסים את שורת ההנחיה */
             #active-game-container .solve-gemini-bot { max-width: calc(100% - 330px) !important; }
             #fullscreen-btn { transform: scale(.82); transform-origin: top left; }
@@ -20991,7 +20993,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         // 1. התאמה לגובה: במסך נמוך לרוחב מקטינים את לוח המשחק עד שכל האפשרויות נראות
         const low = () => innerHeight <= 520 && innerWidth > innerHeight;
         const hosts = ['game-workspace', 'story-game-container', 'faces-game-screen'];
-        let timer = 0;
+        let timer = 0, held = null; // held: מה שהאצבע לוחצת עליו עכשיו
         function bottomOf(ws) {
             let b = 0;
             ws.querySelectorAll('*').forEach(e => {
@@ -21008,7 +21010,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 const ws = document.getElementById(id); if (!ws) return;
                 if (!low()) { if (ws.style.zoom) ws.style.zoom = ''; return; }
                 if (!ws.offsetParent && getComputedStyle(ws).position !== 'fixed') return;
-                if (ws.dataset.drag === '1') return;               // לא משנים גודל באמצע גרירה
+                if (held && held.isConnected) return;              // לא משנים גודל באמצע גרירה
                 ws.style.zoom = '';
                 let z = 1;
                 for (let i = 0; i < 4; i++) {
@@ -21024,20 +21026,28 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         window.fitGameToScreen = later;
         addEventListener('resize', later);
         document.addEventListener('load', e => { if (low() && e.target.tagName === 'IMG') later(); }, true);
-        document.addEventListener('pointerdown', () => hosts.forEach(i => { const e = document.getElementById(i); if (e) e.dataset.drag = '1'; }), true);
-        ['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => { hosts.forEach(i => { const e = document.getElementById(i); if (e) e.dataset.drag = ''; }); }, true));
+        document.addEventListener('pointerdown', e => { held = e.target; }, true);
+        ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => { held = null; if (low()) later(); }, true));
+        // סיבוב המכשיר: המידות מתעדכנות באיחור, ולכן בודקים כמה פעמים
+        const turned = () => { held = null; [0, 150, 400, 900].forEach(t => setTimeout(fit, t)); };
+        addEventListener('orientationchange', turned);
+        let wide = innerWidth > innerHeight;
+        addEventListener('resize', () => { const w = innerWidth > innerHeight; if (w !== wide) { wide = w; turned(); } });
         hosts.forEach(id => { const e = document.getElementById(id); if (e) new MutationObserver(() => { if (low()) later(); }).observe(e, { childList: true, subtree: true }); });
 
         // 1ב. לחיצה של ילד: הדפדפן מבטל לחיצה אם האצבע זזה מעט או אם כף היד נחה על המסך. כאן היא נספרת בכל זאת.
         // לא נספרת: גלילה, החלקה ארוכה, או סיום מחוץ לכפתור.
         const touches = {}; let clickAt = 0;
         const pressable = n => { for (; n && n !== document.body; n = n.parentElement) if (n.onclick || n.tagName === 'BUTTON' || n.tagName === 'A') return n; return null; };
+        // לחיצה ארוכה על תמונה לא פותחת תפריט של הטלפון ולא גוררת אותה
+        document.addEventListener('contextmenu', e => { if (!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) e.preventDefault(); });
+        document.addEventListener('dragstart', e => e.preventDefault());
         document.addEventListener('click', () => { clickAt = performance.now(); }, true);
         document.addEventListener('touchstart', e => { for (const t of e.changedTouches) { const el = pressable(t.target); if (el) { const r = el.getBoundingClientRect(); touches[t.identifier] = { el, x: t.clientX, y: t.clientY, at: performance.now(), rx: r.left, ry: r.top }; } } }, { capture: true, passive: true });
         const loose = e => { for (const t of e.changedTouches) {
             const s = touches[t.identifier]; delete touches[t.identifier]; if (!s || e.type === 'touchcancel') continue;
             const d = Math.hypot(t.clientX - s.x, t.clientY - s.y), r = s.el.getBoundingClientRect();
-            if (d > 45 || performance.now() - s.at > 1500 || getComputedStyle(s.el).touchAction === 'none') continue;
+            if (d > 45 || performance.now() - s.at > (s.el.onpointerdown || s.el.ontouchstart ? 1500 : 5000) || getComputedStyle(s.el).touchAction === 'none') continue;
             if (Math.max(Math.abs(r.left - s.rx), Math.abs(r.top - s.ry)) > (s.el.closest('#active-game-container, #story-game-container, #faces-game-screen, #level-complete-overlay') ? 34 : 12) || t.clientX < r.left - 12 || t.clientX > r.right + 12 || t.clientY < r.top - 12 || t.clientY > r.bottom + 12) continue;
             const run = gameRunId; setTimeout(() => { if (clickAt < s.at && run === gameRunId && s.el.isConnected && !s.el.disabled) s.el.click(); }, 60);
         } };
