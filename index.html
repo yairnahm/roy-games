@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2027-01-01-v219-clear-voice -->
+<!DOCTYPE html><!-- build: 2027-01-01-v220-real-roy -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -1685,7 +1685,7 @@
                 <text font-size="50" text-anchor="middle" dominant-baseline="central">😸❤️</text>
             </g>
             <g id="prefab-boy">
-                <image href="images/hero/fire.webp" x="-45" y="-65" width="90" height="90" preserveAspectRatio="xMidYMax meet"/>
+                <image href="images/roy/fire.webp" x="-45" y="-65" width="90" height="90" preserveAspectRatio="xMidYMax meet"/>
             </g>
             <g id="prefab-bot">
                 <image href="images/ui/robi_point.webp" x="0" y="0" width="80" height="80" preserveAspectRatio="xMidYMid meet"/>
@@ -3342,7 +3342,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v219</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v220</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -5481,7 +5481,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             let flyImg = (flyGameCount%2===0) ? './images/fly-geko.webp' : './images/fly-target.jpg';
             new Image().src = './images/fly-geko.webp'; new Image().src = './images/fly-target.jpg';
             let tIcon = pathType==='fly' ? `<img src="${flyImg}" style="width:clamp(80px,16vw,130px);height:clamp(80px,16vw,130px);object-fit:cover;object-position:center 30%;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,0.35);display:block;" alt="פה פתוח">` : `<div style="font-size:clamp(60px, 12vw, 90px); filter:drop-shadow(0 5px 5px rgba(0,0,0,0.2));">🏃‍♂️</div>`;
-            let aIcon = pathType==='fly' ? `<div style="font-size:clamp(60px, 12vw, 90px); animation:flap 0.15s infinite alternate; filter:drop-shadow(0 5px 5px rgba(0,0,0,0.2));">🪰</div>` : `<div style="font-size:clamp(60px, 12vw, 90px); filter:drop-shadow(0 5px 5px rgba(0,0,0,0.2)); position:relative;"><img src="images/hero/police_face.webp" alt="" draggable="false" style="position:absolute;left:50%;bottom:62%;transform:translateX(-50%);height:1em;width:1em;max-width:none;">🚓<div id="p-siren" class="siren-light"></div></div>`;
+            let aIcon = pathType==='fly' ? `<div style="font-size:clamp(60px, 12vw, 90px); animation:flap 0.15s infinite alternate; filter:drop-shadow(0 5px 5px rgba(0,0,0,0.2));">🪰</div>` : `<div style="font-size:clamp(60px, 12vw, 90px); filter:drop-shadow(0 5px 5px rgba(0,0,0,0.2)); position:relative;"><img src="images/roy/police_face.webp" alt="" draggable="false" style="position:absolute;left:50%;bottom:62%;transform:translateX(-50%);height:1em;width:1em;max-width:none;">🚓<div id="p-siren" class="siren-light"></div></div>`;
             
             if (pathType === 'path') {
                 const pic = (src, alt, pos) => `<img src="${src}" alt="${alt}" draggable="false" style="width:clamp(84px,17vmin,150px);height:clamp(84px,17vmin,150px);object-fit:cover;object-position:${pos};border-radius:50%;border:4px solid #fff;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,0.35);display:block;">`;
@@ -21711,20 +21711,32 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
 <!-- U2-JS-END -->
 <!-- HERO-START -->
     <style>
-        #hero-level { position: absolute; bottom: 1vh; right: 2vw; height: min(40vh, 340px); pointer-events: none; animation: u2bob 3.2s ease-in-out infinite; filter: drop-shadow(0 8px 10px rgba(27,58,107,.3)); z-index: 0; }
-        #hero-home { height: clamp(120px, 23vh, 190px); cursor: pointer; animation: u2bob 3.2s ease-in-out -1.6s infinite; filter: drop-shadow(0 8px 10px rgba(27,58,107,.25)); flex-shrink: 0; }
-        #hero-corner { position: fixed; bottom: 1vh; height: min(36vh, 300px); opacity: 0; transition: opacity .4s; pointer-events: none; z-index: 0; filter: drop-shadow(0 8px 10px rgba(27,58,107,.3)); }
+        #hero-level { position: absolute; bottom: 1vh; right: 2vw; height: min(46vh, 400px); pointer-events: none; animation: royIn .7s cubic-bezier(.3,1.5,.5,1) both, u2bob 3.2s ease-in-out .7s infinite; filter: drop-shadow(0 8px 10px rgba(27,58,107,.3)); z-index: 0; }
+        #hero-home { position: relative; height: clamp(140px, 27vh, 230px); cursor: pointer; animation: u2bob 3.2s ease-in-out -1.6s infinite; filter: drop-shadow(0 8px 10px rgba(27,58,107,.25)); flex-shrink: 0; background: none; border: none; padding: 0; font-family: 'Rubik', sans-serif; }
+        #hero-home img { height: 100%; display: block; } #hero-home img.swap { animation: royIn .6s cubic-bezier(.3,1.5,.5,1) both; }
+        #hero-home span { position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%); background: #fff; color: var(--u2-ink); font-weight: 900; font-size: clamp(14px, 2.3vmin, 20px); padding: 2px 14px; border-radius: 99px; white-space: nowrap; box-shadow: 0 3px 8px rgba(27,58,107,.25); }
+        @keyframes royIn { 0% { transform: translateY(40%) scale(.2) rotate(-14deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+        @keyframes royHop { 0%, 100% { transform: none; } 25% { transform: translateY(-14%) rotate(-6deg); } 50% { transform: none; } 75% { transform: translateY(-9%) rotate(6deg); } }
+        #hero-corner.hop { animation: royHop .9s ease-out; }
+        #level-complete-overlay #u2-win-robi { height: clamp(190px, 34vh, 320px); margin-top: -130px; position: relative; z-index: 1; animation: royIn .8s cubic-bezier(.3,1.5,.5,1) both, u2win 1.3s ease-in-out .8s infinite alternate; }
+        #roy-rays { position: absolute; left: 50%; top: -30px; width: 620px; height: 620px; margin: -270px 0 0 -310px; border-radius: 50%; z-index: -1; pointer-events: none; background: repeating-conic-gradient(rgba(255,214,64,.85) 0 11deg, rgba(255,255,255,0) 11deg 24deg); -webkit-mask: radial-gradient(closest-side, #000 45%, transparent); mask: radial-gradient(closest-side, #000 45%, transparent); animation: royRays 26s linear infinite; }
+        #level-complete-overlay .modal-box { margin-top: 150px; }
+        @media (min-height: 521px) { #level-complete-overlay #u2-win-robi { display: block; margin-left: auto; margin-right: auto; } }
+        @media (max-height: 520px) and (orientation: landscape) { #level-complete-overlay .modal-box { width: min(560px, 66vw) !important; } #level-complete-overlay #u2-win-robi { display: block; position: absolute; right: -150px; bottom: -6px; height: 62vh; margin: 0; pointer-events: none; } }
+        @keyframes royRays { to { transform: rotate(360deg); } }
+        #feedback-layer .u2-fb { max-width: 80vw; object-fit: contain; }
+        #hero-corner { position: fixed; bottom: 1vh; height: min(38vh, 320px); max-width: 26vw; object-fit: contain; object-position: bottom; opacity: 0; transition: opacity .4s; pointer-events: none; z-index: 0; filter: drop-shadow(0 8px 10px rgba(27,58,107,.3)); }
         #hero-corner.on { opacity: 1; }
         #hero-corner:not(.on) { transition: none; }
         @media (orientation: portrait) { #hero-corner { height: 21vh; } }
-        @media (orientation: portrait) { #hero-level { height: 27vh; right: 50%; transform: translateX(50%); animation: none; } }
-        @media (orientation: portrait) and (max-width: 767px) { #hero-home { height: 104px; width: 66px; object-fit: contain; } #u2-hero { gap: 8px; } #u2-bubble { flex: 1 1 44%; } }
-        @media (max-height: 520px) { #hero-level { height: 44vh; } #hero-home { height: 84px; } }
-        body.calm-mode #hero-level, body.calm-mode #hero-home { animation: none !important; }
-        @media (prefers-reduced-motion: reduce) { #hero-level, #hero-home { animation: none !important; } }
+        @media (orientation: portrait) { #hero-level { height: 30vh; right: 50%; transform: translateX(50%); animation: none; } }
+        @media (orientation: portrait) and (max-width: 767px) { #hero-home { height: 124px; } #u2-hero { gap: 8px; } #u2-bubble { flex: 1 1 44%; } }
+        @media (max-height: 520px) { #hero-level { height: 50vh; } #hero-home { height: 96px; } #roy-rays { display: none; } }
+        body.calm-mode :is(#hero-level, #hero-home, #hero-home img, #hero-corner, #roy-rays, #u2-win-robi) { animation: none !important; }
+        @media (prefers-reduced-motion: reduce) { #hero-level, #hero-home, #hero-home img, #hero-corner, #roy-rays, #level-complete-overlay #u2-win-robi { animation: none !important; } }
     </style>
     <script>
-    // ===== הגיבור: דמות מצוירת שמקבלת תפקיד אחר בכל משחק (images/hero) =====
+    // ===== הגיבור: רועי עצמו, בתפקיד אחר בכל משחק (images/roy: <תפקיד> = מדבקה, _scene = עם רקע, _face = ראש בעיגול) =====
     (function () {
         const ROLE = {
             police: 'cop fairswing carefulfast stopthink gem_carefulfast can_speed_odd',
@@ -21745,19 +21757,20 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             wizard: 'memory firstletter missing phfill phrhyme phswap coopmemory'
         };
         const MAP = {}, KEYS = Object.keys(ROLE); KEYS.forEach(r => ROLE[r].split(' ').forEach(g => { MAP[g] = r; }));
-        const src = (r, face) => 'images/hero/' + r + (face ? '_face' : '') + '.webp';
+        const NAME = { police: 'רועי השוטר', fire: 'רועי הכבאי', astro: 'רועי האסטרונאוט', robot: 'רועי הרובוט', knight: 'רועי האביר', detective: 'רועי הבלש', inventor: 'רועי המדען', builder: 'רועי הבנאי', explorer: 'רועי החוקר', chef: 'רועי הטבח', pirate: 'רועי הפיראט', hero: 'רועי גיבור־העל', painter: 'רועי הצייר', doctor: 'רועי הרופא', driver: 'רועי נהג הרכבת', wizard: 'רועי הקוסם' };
+        const src = (r, kind) => 'images/roy/' + r + (kind ? '_' + (kind === 1 ? 'face' : kind) : '') + '.webp';
         let cur = null, playing = false;
         window.heroRole = g => MAP[g] || KEYS[String(g).length % KEYS.length];
         window.heroSrc = (g, face) => src(heroRole(g || currentGameMode), face);
         const el = h => { const t = document.createElement('template'); t.innerHTML = h; return t.content.firstChild; };
         const bot = document.querySelector('#prefab-bot image'), lvl = el('<img id="hero-level" alt="">'), win = get('u2-win-robi'), ds = get('unified-diff-screen');
-        ds.insertBefore(lvl, ds.firstChild);
-        const use = g => { playing = g !== 'hub'; const k = get('hero-corner'); if (k) k.classList.remove('on'); if (!playing) return; cur = heroRole(g); bot.setAttribute('href', src(cur, 1)); lvl.src = src(cur); if (win) win.src = src(cur); };
+        ds.insertBefore(lvl, ds.firstChild); if (win) win.after(el('<div id="roy-rays"></div>'));
+        const use = g => { playing = g !== 'hub'; const k = get('hero-corner'); if (k) k.classList.remove('on'); if (!playing) return; cur = heroRole(g); bot.setAttribute('href', src(cur, 1)); lvl.src = src(cur, 'scene'); if (win) win.src = src(cur, 'scene'); };
         const _bg = setAppBackground; setAppBackground = function (t) { const r = _bg.apply(this, arguments); use(t); return r; };
         const _st = startGameEngine; startGameEngine = function () { use(currentGameMode); return _st.apply(this, arguments); };
         // במסך הרמות: אם הכרטיסים ממלאים את המסך, הדמות מפנה להם מקום
         const hit = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-        const fit = () => { lvl.style.visibility = ''; const a = lvl.getBoundingClientRect(); if ([...ds.querySelectorAll('.grid-card, button, #u2-level-pic')].some(e => { const b = e.getBoundingClientRect(); return b.width && hit(a, b); })) lvl.style.visibility = 'hidden'; };
+        const fit = () => { lvl.style.visibility = ''; lvl.style.height = ''; const R = [...ds.querySelectorAll('.grid-card, button, #u2-level-pic')].map(e => e.getBoundingClientRect()).filter(b => b.width), full = lvl.offsetHeight, W = lvl.offsetWidth, l = lvl.offsetLeft, t = lvl.offsetTop, up = getComputedStyle(lvl).animationName === 'none'; for (const k of [1, .85, .7, .58, .48]) { const w = W * k, x = up ? l - w / 2 : l + W - w, a = { left: x, right: x + w, top: t + full * (1 - k), bottom: t + full }; if (!R.some(b => hit(a, b))) { if (k < 1) lvl.style.height = full * k + 'px'; return; } } lvl.style.visibility = 'hidden'; };
         const _od = openDifficultyScreen; openDifficultyScreen = function () { const r = _od.apply(this, arguments); fit(); cor.classList.remove('on'); setTimeout(fit, 350); return r; };
         lvl.onload = fit; window.addEventListener('resize', () => setTimeout(fit, 200));
         // בזמן המשחק: הדמות עומדת בפינה, רק כשהפינה באמת פנויה, ולא חוסמת מגע
@@ -21768,8 +21781,9 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         let side = 0;
         const stand = () => { if (document.hidden) return; if (!playing || shown('unified-diff-screen') || shown('hub-screen') || shown('category-screen')) { cor.classList.remove('on'); return; } const f = heroSrc(); if (cor.getAttribute('src') !== f) cor.src = f; if (free(side)) cor.classList.add('on'); else if (free(1 - side)) { side = 1 - side; cor.classList.add('on'); } else cor.classList.remove('on'); };
         setInterval(stand, 900);
+        const _ok = playSuccessSound; playSuccessSound = function () { cor.classList.remove('hop'); void cor.offsetWidth; cor.classList.add('hop'); return _ok.apply(this, arguments); };
         // מסך הבית: בכל כניסה תחפושת אחרת, ובלחיצה מתחלפים
-        const robi = get('u2-robi'); if (robi) { let i = Math.floor(Math.random() * KEYS.length); const h = el('<img id="hero-home" alt="">'); h.src = src(KEYS[i]); robi.after(h); h.onclick = () => { i = (i + 1) % KEYS.length; h.src = src(KEYS[i]); playTone(620, 'sine', .1, 0, .07); }; }
+        const robi = get('u2-robi'); if (robi) { let i = Math.floor(Math.random() * KEYS.length); const h = el('<button id="hero-home"><img alt=""><span></span></button>'), im = h.firstChild, nm = h.lastChild; const put = () => { im.src = src(KEYS[i], 'scene'); nm.textContent = NAME[KEYS[i]]; im.classList.remove('swap'); void im.offsetWidth; im.classList.add('swap'); }; put(); robi.after(h); h.onclick = () => { i = (i + 1) % KEYS.length; put(); playTone(620, 'sine', .1, 0, .07); }; }
     })();
     </script>
 <!-- HERO-END -->

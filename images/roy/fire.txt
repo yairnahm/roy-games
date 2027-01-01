@@ -1,0 +1,3 @@
+file: fire.webp
+date: 2027-01-01
+source: Supplied by Yair as a finished picture. Background removed locally, white sticker outline added. The child himself was not changed.
