@@ -1,0 +1,3 @@
+file: knight_body.webp
+date: 2027-01-01
+source: Cut from the finished picture Yair supplied (knight.webp); the picture without the loose object, split so the object can move in the game. No AI generation.
