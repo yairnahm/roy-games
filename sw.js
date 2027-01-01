@@ -1,4 +1,4 @@
-const CACHE_NAME = 'roy-games-v215';
+const CACHE_NAME = 'roy-games-v216';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -33,6 +33,7 @@ const ASSETS_TO_CACHE = [
   './images/ui/robi_think.webp',
   './images/ui/robi_thumb.webp',
   './images/ui/robi_wave.webp','./images/ui/phfill.webp','./images/ui/phsound.webp','./images/ui/phsort.webp','./images/ui/phbuild.webp','./images/ui/phrhyme.webp','./images/ui/phclap.webp','./images/ui/phread.webp','./images/ui/phswap.webp',
+  './images/ui/spworm.webp', './images/ui/sprule.webp', './images/ui/sppeek.webp', './images/ui/spfruit.webp', './images/ui/spstars.webp', './images/ui/spfire.webp', './images/ui/spbubble.webp', './images/speed/apple.webp', './images/speed/apple_hole.webp', './images/speed/bg_garden.webp', './images/speed/bg_night.webp', './images/speed/bg_orchard.webp', './images/speed/bg_water.webp', './images/speed/bunny.webp', './images/speed/burrow.webp', './images/speed/hedgehog.webp', './images/speed/jar.webp', './images/speed/kiwi.webp', './images/speed/lemon.webp', './images/speed/melon.webp', './images/speed/orange.webp', './images/speed/pear.webp', './images/speed/robi_basket.webp', './images/speed/star.webp', './images/speed/stone.webp', './images/speed/strawberry.webp', './images/speed/worm_head.webp',
   './images/roys_store_bg.webp',
   './images/vparts/firetruck.webp',
   './images/vparts/bus.webp',

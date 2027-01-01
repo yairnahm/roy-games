@@ -1,0 +1,5 @@
+file: bg_garden.webp
+tool: ChatGPT
+date: 2027-01-01
+sheet: G
+prompt: Generate an image, landscape 3:2 (1536x1024). Full-bleed background illustration for a children's tapping game: a sunny garden lawn seen from above at a gentle angle, large EMPTY smooth light-green grass area filling the centre, flower beds, mushrooms, small stones and a wooden fence only along the outer edges. No animals, no people. Polished 3D-cartoon children's game art, soft light, low contrast in the centre, rounded friendly shapes. No text, no letters, no numbers, no watermark.

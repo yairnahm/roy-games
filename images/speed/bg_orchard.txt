@@ -1,0 +1,5 @@
+file: bg_orchard.webp
+tool: ChatGPT
+date: 2027-01-01
+sheet: O
+prompt: Generate an image, landscape 3:2 (1536x1024). Full-bleed background illustration for a children's fruit game: a soft blurred orchard on a bright morning, trees only at the left and right edges, soft hills, large EMPTY soft sky-blue area in the centre, a wooden picnic table top along the very bottom edge. No fruit, no animals, no people. Polished 3D-cartoon children's game art, soft light, low contrast, rounded friendly shapes. No text, no letters, no numbers, no watermark.

@@ -1,0 +1,5 @@
+file: bg_water.webp
+tool: ChatGPT
+date: 2027-01-01
+sheet: U
+prompt: Generate an image, landscape 3:2 (1536x1024). Full-bleed background illustration for a children's bubble game: a clear turquoise underwater lagoon with soft sun rays from above, colourful corals, seaweed and shells only along the bottom and the side edges, large EMPTY turquoise water in the centre. No fish, no bubbles, no people. Polished 3D-cartoon children's game art, soft light, low contrast in the centre, rounded friendly shapes. No text, no letters, no numbers, no watermark.

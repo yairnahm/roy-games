@@ -1,0 +1,5 @@
+file: strawberry.webp
+tool: ChatGPT
+date: 2027-01-01
+sheet: F, cell 3 of 4x2 (magenta removed)
+prompt: Generate an image, landscape 3:2 (1536x1024). Sprite sheet, exactly 4 columns x 2 rows of equal cells, one single object per cell, each object the same size. The ENTIRE background is one flat pure magenta colour (#FF00FF), no shadows on it, no gradients, no floor, no frames. Nothing inside the objects is pink, purple or magenta. Each object is fully inside its own cell with a wide magenta margin around it, never touching a neighbour. Row 1: a whole round watermelon with green stripes; a whole orange with one small leaf; a whole strawberry; a whole brown kiwi. Row 2: a whole shiny red apple; a whole yellow lemon; a whole yellow-green pear; a grey round stone with a funny sleepy cartoon face. No faces on the fruits. Polished 3D-cartoon children's game art, soft studio light, rich saturated colours, rounded friendly shapes, clean edges. No text, no letters, no numbers, no watermark.

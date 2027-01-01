@@ -1,0 +1,5 @@
+file: bg_night.webp
+tool: ChatGPT
+date: 2027-01-01
+sheet: N
+prompt: Generate an image, landscape 3:2 (1536x1024). Full-bleed background illustration for a children's game: a magical summer night meadow, deep blue sky with soft stars and a big glowing moon in the upper left, dark silhouettes of trees on both sides, tall dark grass along the bottom, a large calm EMPTY dark-blue area in the centre. No fireflies, no animals, no people. Polished 3D-cartoon children's game art, soft light, rounded friendly shapes. No text, no letters, no numbers, no watermark.
