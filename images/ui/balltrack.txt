@@ -1,0 +1,5 @@
+file: balltrack.webp
+tool: ChatGPT
+date: 2027-01-01
+sheet: K
+prompt: Generate an image, landscape 3:2 (1536x1024). One bright glossy 3D cartoon icon picture for a preschool game: a shiny striped toy ball rolling down a zigzag of two wooden ramps, bouncing on a red spring, towards a blue bucket with a yellow star. One big clear scene, centered with a margin around it, on a plain soft pastel yellow background that fills the whole picture. Rounded friendly shapes, soft studio light. No text, no letters, no numbers, no watermark.

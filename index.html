@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2027-01-01-v216-speed-games -->
+<!DOCTYPE html><!-- build: 2027-01-01-v217-ball-track -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -1814,7 +1814,7 @@
         // ===== STAR WALLET SYSTEM =====
         // Games that give a full star (⭐):
         const fullStarGames = ['gemini','rescue2','inventor','predict','cluegrow','nestfix','carefulfast','bridge','fairswing','stopthink','together2','sequence','memory','missing','diff','chrono',
-            'patterns','shape','diffscene','diffvideo','firstletter','wordmatch','phfill','phsound','phsort','phbuild','phrhyme','phclap','phread','phswap','spworm','sprule','sppeek','spfruit','spstars','spfire','spbubble',
+            'patterns','shape','diffscene','diffvideo','firstletter','wordmatch','phfill','phsound','phsort','phbuild','phrhyme','phclap','phread','phswap','balltrack','spworm','sprule','sppeek','spfruit','spstars','spfire','spbubble',
             'tools','vparts','habitat','origins','families','emotion','emparts','sounds','soundmatch','routine','feelwhen','assemble','store','freeze','rescue','candle','detective',
             'rescue2','inventor','predict','cluegrow','nestfix','carefulfast','bridge',
             'gem_fairswing','gem_cluegrow','gem_carefulfast','gem_nestfix','gem_stopthink','gem_together2','gem_inventor','gem_predict','gem_bridge','gem_rescue2'];
@@ -2808,6 +2808,7 @@
     <div id="hub-screen" class="hidden">
         <div class="top-bar" style="align-self:stretch;max-width:900px;margin:0 auto 1vmin;width:100%;"><button class="exit-btn" onclick="backToCategories()">➜ חזור</button><h2 id="cat-title" style="margin:0;font-size:clamp(16px,4vmin,26px);"></h2><div style="width:60px;"></div></div>
         <div class="hub-container">
+            <div class="hub-card" data-cat="think" onclick="openDifficultyScreen('balltrack', '⚽', 'מסלול הכדור')"><div class="hub-icon">⚽</div><div class="hub-title">מסלול הכדור</div></div>
             <div class="hub-card" data-cat="think" style="position:relative;" onclick="openDifficultyScreen('memory', '🧠', 'משחק הזיכרון')"><span class="star-badge" data-game="memory" style="position:absolute;top:-5px;left:-5px;font-size:clamp(16px,3vw,24px);z-index:10;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.3));">⭐</span><div class="hub-icon">🧠</div><div class="hub-title">זיכרון</div></div>
             <div class="hub-card" data-cat="think" style="position:relative;" onclick="openDifficultyScreen('diffscene', '🖼️', 'מה שונה בתמונה?')"><span class="star-badge" data-game="diffscene" style="position:absolute;top:-5px;left:-5px;font-size:clamp(16px,3vw,24px);z-index:10;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.3));">⭐</span><div class="hub-icon">🖼️</div><div class="hub-title">מה שונה?</div></div>
             <div class="hub-card" data-cat="think" style="position:relative;" onclick="openDifficultyScreen('diffvideo', '🎬', 'מה שונה בסרטון?')"><span class="star-badge" data-game="diffvideo" style="position:absolute;top:-5px;left:-5px;font-size:clamp(16px,3vw,24px);z-index:10;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.3));">⭐</span><div class="hub-icon">🎬</div><div class="hub-title">מה שונה בסרטון?</div></div>
@@ -3341,7 +3342,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v216</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v217</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -4200,6 +4201,7 @@
             if (currentGameMode === 'wordmatch') activeGameRounds = WM_WORDS.length;
             if (window.PH_GAMES && PH_GAMES[currentGameMode]) activeGameRounds = PH_GAMES[currentGameMode][2];
             if (window.SP_GAMES && SP_GAMES[currentGameMode]) activeGameRounds = SP_GAMES[currentGameMode];
+            if (currentGameMode === 'balltrack') activeGameRounds = 4;
             let pContainer = get('active-progress-container'); pContainer.innerHTML='';
             for(let i=0;i<activeGameRounds;i++) { let d=D.createElement('div'); d.className='progress-dot'; d.id=`active-progress-container-dot-${i}`; pContainer.appendChild(d); }
             updateProgressUI(); get('game-workspace').innerHTML = '';
@@ -4233,6 +4235,7 @@
                 else if(currentGameMode === 'wordmatch') initWordMatchGame();
                 else if(window.PH_GAMES && PH_GAMES[currentGameMode]) initPhonicsGame();
                 else if(window.SP_GAMES && SP_GAMES[currentGameMode]) initSpeedGame();
+                else if(currentGameMode === 'balltrack') initBallTrack();
                 else if(currentGameMode === 'sharing') initSharingGame();
                 else if(currentGameMode === 'growth') initGrowthGame();
                 else if(currentGameMode === 'goodbad') initGoodBadGame();
@@ -4464,6 +4467,7 @@
             'phfill': { icon: '✏️', title: 'השלם את המילה' },
             'phsound': { icon: '🎈', title: 'תופסים את הצליל' },
             'phsort': { icon: '🚂', title: 'רכבת הצלילים' },
+            'balltrack': { icon: '⚽', title: 'מסלול הכדור' },
             'spworm': { icon: '🐛', title: 'תפסו את התולעת' },
             'sprule': { icon: '⏳', title: 'מהר, לפני שהחול נגמר' },
             'sppeek': { icon: '🐰', title: 'מי הציץ?' },
@@ -21234,6 +21238,189 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
     })();
     </script>
 <!-- SP-END -->
+<!-- BT-START -->
+    <style>
+        #bt { position: relative; flex: 1 1 0%; align-self: stretch; width: 100%; min-height: 200px; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 26px rgba(0,0,0,.3); background: #cfe3ea; }
+        #bt canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+        #active-game-container:has(#bt) #game-workspace { max-width: none !important; padding: 2px !important; overflow: hidden; }
+        #active-game-container:has(#bt) #active-game-title { display: none; }
+    </style>
+    <script>
+    // ===== מסלול הכדור: בונים מסלול מרמפות וקפיצים, והכדור מתגלגל לפי פיזיקה אמיתית (ציורים: images/speed) =====
+    (function () {
+        // עולם קבוע 120x100, צעד זמן קבוע: אותו מסלול בכל מכשיר ובכל גודל מסך
+        const BR = 4, HL = 15, TILT = .33, GR = 150, DT = 1 / 240, TOP = -1;
+        const rampEnds = (x, y, d) => { const a = Math.cos(TILT) * HL, b = Math.sin(TILT) * HL * d; return [x - a, y - b, x + a, y + b]; };
+        function solids(lv, put) {   // put: [{k:'r'|'s', d, x, y}]
+            const o = []; const add = p => p.k === 'r' ? o.push({ s: rampEnds(p.x, p.y, p.d), r: 2.3, p }) : p.k === 's' ? (o.push({ s: [p.x - 5, p.y - 5, p.x + 5, p.y - 5], r: 2, spring: 1, p }), o.push({ s: [p.x - 4, p.y + 8, p.x + 4, p.y + 8], r: 2, p })) : o.push({ s: [p.x, p.y - p.h, p.x, p.y + p.h], r: 2, p });
+            lv.fix.forEach(add); put.forEach(add); const b = lv.b;
+            o.push({ s: [b - 10.5, 78, b - 8, 95], r: 1 }, { s: [b + 10.5, 78, b + 8, 95], r: 1 }, { s: [b - 8, 96, b + 8, 96], r: 1 }, { s: [-4, -50, -4, 150], r: 4 }, { s: [124, -50, 124, 150], r: 4 }, { s: [-20, 101, 140, 101], r: 3, floor: 1 });
+            return o;
+        }
+        function stepBall(q, O, hit) {   // מחזיר 1 כשהכדור בדלי, -1 כשהניסיון נגמר
+            q.t += DT; q.vy += GR * DT; q.x += q.vx * DT; q.y += q.vy * DT;
+            for (const o of O) {
+                const [x1, y1, x2, y2] = o.s, dx = x2 - x1, dy = y2 - y1, u = Math.max(0, Math.min(1, ((q.x - x1) * dx + (q.y - y1) * dy) / (dx * dx + dy * dy))); let nx = q.x - x1 - u * dx, ny = q.y - y1 - u * dy; const d = Math.sqrt(nx * nx + ny * ny) || 1e-6, ov = BR + o.r - d;
+                if (ov <= 0) continue; nx /= d; ny /= d; q.x += nx * ov; q.y += ny * ov; const vn = q.vx * nx + q.vy * ny; if (vn >= 0) continue;
+                if (o.spring && ny < -.6) { q.vy = -100; q.vx *= .98; hit && hit('spring', o.p, 1); continue; }
+                const e = vn < -18 ? .32 : 0; q.vx -= (1 + e) * vn * nx; q.vy -= (1 + e) * vn * ny; hit && vn < -18 && hit(o.floor ? 'floor' : 'knock', o.p, -vn);
+                const tx = -ny, ty = nx, vt = q.vx * tx + q.vy * ty; q.w = vt / BR; const f = o.floor ? 1.6 : .12; q.vx -= vt * tx * f * DT; q.vy -= vt * ty * f * DT;
+            }
+            if (q.y > 86 && q.y < 97 && Math.abs(q.x - q.b) < 8.5) return 1;
+            const slow = q.vx * q.vx + q.vy * q.vy < 9; q.still = slow ? q.still + DT : 0; return q.still > .5 || q.t > 9 || (q.y > 92 && (q.fl = (q.fl || 0) + DT) > 1.1) ? -1 : 0;
+        }
+        const ball = (lv, ox) => ({ x: lv.x + (ox || 0), y: TOP, vx: 0, vy: 0, w: 0, t: 0, still: 0, b: lv.b });
+        const simulate = (lv, put, ox) => { const q = ball(lv, ox), O = solids(lv, put); let r; while (!(r = stepBall(q, O))); return r > 0 ? q.t : 0; };
+        // השלבים נוצרו בחיפוש ממוחשב: לכל לוח יש פתרון יציב, וכל חלק נחוץ. sol = [מקום, כיוון] לכל חלק
+        const LV = [[{x:18,b:84,fix:[{k:'r',d:-1,x:41,y:76}],slots:[[30,39],[80,56],[35,58]],p:[{k:'r',d:1}],sol:[[0,1]]},
+             {x:90,b:32,fix:[],slots:[[31,41],[91,59],[83,33]],p:[{k:'r',d:-1}],sol:[[2,-1]]},
+             {x:37,b:14,fix:[{k:'r',d:1,x:99,y:53},{k:'w',x:33,y:78,h:9}],slots:[[70,33],[84,72],[34,57]],p:[{k:'r',d:-1}],sol:[[2,-1]]},
+             {x:65,b:99,fix:[],slots:[[59,68],[72,38],[93,61]],p:[{k:'r',d:1}],sol:[[0,1]]},
+             {x:72,b:50,fix:[{k:'r',d:-1,x:89,y:56},{k:'r',d:-1,x:72,y:36}],slots:[[81,75],[19,42]],p:[{k:'r',d:1}],sol:[[1,1]]},
+             {x:58,b:30,fix:[{k:'w',x:93,y:51,h:10}],slots:[[68,59],[49,39]],p:[{k:'r',d:-1}],sol:[[0,-1]]},
+             {x:104,b:47,fix:[{k:'r',d:1,x:24,y:41}],slots:[[60,44],[100,33]],p:[{k:'r',d:-1}],sol:[[1,-1]]},
+             {x:41,b:72,fix:[],slots:[[74,45],[40,67]],p:[{k:'r',d:1}],sol:[[1,1]]},
+             {x:19,b:61,fix:[{k:'r',d:-1,x:19,y:59},{k:'w',x:74,y:51,h:9}],slots:[[18,36],[101,43],[96,80]],p:[{k:'r',d:1}],sol:[[0,1]]},
+             {x:36,b:90,fix:[{k:'w',x:65,y:68,h:10},{k:'w',x:35,y:74,h:10}],slots:[[98,38],[92,59],[35,32]],p:[{k:'r',d:1}],sol:[[2,1]]},
+             {x:82,b:101,fix:[{k:'w',x:29,y:53,h:11}],slots:[[53,53],[92,39]],p:[{k:'r',d:1}],sol:[[1,1]]},
+             {x:59,b:82,fix:[{k:'r',d:-1,x:63,y:32}],slots:[[41,58],[38,77]],p:[{k:'r',d:1}],sol:[[0,1]]}],
+            [{x:41,b:62,fix:[{k:'w',x:26,y:77,h:11}],slots:[[90,58],[18,50],[54,38]],p:[{k:'r',d:1},{k:'r',d:-1}],sol:[[1,1],[2,-1]]},
+             {x:104,b:37,fix:[{k:'r',d:1,x:96,y:56},{k:'w',x:56,y:74,h:11}],slots:[[27,49],[89,79],[96,35]],p:[{k:'r',d:1},{k:'r',d:-1}],sol:[[0,1],[2,-1]]},
+             {x:70,b:16,fix:[],slots:[[69,61],[73,36],[48,79]],p:[{k:'r',d:-1},{k:'r',d:1}],sol:[[0,-1],[2,1]]},
+             {x:32,b:96,fix:[],slots:[[64,63],[38,33],[27,70]],p:[{k:'r',d:-1},{k:'r',d:1}],sol:[[0,-1],[1,1]]},
+             {x:16,b:45,fix:[],slots:[[74,37],[83,70],[29,49]],p:[{k:'r',d:1},{k:'r',d:1}],sol:[[1,1],[2,1]]},
+             {x:104,b:75,fix:[],slots:[[45,40],[100,32],[36,68]],p:[{k:'r',d:-1},{k:'r',d:1}],sol:[[1,-1],[2,1]]},
+             {x:34,b:100,fix:[{k:'r',d:-1,x:25,y:56}],slots:[[76,54],[39,34],[79,33]],p:[{k:'r',d:1},{k:'s',d:1}],sol:[[1,1],[0,1]]},
+             {x:97,b:17,fix:[],slots:[[65,66],[94,35],[23,37]],p:[{k:'r',d:-1},{k:'s',d:1}],sol:[[1,-1],[0,1]]},
+             {x:58,b:38,fix:[{k:'w',x:87,y:56,h:11}],slots:[[19,61],[59,34],[64,62]],p:[{k:'r',d:-1},{k:'s',d:1}],sol:[[1,-1],[0,1]]},
+             {x:43,b:70,fix:[],slots:[[74,51],[49,33],[101,76]],p:[{k:'r',d:1},{k:'s',d:1}],sol:[[1,1],[2,1]]},
+             {x:58,b:104,fix:[],slots:[[28,62],[81,52],[51,31]],p:[{k:'r',d:1},{k:'s',d:1}],sol:[[2,1],[1,1]]},
+             {x:74,b:17,fix:[{k:'w',x:59,y:51,h:8},{k:'r',d:1,x:94,y:64}],slots:[[35,34],[85,40],[51,76]],p:[{k:'r',d:-1},{k:'s',d:1}],sol:[[1,-1],[2,1]]}],
+            [{x:95,b:68,fix:[],slots:[[73,32],[49,60],[95,60],[22,42]],p:[{k:'r',d:1},{k:'r',d:1}],sol:[[1,1],[2,-1]]},
+             {x:15,b:99,fix:[{k:'w',x:25,y:85,h:9}],slots:[[60,63],[57,40],[100,56],[23,35]],p:[{k:'r',d:1},{k:'r',d:-1}],sol:[[0,1],[3,1]]},
+             {x:75,b:21,fix:[{k:'r',d:-1,x:95,y:61}],slots:[[33,56],[41,37],[54,74],[86,33]],p:[{k:'r',d:1},{k:'r',d:1}],sol:[[2,-1],[3,-1]]},
+             {x:16,b:47,fix:[],slots:[[36,54],[90,49],[21,34],[78,70]],p:[{k:'r',d:-1},{k:'r',d:-1}],sol:[[2,1],[3,-1]]},
+             {x:57,b:77,fix:[{k:'r',d:1,x:21,y:75}],slots:[[97,35],[92,60],[29,32],[52,57]],p:[{k:'r',d:1},{k:'r',d:-1}],sol:[[1,1],[3,1]]},
+             {x:47,b:99,fix:[],slots:[[55,60],[35,41],[88,33],[18,77]],p:[{k:'r',d:1},{k:'r',d:-1}],sol:[[0,-1],[1,1]]},
+             {x:97,b:14,fix:[],slots:[[53,55],[58,36],[95,37],[78,77]],p:[{k:'r',d:-1},{k:'r',d:1}],sol:[[0,-1],[2,-1]]},
+             {x:26,b:100,fix:[],slots:[[72,42],[61,77],[20,60],[24,41]],p:[{k:'r',d:-1},{k:'r',d:1},{k:'s',d:1}],sol:[[0,-1],[3,1],[1,1]]},
+             {x:91,b:16,fix:[{k:'w',x:86,y:73,h:12}],slots:[[60,66],[23,58],[96,49],[50,33]],p:[{k:'r',d:1},{k:'r',d:1},{k:'s',d:1}],sol:[[2,-1],[3,1],[0,1]]},
+             {x:18,b:39,fix:[{k:'w',x:84,y:84,h:8}],slots:[[62,37],[58,62],[98,34],[22,40]],p:[{k:'r',d:-1},{k:'r',d:1},{k:'s',d:1}],sol:[[0,1],[3,1],[1,1]]},
+             {x:83,b:64,fix:[],slots:[[77,39],[19,76],[29,36],[41,56]],p:[{k:'r',d:1},{k:'r',d:-1},{k:'s',d:1}],sol:[[0,-1],[2,1],[3,1]]},
+             {x:37,b:89,fix:[{k:'w',x:27,y:75,h:12}],slots:[[92,36],[65,55],[29,37],[100,55]],p:[{k:'r',d:1},{k:'r',d:-1},{k:'s',d:1}],sol:[[2,1],[3,-1],[1,1]]}]];
+        const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a);
+        const pics = {}, pic = n => pics[n] || (pics[n] = Object.assign(new Image(), { src: 'images/speed/' + n + '.webp' })), ready = i => i.complete && i.naturalWidth > 0;
+        const calm = () => roySettings.calmMode || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const TXT = ['בנו מסלול לכדור! גררו את החלק למקום הנכון, ולחצו על הכפתור הירוק!', 'איך הכדור יגיע לדלי? גררו את החלקים, ולחצו על הכפתור הירוק!', 'הקישו על חלק כדי להפוך אותו. בנו מסלול עד הדלי!'], MISS = 'כמעט! בואו נשנה משהו, וננסה שוב.', HINT = 'הנה רמז! שימו את החלק כאן.';
+        let cv, c, W = 1, H = 1, S = null, L = 1, run = -1, raf = 0, last = 0, T = 0, parts = [], deck = [], deckL = 0, A = {};
+
+        function layout() {   // הלוח באמצע; החלקים והכפתורים בצדדים, או מתחת כשהמסך עומד
+            const land = W > H * 1.02, side = clamp(W * .17, 88, 210), bar = clamp(H - 107 * (W - 8) / 120 - 14, 112, 230);
+            const s = land ? Math.min((H - 8) / 107, (W - 2 * side) / 120) : Math.min((W - 8) / 120, (H - bar - 6) / 107), bw = 120 * s, bh = 107 * s;
+            A = { land, s, x: (W - bw) / 2, y: land ? (H - bh) / 2 : Math.max(4, (H - bar - bh - 6) / 3), bw, bh };
+            if (land) { const w = A.x - 12; A.tray = { x: A.x + bw + 6, y: H * .06, w, h: H * .88 }; const r = clamp(Math.min(w * .42, H * .19), 34, 78), q = Math.max(32, r * .58), wide = H < 2 * r + 2 * q + 70 && w > 2 * r + 2 * q + 16, gy = wide ? H * .55 : Math.min(H * .5, H - 2 * q - r - 24); A.go = { x: wide ? 10 + w - r : 6 + w / 2, y: gy, r }; A.rs = { x: wide ? 10 + w - 2 * r - q - 12 : 6 + w / 2, y: wide ? gy + r - q : gy + r + q + 14, r: q }; A.dots = { x: A.go.x, y: Math.max(16, gy - r * 1.5), w: Math.min(w * .9, r * 2.4) }; }
+            else { const y0 = A.y + bh + 6, h = Math.min(bar, H - y0 - 4), r = clamp(h * .34, 34, 62); A.go = { x: 12 + r, y: y0 + h * .42, r }; A.rs = { x: 24 + r * 2 + 32, y: y0 + h * .42 + r * .3, r: 32 }; A.tray = { x: A.rs.x + 40, y: y0 + 4, w: W - A.rs.x - 48, h: h - 8 }; A.dots = { x: 12 + r, y: y0 + h * .42 + r + 12, w: r * 2 }; }
+        }
+        const X = x => A.x + x * A.s, Y = y => A.y + (y + 6) * A.s;
+        const column = () => { const n = S.pcs.length, t = A.tray; return Math.min(t.w / 38, t.h / n / 21) >= Math.min(t.w / n / 38, t.h / 21); };
+        const home = i => { const n = S.pcs.length, t = A.tray; return column() ? { x: t.x + t.w / 2, y: t.y + t.h * (i + .5) / n } : { x: t.x + t.w * (i + .5) / n, y: t.y + t.h / 2 }; };
+        const trayScale = () => { const n = S.pcs.length, t = A.tray; const q = column(); return Math.min(A.s * 1.15, (q ? t.w : t.w / n) / 38, (q ? t.h / n : t.h) / 21); };
+        const spot = p => p.slot < 0 ? home(S.pcs.indexOf(p)) : { x: X(S.lv.slots[p.slot].x), y: Y(S.lv.slots[p.slot].y) };
+        const put = () => S.pcs.filter(p => p.slot >= 0).map(p => ({ k: p.k, d: p.d, x: S.lv.slots[p.slot].x, y: S.lv.slots[p.slot].y, me: p }));
+
+        // ----- ציור -----
+        const spr = (n, x, y, w, h, rot) => { const i = pic(n); if (!ready(i)) return; c.save(); c.translate(x, y); if (rot) c.rotate(rot); c.drawImage(i, -w / 2, -h / 2, w, h); c.restore(); };
+        const rr = (x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+        function piece(k, d, x, y, s, fix, sq, rot) {
+            if (k === 'r') { c.save(); c.shadowColor = 'rgba(40,30,10,.35)'; c.shadowBlur = 5; c.shadowOffsetY = 1.2 * s; spr(fix ? 'ramp_fix' : 'ramp', x, y, 34.6 * s, 5.5 * s, rot === undefined ? TILT * d : rot); c.restore(); }
+            else if (k === 's') { const q = 1 - (sq || 0) * .4, h = 18 * s * q; spr('spring', x, y + 11 * s - h / 2, 14 * s, h); }
+        }
+        function wall(p) { const x = X(p.x - 2.4), y = Y(p.y - p.h - 2), w = 4.8 * A.s, h = (p.h * 2 + 4) * A.s, g = c.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, '#ffb74d'); g.addColorStop(.4, '#ffe0b2'); g.addColorStop(1, '#ef8e2c'); rr(x, y, w, h, w * .45); c.fillStyle = g; c.fill(); c.lineWidth = Math.max(1, A.s * .4); c.strokeStyle = '#c77b3b'; c.stroke(); }
+        function burst(x, y, n, cols, pow) { if (calm()) n = Math.ceil(n / 3); for (let i = 0; i < n; i++) { const a = rnd(0, TAU), v = rnd(.3, 1) * pow; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - pow * .35, t: 0, life: rnd(.5, 1.1), s: rnd(5, 11), col: cols[i % cols.length], r: rnd(0, TAU), vr: rnd(-6, 6) }); } }
+        function draw(dt) {
+            const bg = pic('bg_shop'); if (ready(bg)) { const k = Math.max(W / bg.naturalWidth, H / bg.naturalHeight), w = bg.naturalWidth * k, h = bg.naturalHeight * k; c.drawImage(bg, (W - w) / 2, H - h, w, h); }
+            const s = A.s, t = A.tray; rr(A.x, A.y, A.bw, A.bh, 4 * s); c.fillStyle = 'rgba(255,255,255,.62)'; c.fill(); c.lineWidth = Math.max(3, s * 1.1); c.strokeStyle = '#e0a863'; c.stroke();
+            c.save(); rr(A.x + 2, A.y + 2, A.bw - 4, A.bh - 4, 3.6 * s); c.clip(); c.fillStyle = '#9ccc65'; c.fillRect(A.x, Y(98), A.bw, A.bh); c.restore();
+            rr(t.x, t.y, t.w, t.h, 16); c.fillStyle = 'rgba(255,255,255,.72)'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#64b5f6'; c.setLineDash([9, 7]); c.stroke(); c.setLineDash([]);
+            // השביל של הניסיון הקודם
+            if (S.trail.length) S.trail.forEach((p, i) => { c.globalAlpha = S.q ? .55 : .4; c.fillStyle = '#ff7043'; c.beginPath(); c.arc(X(p[0]), Y(p[1]), Math.max(1.6, s * .75), 0, TAU); c.fill(); }); c.globalAlpha = 1;
+            S.lv.slots.forEach((q, i) => { const used = S.pcs.some(p => p.slot === i && p !== S.drag), hot = S.over === i, x = X(q.x), y = Y(q.y); if (used && !hot) return; const r = (hot ? 9.5 : 8 + .5 * Math.sin(T * 3 + i)) * s; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fillStyle = hot ? 'rgba(255,213,79,.75)' : 'rgba(100,181,246,.28)'; c.fill(); c.lineWidth = Math.max(2, s * .7); c.strokeStyle = hot ? '#fb8c00' : '#1e88e5'; c.setLineDash([2.6 * s, 2 * s]); c.stroke(); c.setLineDash([]); c.beginPath(); c.arc(x, y, 1.4 * s, 0, TAU); c.fillStyle = c.strokeStyle; c.fill(); });
+            S.lv.fix.forEach(p => p.k === 'w' ? wall(p) : piece('r', p.d, X(p.x), Y(p.y), s, 1));
+            if (S.ghost) { const g = S.ghost, q = S.lv.slots[g.slot]; c.globalAlpha = .45 + .25 * Math.sin(T * 4); piece(g.k, g.d, X(q.x), Y(q.y), s); c.globalAlpha = 1; c.beginPath(); c.arc(X(q.x), Y(q.y), (14 + Math.sin(T * 4)) * s, 0, TAU); c.lineWidth = Math.max(3, s); c.strokeStyle = '#43a047'; c.stroke(); }
+            const ts = trayScale();
+            for (const p of S.pcs.filter(p => p !== S.drag).concat(S.drag || [])) { const o = p === S.drag ? { x: S.dx, y: S.dy } : spot(p), z = p.slot < 0 && p !== S.drag ? ts : s, k = Math.min(1, dt * (p === S.drag ? 30 : 14)); p.x += (o.x - p.x) * k; p.y += (o.y - p.y) * k; p.z += (z - p.z) * k; p.a += (TILT * p.d - p.a) * Math.min(1, dt * 12); p.sq = Math.max(0, p.sq - dt * 4);
+                if (p === S.sel || (p.slot < 0 && S.nudge > 0)) { c.beginPath(); c.arc(p.x, p.y, 17 * p.z + 2 * Math.sin(T * 7), 0, TAU); c.fillStyle = 'rgba(255,213,79,.5)'; c.fill(); } piece(p.k, p.d, p.x, p.y + (p.slot < 0 && S.nudge > 0 ? Math.sin(T * 14) * 4 : 0) - (p.k === 's' ? 2 * p.z : 0) * (p.slot < 0 ? 1 : 0), p.z, 0, p.sq, p.a); }
+            const b = S.q, bx = X(S.lv.b), wig = S.won ? Math.sin(T * 16) * .07 * Math.max(0, 1 - (T - S.won)) : 0, bucket = () => spr('bucket', bx, Y(85.5), 24.5 * s, 24 * s, wig), ball = (x, y, r) => { c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 6; c.shadowOffsetY = s; spr('ball', X(x), Y(y), 8.4 * s, 8.4 * s, r); c.restore(); };
+            const inside = b && Math.abs(b.x - S.lv.b) < 10 && b.y > 77; if (!inside) bucket(); if (b) { if (!S.won || b.y < 88) ball(b.x, b.y, S.rot); } else ball(S.lv.x, TOP + (S.live ? Math.sin(T * 3) * .35 : 0), 0); if (inside) { c.save(); bucket(); c.restore(); if (b.y < 81) { c.save(); c.beginPath(); c.rect(X(b.x - 6), Y(b.y - 6), 12 * s, Y(79) - Y(b.y - 6)); c.clip(); ball(b.x, b.y, S.rot); c.restore(); } }
+            spr('funnel', X(S.lv.x), Y(9), 13 * s, 17 * s);
+            // כפתורים
+            const all = S.pcs.every(p => p.slot >= 0), g = A.go, pu = all && !S.q && S.live ? 1 + .06 * Math.sin(T * 5) : S.press > 0 ? .92 : 1; if (all && !S.q && S.live) { c.beginPath(); c.arc(g.x, g.y, g.r * (1.16 + .05 * Math.sin(T * 5)), 0, TAU); c.fillStyle = 'rgba(255,235,59,.55)'; c.fill(); }
+            c.globalAlpha = all || S.q ? 1 : .6; spr('btn_go', g.x, g.y, g.r * 2 * pu, g.r * 2 * pu); c.globalAlpha = 1; spr('btn_reset', A.rs.x, A.rs.y, A.rs.r * 2, A.rs.r * 2);
+            const n = activeGameRounds, dw = Math.min(22, A.dots.w / n); for (let i = 0; i < n; i++) { c.beginPath(); c.arc(A.dots.x + (i - (n - 1) / 2) * dw, A.dots.y, dw * .34, 0, TAU); c.fillStyle = i < currentStep || S.won ? '#43a047' : i === currentStep ? '#ffb300' : 'rgba(255,255,255,.85)'; if (S.won && i > currentStep) c.fillStyle = 'rgba(255,255,255,.85)'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#90a4ae'; c.stroke(); }
+            for (const p of parts) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 420 * dt; p.r += p.vr * dt; const a = clamp(1 - p.t / p.life, 0, 1); c.save(); c.globalAlpha = Math.min(1, a * 1.6); c.translate(p.x, p.y); c.rotate(p.r); c.fillStyle = p.col; c.beginPath(); for (let i = 0; i < 10; i++) { const q = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? p.s * .5 : p.s; c.lineTo(Math.cos(q) * r, Math.sin(q) * r); } c.fill(); c.restore(); } parts = parts.filter(p => p.t < p.life);
+        }
+
+        // ----- מהלך המשחק -----
+        const mirror = l => ({ x: 120 - l.x, b: 120 - l.b, fix: l.fix.map(f => ({ ...f, x: 120 - f.x, d: f.d ? -f.d : f.d })), slots: l.slots.map(q => [120 - q[0], q[1]]), p: l.p.map(p => ({ k: p.k, d: p.k === 'r' ? -p.d : 1 })), sol: l.sol.map((q, i) => [q[0], l.p[i].k === 'r' ? -q[1] : 1]) });
+        function round() {
+            L = currentDifficulty; isProcessing = false; parts = []; if (deckL !== L || !deck.length) { deck = shuffle(LV[L - 1].slice()); deckL = L; }
+            let l = deck.pop(); if (Math.random() < .5) l = mirror(l); S = { lv: { ...l, slots: l.slots.map(q => ({ x: q[0], y: q[1] })) }, live: true, q: null, trail: [], tries: 0, ghost: null, sel: null, drag: null, over: -1, nudge: 0, press: 0, won: 0, rot: 0, acc: 0, pcs: [] };
+            S.pcs = l.p.map(p => ({ k: p.k, d: p.d, slot: -1, x: 0, y: 0, z: 1, a: TILT * p.d, sq: 0 })); layout(); S.pcs.forEach(p => { const h = spot(p); p.x = h.x; p.y = h.y; p.z = trayScale(); });
+            setGamePrompt(TXT[L - 1]); const me = S, my = run; setTimeout(() => { if (me === S && my === gameRunId) speakLetter(TXT[L - 1], 'he'); }, 350);
+        }
+        function hint() {   // מראים את החלק הבא שלא במקום
+            const l = S.lv, i = l.sol.findIndex((q, i) => { const o = S.pcs.find(p => p.slot === q[0]); return !(o && o.k === S.pcs[i].k && (o.k !== 'r' || o.d === q[1])); }); if (i < 0) return null; const k = S.pcs[i].k, d = l.sol[i][1]; return { slot: l.sol[i][0], k, d };
+        }
+        function go() {
+            stopAllSpeech(); S.sel = null; S.press = .25; S.q = ball(S.lv); S.O = solids(S.lv, put()); S.trail = []; S.acc = 0; S.rot = 0; S.full = S.pcs.every(p => p.slot >= 0); playTone(520, 'sine', .1, 0, .08); playTone(780, 'sine', .14, .08, .07);
+        }
+        let lastHit = 0;
+        function onHit(kind, p, v) { if (kind === 'spring') { const m = p && p.me; if (m) m.sq = 1; playTone(300, 'sine', .1, 0, .1); playTone(620, 'sine', .22, .06, .1); return; } if (T - lastHit < .07) return; lastHit = T; playTone(kind === 'floor' ? 150 : 240 + Math.min(200, v * 2), 'triangle', .07, 0, Math.min(.09, .02 + v / 1400)); }
+        function end(win) {
+            if (win) { S.live = false; S.won = T; S.ghost = null; burst(X(S.lv.b), Y(76), 26, ['#ffd54f', '#ff8a65', '#4fc3f7', '#aed581', '#fff176'], 330); [523, 659, 784, 1047].forEach((f, i) => playTone(f, 'sine', .2, i * .09, .09)); const my = run; setTimeout(() => { if (my === gameRunId && !isProcessing) { stopAllSpeech(); handleAnswer(true, null, round, null); } }, 1300); return; }
+            S.q = null; if (!S.full) { S.nudge = 1.6; playTone(260, 'triangle', .16, 0, .07); return; }
+            S.tries++; mistakesInLevel++; playTone(280, 'triangle', .16, 0, .08); playTone(220, 'triangle', .2, .12, .07); S.ghost = S.tries >= 2 ? hint() : null; speakLetter(S.ghost ? HINT : MISS, 'he');
+        }
+        function frame(t) {
+            if (!cv || !cv.isConnected || run !== gameRunId) { raf = 0; cv = null; S = null; return; }
+            raf = requestAnimationFrame(frame); const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; T += dt; if (!S) return; S.nudge = Math.max(0, S.nudge - dt); S.press = Math.max(0, S.press - dt);
+            if (S.q && !S.won) { S.acc += dt * (calm() ? .75 : 1); while (S.acc >= DT && S.q) { S.acc -= DT; const r = stepBall(S.q, S.O, onHit), q = S.q; S.rot += q.w * DT; if (!S.trail.length || Math.hypot(q.x - S.trail[S.trail.length - 1][0], q.y - S.trail[S.trail.length - 1][1]) > 3.2) S.trail.push([q.x, q.y]); if (r) { end(r > 0); break; } } }
+            draw(dt);
+        }
+        function resize() {
+            if (!cv) return; const w = Math.max(50, cv.parentNode.clientWidth), h = Math.max(50, cv.parentNode.clientHeight), d = Math.min(2, window.devicePixelRatio || 1); if (w === W && h === H && cv.width === Math.round(w * d)) return; W = w; H = h; cv.width = Math.round(w * d); cv.height = Math.round(h * d); c.setTransform(d, 0, 0, d, 0, 0); layout();
+            if (S) { S.drag = null; S.over = -1; S.pcs.forEach(p => { const o = spot(p); p.x = o.x; p.y = o.y; p.z = p.slot < 0 ? trayScale() : A.s; }); }
+        }
+        // ----- מגע: גרירה, או הקשה על חלק ואז על מקום -----
+        const slotAt = (x, y) => { let b = -1, bd = Math.max(17 * A.s, 46); S.lv.slots.forEach((q, i) => { const d = Math.hypot(X(q.x) - x, Y(q.y) - y); if (d < bd) { bd = d; b = i; } }); return b; };
+        function place(p, i) { const o = S.pcs.find(q => q !== p && q.slot === i); if (o) o.slot = p.slot; p.slot = i; S.sel = null; S.trail = []; if (S.ghost) S.ghost = hint(); playTone(460, 'sine', .08, 0, .08); playTone(690, 'sine', .1, .06, .06); }
+        function down(x, y) {
+            const inC = (o, k) => Math.hypot(o.x - x, o.y - y) < o.r * k;
+            if (inC(A.go, 1.12)) { if (!S.q) go(); return; } if (inC(A.rs, 1.15)) { S.q = null; S.trail = []; S.sel = null; S.pcs.forEach(p => { p.slot = -1; }); if (S.ghost) S.ghost = hint(); playTone(380, 'sine', .1, 0, .07); return; }
+            let b = null, bd = Math.max(18 * A.s, 48); for (const p of S.pcs) { const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; b = p; } } const i = S.sel && slotAt(x, y); if (S.sel && i >= 0 && b !== S.sel) { place(S.sel, i); S.q = null; return; }
+            if (b) { S.q = null; S.grab = b; S.gx = x; S.gy = y; S.ox = b.x - x; S.oy = b.y - y; } else S.sel = null;
+        }
+        function move(x, y) { if (!S.grab) return; if (!S.drag && Math.hypot(x - S.gx, y - S.gy) > 9) { S.drag = S.grab; S.sel = null; } if (S.drag) { S.dx = x + S.ox; S.dy = y + S.oy; S.over = slotAt(S.dx, S.dy); } }
+        function up() {
+            const p = S.grab; S.grab = null; if (!p) return; if (S.drag) { S.drag = null; if (S.over >= 0) place(p, S.over); else { p.slot = -1; S.trail = []; } S.over = -1; return; }
+            if (L === 3 && p.k === 'r' && p.slot >= 0) { p.d = -p.d; S.trail = []; if (S.ghost) S.ghost = hint(); playTone(560, 'sine', .09, 0, .08); return; } S.sel = S.sel === p ? null : p; playTone(430, 'sine', .07, 0, .06);
+        }
+        window.initBallTrack = () => {
+            get('active-game-title').textContent = 'מסלול הכדור 🎱'; run = gameRunId; S = null; W = H = 1; L = currentDifficulty; ['ball', 'ramp', 'ramp_fix', 'spring', 'bucket', 'funnel', 'btn_go', 'btn_reset', 'bg_shop'].forEach(pic); setGamePrompt(' ');
+            get('game-workspace').innerHTML = '<div id="bt"><canvas aria-label="מסלול הכדור"></canvas></div>'; cv = get('bt').firstChild; c = cv.getContext('2d'); resize(); let id = null;
+            const pos = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * W / b.width, (e.clientY - b.top) * H / b.height]; };
+            cv.addEventListener('pointerdown', e => { e.preventDefault(); if (!S || !S.live || isProcessing) return; if (S.grab) { if (S.drag) { S.drag = null; S.over = -1; } S.grab = null; } id = e.pointerId; try { cv.setPointerCapture(id); } catch (x) {} down(...pos(e)); });
+            cv.addEventListener('pointermove', e => { if (S && S.live && e.pointerId === id) move(...pos(e)); });
+            ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => cv.addEventListener(n, e => { if (S && e.pointerId === id) up(); }));
+            if (window.ResizeObserver) new ResizeObserver(resize).observe(cv.parentNode); round(); last = performance.now(); if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+        };
+        window.addEventListener('resize', resize);
+        // לבדיקות: מצב הלוח בפיקסלים של המסך
+        window.btState = () => { if (!S || !cv) return null; const b = cv.getBoundingClientRect(), P = (x, y) => [Math.round(b.left + x), Math.round(b.top + y)]; return { live: S.live, run: !!S.q, step: currentStep, tries: S.tries, ghost: S.ghost, s: A.s, pcs: S.pcs.map(p => ({ k: p.k, d: p.d, slot: p.slot, at: P(p.x, p.y) })), slots: S.lv.slots.map(q => P(X(q.x), Y(q.y))), sol: S.lv.sol, go: P(A.go.x, A.go.y), rs: P(A.rs.x, A.rs.y) }; };
+        window.btCheck = () => LV.map(a => a.map(l => [l, mirror(l)].map(m => { const lv = { ...m, slots: m.slots.map(q => ({ x: q[0], y: q[1] })) }; return [-.8, 0, .8].every(o => simulate(lv, m.p.map((p, i) => ({ k: p.k, d: m.sol[i][1], x: lv.slots[m.sol[i][0]].x, y: lv.slots[m.sol[i][0]].y })), o)) && !simulate(lv, []); })));
+    })();
+    </script>
+<!-- BT-END -->
 <!-- FIT-START -->
     <!-- ===== טלפון לרוחב + שחרור נעילה (v210) ===== -->
     <style id="fit-layer">

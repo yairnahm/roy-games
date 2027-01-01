@@ -1,0 +1,5 @@
+file: bg_shop.webp
+tool: ChatGPT
+date: 2027-01-01
+sheet: W
+prompt: Generate an image, landscape 3:2 (1536x1024). Full-bleed background illustration for a children's ball-track building game: the wall of a cozy toy workshop seen exactly from the front, large EMPTY smooth pale cream-blue wall filling the centre, a wooden shelf with small toys and gears only along the far left and far right edges, a soft green carpet floor strip along the very bottom edge. No balls, no ramps, no people, no animals. Polished 3D-cartoon children's game art, soft light, very low contrast in the centre, rounded friendly shapes. No text, no letters, no numbers, no watermark.
