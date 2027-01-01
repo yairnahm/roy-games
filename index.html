@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2027-01-01-v214-rotation-touch -->
+<!DOCTYPE html><!-- build: 2027-01-01-v215-solve-cards-touch -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -3144,6 +3144,7 @@
         @media (max-width: 600px) {
             /* 4 אפשרויות = שתי שורות מאוזנות במקום 3+1 */
             .opts-row:has(> .option-wrapper:nth-child(4):last-child) { display: grid; grid-template-columns: repeat(2, auto); justify-content: space-evenly; justify-items: center; gap: 10px; }
+            #sequence-opts:not(.hidden) { display: flex; } /* שורות רחבות: עמודה אחת */
             .opts-row:has(> .option-wrapper:nth-child(4):last-child) .option-btn { width: clamp(100px, 32vw, 150px); height: clamp(100px, 32vw, 150px); }
             #floating-audio-skip-btn { padding: 4px 9px !important; font-size: 12px !important; border-width: 2px !important; gap: 4px !important; min-height: 38px; }
             /* סידור לפי סדר: המגש והתמונות נכנסים כולם במסך אחד */
@@ -3333,7 +3334,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v214</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v215</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -4907,7 +4908,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 if (o === memItems[memHide]) b.setAttribute('data-correct', '1');
 
                 b.onpointerdown=(ev)=>{
-                    if(isProcessing || optActivePointerId !== null) return;
+                    if(isProcessing) return;
                     optActivePointerId = ev.pointerId;
                     try { b.setPointerCapture(ev.pointerId); } catch(err) {}
                 };
@@ -5368,7 +5369,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 </div>
                 <div id="sequence-target" class="seq-target-area"></div>
                 <button id="seq-btn" class="action-btn">מוכן! 👍</button>
-                <div id="sequence-opts" class="opts-row hidden" style="flex-direction:column; padding:0; background:none; box-shadow:none; gap:12px;"></div>`;
+                <div id="sequence-opts" class="opts-row hidden" style="flex-direction:column; flex-wrap:nowrap; align-items:center; padding:0; background:none; box-shadow:none; gap:12px;"></div>`;
             get('seq-btn').onclick = goSeqOpts;
             startSequenceRound();
         }
@@ -5425,7 +5426,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     if (o.join('')===seqTarget.join('')) b.setAttribute('data-correct', '1');
 
                     b.onpointerdown=(ev)=>{
-                        if(isProcessing || optActivePointerId !== null) return;
+                        if(isProcessing) return;
                         optActivePointerId = ev.pointerId;
                         try { b.setPointerCapture(ev.pointerId); } catch(err) {}
                     };
@@ -5670,7 +5671,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 if (o.is) b.setAttribute('data-correct', '1');
 
                 b.onpointerdown=(ev)=>{
-                    if(isProcessing || optActivePointerId !== null) return;
+                    if(isProcessing) return;
                     optActivePointerId = ev.pointerId;
                     try { b.setPointerCapture(ev.pointerId); } catch(err) {}
                 };
@@ -6376,7 +6377,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 if (t===p) b.setAttribute('data-correct', '1');
 
                 b.onpointerdown=(ev)=>{
-                    if(isProcessing || optActivePointerId !== null) return;
+                    if(isProcessing) return;
                     optActivePointerId = ev.pointerId;
                     try { b.setPointerCapture(ev.pointerId); } catch(err) {}
                 };
@@ -6458,7 +6459,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 if (t===p) b.setAttribute('data-correct', '1');
 
                 b.onpointerdown=(ev)=>{
-                    if(isProcessing || optActivePointerId !== null) return;
+                    if(isProcessing) return;
                     optActivePointerId = ev.pointerId;
                     try { b.setPointerCapture(ev.pointerId); } catch(err) {}
                 };
@@ -6625,7 +6626,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 b.innerHTML=`<img src="${o.img}" alt="${o.desc}" style="width:100%; height:100%; object-fit:contain; background:#fff; pointer-events:none;" />`;
                 
                 b.onpointerdown=(ev)=>{
-                    if(isProcessing || w.classList.contains('hidden') || optActivePointerId !== null) return;
+                    if(isProcessing || w.classList.contains('hidden')) return;
                     optActivePointerId = ev.pointerId;
                     try { b.setPointerCapture(ev.pointerId); } catch(err) {}
                 };
@@ -14117,7 +14118,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 if (opt.isCorrect) b.setAttribute('data-correct','1');
                 
                 b.onpointerdown=(ev)=>{
-                    if (isProcessing || optActivePointerId !== null) return;
+                    if (isProcessing) return;
                     optActivePointerId = ev.pointerId;
                     try { b.setPointerCapture(ev.pointerId); } catch(err) {}
                 };
@@ -14476,7 +14477,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 el.dataset.index = roundIdx;
 
                 el.onpointerdown = function(e) {
-                    if (isProcessing || optActivePointerId !== null) return;
+                    if (isProcessing) return;
                     optActivePointerId = e.pointerId;
                     try { el.setPointerCapture(e.pointerId); } catch(err) {}
                 };
@@ -14500,7 +14501,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 rBtn.onmouseover = () => { rBtn.style.transform = 'scale(1.05)'; };
                 rBtn.onmouseout = () => { rBtn.style.transform = 'scale(1)'; };
                 rBtn.onpointerdown = function(e) {
-                    if (isProcessing || optActivePointerId !== null) return;
+                    if (isProcessing) return;
                     optActivePointerId = e.pointerId;
                     try { rBtn.setPointerCapture(e.pointerId); } catch(err) {}
                 };
@@ -14515,7 +14516,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 imgCont.onmouseover = () => { if (diffsceneState === 'memorize') imgCont.style.transform = 'scale(1.01)'; };
                 imgCont.onmouseout = () => { imgCont.style.transform = 'scale(1)'; };
                 imgCont.onpointerdown = function(e) {
-                    if (isProcessing || optActivePointerId !== null) return;
+                    if (isProcessing) return;
                     optActivePointerId = e.pointerId;
                 };
                 imgCont.onpointerup = function(e) {
@@ -15677,7 +15678,6 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     btn.textContent = phase === 'A' ? 'המשך לסרטון ב׳ ➜' : 'המשך לבחירה ➜';
                     
                     btn.onpointerdown = function(e) {
-                        if (btnActivePointerId !== null) return;
                         btnActivePointerId = e.pointerId;
                     };
                     btn.onpointerup = function(e) {
@@ -15788,7 +15788,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 card.onmouseout  = () => { card.style.transform = 'scale(1)';    card.style.borderColor = '#e0e0e0'; };
                 
                 card.onpointerdown = (ev) => {
-                    if (isProcessing || !diffvideoPlayable || cardActivePointerId !== null) return;
+                    if (isProcessing || !diffvideoPlayable) return;
                     cardActivePointerId = ev.pointerId;
                 };
                 card.onpointerup = (ev) => {
@@ -20925,6 +20925,31 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
     <!-- ===== טלפון לרוחב + שחרור נעילה (v210) ===== -->
     <style id="fit-layer">
         img { -webkit-touch-callout: none; -webkit-user-drag: none; }
+        /* כרטיסי הפתרון: בשורה אחת, כולם נראים יחד בלי גלילה */
+        #gem-options-area:not(.hidden) { display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(8px, 2vw, 18px); width: 95%; max-width: 700px; box-sizing: border-box; flex-shrink: 0; }
+        #gem-options-area .solve-choice-card { background: #fff; border: 4px solid #7e57c2; border-radius: 20px; padding: 6px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; overflow: hidden; box-shadow: 0 6px 14px rgba(0,0,0,0.15); transition: transform .12s; }
+        #gem-options-area .solve-choice-card:active { transform: scale(0.96); }
+        #gem-options-area .solve-choice-icon-wrap { width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
+        #gem-options-area .solve-choice-icon-wrap > * { width: 100% !important; height: 100% !important; object-fit: contain; border-radius: 14px; pointer-events: none; }
+        #gem-options-area .solve-choice-label { font-weight: 900; color: #311b92; text-align: center; line-height: 1.2; font-size: clamp(14px, 3.7vw, 21px); }
+        @media (max-width: 600px) and (orientation: portrait) {
+            #gem-scene-area { min-height: 0 !important; flex-shrink: 0; }
+            #solve-clue-board { padding: 8px 10px !important; margin-bottom: 8px !important; }
+            #solve-clue-board > div:first-child { display: none; }
+            #solve-clues-list { gap: 2px !important; font-size: 15px !important; }
+        }
+        @media (max-width: 600px) and (orientation: portrait) and (max-height: 760px) {
+            #game-workspace:has(> :is(#gem-options-area, #solve-outcome-board):not(.hidden)) > #gem-scene-area { width: 46% !important; margin-bottom: 6px !important; }
+            #game-workspace:has(> #gem-options-area:not(.hidden)) > #solve-step-banner { display: none; }
+        }
+        #gem-scene-area { flex-shrink: 0; } /* אחרת התמונה גולשת ומכסה את כפתור ההמשך */
+        /* טאבלט לרוחב: התמונה מצד אחד, הרמזים והפתרונות מהצד השני */
+        @media (orientation: landscape) and (min-height: 521px) {
+            #game-workspace:has(> :is(#gem-options-area, #solve-clue-board, #solve-outcome-board):not(.hidden)):has(> #gem-scene-area:not(.hidden)) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: center; align-items: center; justify-items: center; gap: 12px 20px; }
+            #game-workspace:has(> :is(#gem-options-area, #solve-clue-board, #solve-outcome-board):not(.hidden)):has(> #gem-scene-area:not(.hidden)) > * { grid-column: 2; max-width: 100% !important; margin: 0 !important; }
+            #game-workspace:has(> :is(#gem-options-area, #solve-clue-board, #solve-outcome-board):not(.hidden)):has(> #gem-scene-area:not(.hidden)) > #solve-step-banner { grid-column: 1 / -1; grid-row: 1; }
+            #game-workspace:has(> :is(#gem-options-area, #solve-clue-board, #solve-outcome-board):not(.hidden)):has(> #gem-scene-area:not(.hidden)) > #gem-scene-area { grid-column: 1; grid-row: 2 / 9; width: 100% !important; min-height: 0 !important; }
+        }
         @media (orientation: landscape) and (max-height: 520px) {
             #turn-verification-overlay > * { zoom: 0.78; }
             /* הכפתורים בפינות לא מכסים את שורת ההנחיה */
@@ -20986,6 +21011,11 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             #game-workspace:has(> #gem-scene-area) > * { grid-column: 2; max-width: 100% !important; margin: 0 !important; }
             #game-workspace > #gem-scene-area { grid-column: 1; grid-row: 1 / 9; width: 48vw !important; height: auto !important; max-height: 82vh; }
             #gem-scene-area img, #gem-scene-area video { width: 100% !important; height: auto !important; max-height: 82vh !important; object-fit: contain; }
+            #game-workspace:has(> #gem-scene-area) > .solve-gemini-bot { justify-self: start; max-width: calc(100% - 96px) !important; }
+            #gem-options-area .solve-choice-label { font-size: 14px; }
+            #game-workspace:has(> #gem-options-area:not(.hidden)) > #solve-step-banner { display: none; }
+            #solve-clue-board { padding: 6px 10px !important; } #solve-clue-board > div:first-child { display: none; }
+            #solve-clues-list { gap: 2px !important; font-size: 14px !important; }
         }
     </style>
     <script>
@@ -21037,19 +21067,22 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
 
         // 1ב. לחיצה של ילד: הדפדפן מבטל לחיצה אם האצבע זזה מעט או אם כף היד נחה על המסך. כאן היא נספרת בכל זאת.
         // לא נספרת: גלילה, החלקה ארוכה, או סיום מחוץ לכפתור.
-        const touches = {}; let clickAt = 0;
-        const pressable = n => { for (; n && n !== document.body; n = n.parentElement) if (n.onclick || n.tagName === 'BUTTON' || n.tagName === 'A') return n; return null; };
+        const touches = {}; let clickAt = 0, upAt = 0;
+        const pressable = n => { for (; n && n !== document.body; n = n.parentElement) if (n.onclick || n.onpointerup || n.tagName === 'BUTTON' || n.tagName === 'A') return n; return null; };
         // לחיצה ארוכה על תמונה לא פותחת תפריט של הטלפון ולא גוררת אותה
         document.addEventListener('contextmenu', e => { if (!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) e.preventDefault(); });
         document.addEventListener('dragstart', e => e.preventDefault());
         document.addEventListener('click', () => { clickAt = performance.now(); }, true);
+        document.addEventListener('pointerup', () => { upAt = performance.now(); }, true);
         document.addEventListener('touchstart', e => { for (const t of e.changedTouches) { const el = pressable(t.target); if (el) { const r = el.getBoundingClientRect(); touches[t.identifier] = { el, x: t.clientX, y: t.clientY, at: performance.now(), rx: r.left, ry: r.top }; } } }, { capture: true, passive: true });
         const loose = e => { for (const t of e.changedTouches) {
             const s = touches[t.identifier]; delete touches[t.identifier]; if (!s || e.type === 'touchcancel') continue;
             const d = Math.hypot(t.clientX - s.x, t.clientY - s.y), r = s.el.getBoundingClientRect();
-            if (d > 45 || performance.now() - s.at > (s.el.onpointerdown || s.el.ontouchstart ? 1500 : 5000) || getComputedStyle(s.el).touchAction === 'none') continue;
+            if (d > 45 || performance.now() - s.at > (s.el.ontouchstart ? 1500 : 5000) || getComputedStyle(s.el).touchAction === 'none') continue;
             if (Math.max(Math.abs(r.left - s.rx), Math.abs(r.top - s.ry)) > (s.el.closest('#active-game-container, #story-game-container, #faces-game-screen, #level-complete-overlay') ? 34 : 12) || t.clientX < r.left - 12 || t.clientX > r.right + 12 || t.clientY < r.top - 12 || t.clientY > r.bottom + 12) continue;
-            const run = gameRunId; setTimeout(() => { if (clickAt < s.at && run === gameRunId && s.el.isConnected && !s.el.disabled) s.el.click(); }, 60);
+            const run = gameRunId; setTimeout(() => { if (run !== gameRunId || !s.el.isConnected || s.el.disabled) return;
+                if (s.el.onclick || !s.el.onpointerup) { if (clickAt < s.at) s.el.click(); }
+                else if (upAt < s.at) ['pointerdown', 'pointerup'].forEach(n => s.el.dispatchEvent(new PointerEvent(n, { pointerId: 9999, pointerType: 'touch', isPrimary: true, clientX: s.x, clientY: s.y }))); }, 60);
         } };
         document.addEventListener('touchend', loose, { capture: true, passive: true }); document.addEventListener('touchcancel', loose, { capture: true, passive: true });
 
