@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2027-01-02-v233-pilot -->
+<!DOCTYPE html><!-- build: 2027-01-02-v234-dog-picture -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -1667,6 +1667,7 @@
         .anim-water { animation: wave-flow-svg 2.5s infinite alternate ease-in-out; }
         .anim-portal { transform-origin: 200px 110px; animation: portal-spin-svg 6s infinite linear; }
     </style>
+<style>@media (orientation:portrait){#c-targ.chrono5{gap:6px !important;padding:10px 8px !important}#c-targ.chrono5>*{flex:0 1 auto !important;width:calc((100% - 24px)/5) !important;min-width:0 !important;height:auto !important;aspect-ratio:1}}@media (orientation:landscape){#c-opts.chrono5{flex-wrap:nowrap;gap:10px !important;width:100%}#c-opts.chrono5 .option-wrapper{flex:0 1 auto;min-width:0}#c-opts.chrono5 .option-btn{width:min(17vw,24vh) !important;height:min(17vw,24vh) !important}}</style>
 </head>
 <body class="bg-hub">
 
@@ -3362,7 +3363,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v233</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v234</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -6215,6 +6216,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
 
             let oArea=get('c-opts');
             oArea.innerHTML='';
+            oArea.classList.toggle('chrono5', p.length > 4); tArea.classList.toggle('chrono5', p.length > 4);
             let optActivePointerId = null;
             shuffle(p.slice()).forEach((o,i)=>{
                 let w=D.createElement('div');
