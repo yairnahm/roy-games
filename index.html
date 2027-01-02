@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2027-01-02-v227-excited-voice -->
+<!DOCTYPE html><!-- build: 2027-01-02-v228-roy-driver -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -3359,7 +3359,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v227</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v228</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -18622,7 +18622,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             { id: 'space', g: ['#b4b9cf', '#a8aec5'], side: '#8e94ae', haze: '#6f7fb8', spr: ['sp1', 'sp4', 'sp2', 'sp3'], sz: [8.5, 11, 7.5, 9], dot: ['#8d93ab', '#9aa0b8', '#c9cede'], fx: 'star', say: 'תחנת החלל!', games: ['spstars', 'balltrack', 'sequence', 'tools', 'phbuild', 'phsound'] },
             { id: 'castle', g: ['#97d56a', '#8acb5d'], tuft: '#5fa63c', side: '#6fb148', haze: '#ffd9a0', spr: ['cs1', 'cs4', 'cs2', 'cs1', 'cs3'], sz: [9, 9.5, 8, 9, 8.5], dot: ['#ffd54f', '#fff', '#ff8a80'], fx: 'gold', say: 'תחנת הטירה!', games: ['key', 'path', 'bridge', 'detective', 'memory', 'sprule'] }
         ];
-        const N = W.length, IM = {}, need = ['loco', 'wagon1', 'wagon2', 'st_' + 'x'];
+        const N = W.length, IM = {}, need = ['loco2', 'loco2_front', '../roy/driver', 'st_' + 'x'];
         const STAR = Object.assign(new Image(), { src: B + 'star.svg' });
         const im = n => IM[n] || (IM[n] = Object.assign(new Image(), { src: B + n + '.webp', decoding: 'async' }));
         const ready = i => i.complete && i.naturalWidth;
@@ -18681,21 +18681,26 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             [-1, 1].forEach(q => { const X = p[0] + q * (R - 2.5 * th); g.fillStyle = '#fff'; [[-2.6, 0, 2], [0, -.9, 2.7], [2.6, 0, 2]].forEach(c => { g.beginPath(); g.arc(X + c[0] * th * .8, p[1] + c[1] * th * .8, c[2] * th * .8, 0, TAU); g.fill(); }); }); g.globalAlpha = 1;
         };
 
-        const CARS = [['loco', 9.6, 3.5], ['wagon1', 4.9, 3.6], ['wagon2', 0, 3.6]];
+        const CARS = [['loco2', 0, 4.9]];   // רועי נהג הקטר יושב בתא הפתוח
         const car = (n, z, w, k) => {
             const i = im(n); if (!ready(i)) return; const moving = Math.min(1, Math.abs(v) / 20), p = P(tx(z), ty(z), z), W2 = w * p[2], h = W2 * i.naturalHeight / i.naturalWidth;
             const sl = (tx(z + 2) - tx(z - 2)) / 4, bob = calm() ? 0 : Math.sin(T * 17 + k * 2) * moving * .018 * W2, t = hop.train ? Math.max(0, 1 - (T - hop.train) / .9) : 0;
             g.fillStyle = 'rgba(20,30,50,.3)'; g.beginPath(); g.ellipse(p[0], p[1], W2 * .56, W2 * .13, 0, 0, TAU); g.fill();
-            g.save(); g.translate(p[0], p[1] + W2 * .05 + bob - Math.abs(Math.sin((T - (hop.train || 0)) * 10 + k)) * t * W2 * .12); g.transform(1, 0, sl * .22, 1, 0, 0); g.rotate(sl * .1 * (calm() ? 0 : 1)); g.drawImage(i, -W2 / 2, -h, W2, h); g.restore();
+            g.save(); g.translate(p[0], p[1] + W2 * .05 + bob - Math.abs(Math.sin((T - (hop.train || 0)) * 10 + k)) * t * W2 * .12); g.transform(1, 0, sl * .22, 1, 0, 0); g.rotate(sl * .1 * (calm() ? 0 : 1)); g.drawImage(i, -W2 / 2, -h, W2, h);
+            // רועי: התמונה שלו כמו שהיא, מהמותניים ומעלה, מאחורי דופן התא
+            const ry = im('../roy/driver'), fr = im('loco2_front'), rim = -h * .421;
+            if (ready(ry)) { const nw = ry.naturalWidth, cut = ry.naturalHeight * .483, rw = W2 * .74, rh = rw * cut / nw, up = calm() ? 0 : (Math.sin(T * 8.5) * .006 * moving + Math.abs(Math.sin((T - (hop.train || 0)) * 9)) * t * .05) * W2; g.drawImage(ry, 0, 0, nw, cut, -rw * .54, rim - rh + W2 * .03 - up, rw, rh); }
+            if (ready(fr)) g.drawImage(fr, -W2 / 2, rim, W2, h * .421);
+            g.restore();
             hits.push({ k: 'train', x: p[0] - W2 / 2, y: p[1] - h, w: W2, h });
             return [p[0], p[1] - h, W2];
         };
-        const smokeDraw = (front) => puffs.forEach(q => { if ((q.z > s + 9) !== front) return; const d = q.z - cam.z; if (d < 9) return; const p = P(q.x, q.y, q.z), r = (q.r + q.t * .75) * p[2]; g.globalAlpha = Math.max(0, .8 * (1 - q.t / 2.4) * Math.min(1, (d - 9) / 8)); g.fillStyle = '#fff'; g.beginPath(); g.arc(p[0], p[1], r, 0, TAU); g.arc(p[0] + r * .7, p[1] + r * .2, r * .7, 0, TAU); g.fill(); g.globalAlpha = 1; });
+        const smokeDraw = (front) => puffs.forEach(q => { if (front) return; q.z = s + q.dz; const d = q.z - cam.z; if (d < 6) return; const p = P(tx(q.z) + q.x, ty(q.z) + q.y, q.z), r = (q.r + q.t * .75) * p[2]; g.globalAlpha = Math.max(0, .5 * (1 - q.t / 2.3) * Math.min(1, (d - 6) / 4)); g.fillStyle = '#fff'; g.beginPath(); g.arc(p[0], p[1], r, 0, TAU); g.arc(p[0] + r * .7, p[1] + r * .2, r * .7, 0, TAU); g.fill(); g.globalAlpha = 1; });
 
         function draw() {
             hits = []; const portrait = H_ > W_, k = stop, zc = s - (9.5 + 3.5 * k);
             const face = (tx(s + 24) - tx(zc)) / (24 + s - zc), f = Math.min(H_ * (.82 - .04 * k), W_ * (.98 - .18 * k));
-            cam = { z: zc, x: tx(zc) - 2.6 * (1 - k) + (portrait ? 3.1 : 2.4) * k, y: Math.max(ty(zc), ty(s) - 1) + 6.1 + .3 * k, f, yaw: face * .8, cx: W_ / 2 };
+            cam = { z: zc, x: tx(zc) - (portrait ? .5 : 1.7) * (1 - k) + (portrait ? 3.1 : 2.4) * k, y: Math.max(ty(zc), ty(s) - 1) + 6.1 + .3 * k, f, yaw: face * .8, cx: W_ / 2 };
             cam.cx += cam.f * ((tx(s) - tx(zc)) / (s - zc) - cam.yaw) * -0.55;
             cam.hy = H_ * (portrait ? .4 : .34) + f * (ty(s + 6) - ty(zc)) / (6 + s - zc) * .6;
             g.setTransform(D_, 0, 0, D_, 0, 0);
@@ -18738,7 +18743,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 // עצים, חיות ודמויות
                 if (q % 3 === 0 && (rz < -12 || rz > 26)) [-1, 1].forEach(m => { const r = rnd(q * 3 + m), i = (((q / 3 + (m > 0 ? 2 : 0)) % w.spr.length) + w.spr.length) % w.spr.length; if (r < .12) return; stand(w.spr[i], tx(q * SL) + m * (w.sz[i] * .5 + 4.4 + r * (w.id === 'sea' ? 4 : 13)), q * SL + 1, w.sz[i], { key: 'o' + q + m, flip: r > .6, sway: /1$|2$/.test(w.spr[i]) }); });
                 if (q % 3 === 0 && rz >= -12 && rz <= 26) { const i = ((q / 3 % w.spr.length) + w.spr.length) % w.spr.length; stand(w.spr[i], tx(q * SL) - w.sz[i] * .5 - 5 - rnd(q) * 6, q * SL + 1, w.sz[i], { key: 'l' + q, sway: true }); }
-                CARS.forEach((c, j) => { const z = s + c[1]; if (z >= q * SL && z < (q + 1) * SL) { if (j < 2) { const y = P(tx(z), ty(z) + .75, z - .2), y2 = P(tx(z - 4), ty(z - 4) + .75, z - 4); g.strokeStyle = '#3e4652'; g.lineWidth = .3 * y2[2]; g.beginPath(); g.moveTo(y[0], y[1]); g.lineTo(y2[0], y2[1]); g.stroke(); } car(c[0], z, c[2], j); if (!j) smokeDraw(false); } });
+                CARS.forEach((c, j) => { const z = s + c[1]; if (z >= q * SL && z < (q + 1) * SL) { if (j < CARS.length - 1) { const y = P(tx(z), ty(z) + .75, z - .2), y2 = P(tx(z - 4), ty(z - 4) + .75, z - 4); g.strokeStyle = '#3e4652'; g.lineWidth = .3 * y2[2]; g.beginPath(); g.moveTo(y[0], y[1]); g.lineTo(y2[0], y2[1]); g.stroke(); } car(c[0], z, c[2], j); if (!j) smokeDraw(false); } });
             }
             drawParts();
         }
@@ -18750,7 +18755,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             const k = W[world(s + 20)].fx, c = PC[k], up = k === 'bub' || k === 'ash', n = calm() ? 0 : W_ < 600 ? 16 : 26, sp = Math.min(1, Math.abs(v) / 50);
             if (parts.length < n && Math.random() < dt * 9) parts.push({ k, x: Math.random() * W_, y: up ? H_ * (.5 + Math.random() * .5) : Math.random() * H_ * .5, vx: (Math.random() - .5) * 30, vy: (up ? -1 : 1) * (25 + Math.random() * 35) * (k === 'star' || k === 'gold' ? .25 : 1), r: 4 + Math.random() * 6, c: c[Math.floor(Math.random() * c.length)], a: Math.random() * 6, t: 0, l: 4 + Math.random() * 3 });
             parts.forEach(p => { p.t += dt; const e = 1 + sp * 3; p.x += (p.vx + Math.sin(p.t * 2 + p.a) * 18 + (p.x - W_ / 2) * sp * .9 * Math.sign(v || 1)) * dt; p.y += (p.vy * e * .6 + (p.y - H_ * .35) * sp * .9 * Math.sign(v || 1)) * dt; }); parts = parts.filter(p => p.t < p.l && p.x > -40 && p.x < W_ + 40 && p.y < H_ + 40);
-            if (!calm()) { if (Math.random() < dt * (3 + Math.abs(v) * .22)) { const z = s + 10.8; puffs.push({ x: tx(z), y: ty(z) + 5.4, z, r: .45, t: 0, vx: (Math.random() - .5) * 1.5 }); } puffs.forEach(p => { p.t += dt; p.y += dt * (3.4 - p.t); p.x += p.vx * dt; }); } puffs = puffs.filter(p => p.t < 2.3);
+            if (!calm()) { if (Math.random() < dt * (2.5 + Math.abs(v) * .11)) { puffs.push({ dz: 1, r: .3, t: 0, y: 6.5, x: 0, vx: (Math.random() - .5) * 1.3 }); } puffs.forEach(p => { p.t += dt; p.y += dt * (3 - p.t); p.x += p.vx * dt; }); } puffs = puffs.filter(p => p.t < 2.3);
         };
         // ----- צלילים -----
         const vol = () => roySettings.muted ? 0 : roySettings.volume;
@@ -18782,7 +18787,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             if (!arrived || play.busy) return; play.busy = true; stopAllSpeech(); playTrainWhistleSynth(); hop.train = T;
             setTimeout(() => { play.busy = false; if (scr.classList.contains('hidden') || !isTrainRouteMode) return; halt(); isProcessing = false; const id = st.g[at]; currentGameMode = id; currentDifficulty = level(id); hide('train-route-screen'); setAppBackground(id); startGameEngine(currentDifficulty); }, 900);
         };
-        const open = () => { setAppBackground('create'); show('train-route-screen'); arrived = true; v = 0; tgt = at = st.at; s = Zs(at); stop = 1; parts = []; puffs = []; [at, at + 1, at - 1].forEach(load); ['loco', 'wagon1', 'wagon2'].forEach(im); hud(); run(); };
+        const open = () => { setAppBackground('create'); show('train-route-screen'); arrived = true; v = 0; tgt = at = st.at; s = Zs(at); stop = 1; parts = []; puffs = []; [at, at + 1, at - 1].forEach(load); ['loco2', 'loco2_front', '../roy/driver'].forEach(im); hud(); run(); };
         CV.addEventListener('pointerdown', e => { const r = CV.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, h = hits.slice().reverse().find(q => x > q.x && x < q.x + q.w && y > q.y && y < q.y + q.h); if (!h) return; if (h.k === 'train') { hop.train = T; playTrainWhistleSynth(); return; } hop[h.k] = T; if (h.s !== undefined) { if (arrived && h.s === at) play(); else go(h.s); } else playClickSound(); });
         nx.onclick = () => go(tgt + 1); bk.onclick = () => go(tgt - 1); card.onclick = play; get('t3-exit').onclick = () => exitTrainRoute();
         window.addEventListener('resize', () => { if (raf) size(); }); window.addEventListener('orientationchange', () => setTimeout(() => { if (raf) size(); }, 250));
