@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2027-01-02-v235-five-3d-games -->
+<!DOCTYPE html><!-- build: 2027-01-02-v236-train-in-view -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -3363,7 +3363,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v235</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v236</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -20115,7 +20115,7 @@ precision lowp float; void main(){}`;
             at: () => [0, 0, S.s - S.off],
             wag: j => S.s - WOFF - j * PW,
             // מקום ההמתנה על הרציף; לפי כיוון המסך
-            spot(p) { const por = H_ > W_, m = (S.sets[S.st] || S.cur).c.length, cols = por ? m / 2 : m, r = por ? Math.floor(p.i / cols) : 0, c = p.i % cols, sp = por ? (Lv === 1 ? 5.4 : Lv === 2 ? 8 : 7.9) : (m === 6 ? 4.3 : Lv === 1 ? 4.6 : 5); return [por ? -14 - r * 9.5 : -13, PY, S.st * STZ + ((cols - 1) / 2 - c) * sp, por ? (Lv === 1 ? 1.45 : 2.05) : m === 6 ? 1.25 : 1.4]; },
+            spot(p) { const por = H_ > W_, m = (S.sets[S.st] || S.cur).c.length, cols = por ? m / 2 : m, r = por ? Math.floor(p.i / cols) : 0, c = p.i % cols, sp = por ? (Lv === 1 ? 5.4 : Lv === 2 ? 8 : 7.9) : (m === 6 ? 4.3 : Lv === 1 ? 4.6 : 5); return [por ? -14 - r * 9.5 : -13, PY, S.st * STZ + ((cols - 1) / 2 - c) * sp + (por ? 0 : m === 6 ? 1 : 1.9), por ? (Lv === 1 ? 1.45 : 2.05) : m === 6 ? 1.25 : 1.4]; },
             begin() { S.phase = 'ride'; honk(1); },
             ask(f) { const PH = window._ph, L = []; if (S.he) L.push({ say: this.TX.first, gap: 250 }); else L.push({ au: 'phon/en/say-first.mp3', gap: 250 }); cap(this.TX.first); S.cur.k.forEach((k, j) => { const q = PH.snd(k); L.push({ au: q.au, t: q.t, gap: 420, on: () => S && (S.lit = j, S.litT = T), off: () => S && (S.lit = -1) }); }); if (S.n === 1) L.push(Object.assign({}, L[L.length - 1], { gap: 200 })); PH.say(L, f); S.lastTalk = null; },
             press(a) {
