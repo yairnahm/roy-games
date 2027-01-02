@@ -1,0 +1,5 @@
+pilot.webp
+כרטיס המשחק "רועי הטייס". נוצר ב-GPT, נחתך ליחס 384x340.
+הפרומפט (המשך לתמונה הראשונה של הכרטיס, בה המטוס היה עם כנף עליונה):
+Create a new image with the same style, scene and composition, but change the airplane: a bright yellow LOW-wing propeller airplane in the style of a classic Piper, with the wing under the body, an open toy cockpit without a roof, a red spinner, red wing tips and a red tail stripe. Nobody is in the airplane. It still flies through the big shiny golden ring, toward the viewer and slightly to the left. No people, no characters, no faces, no text, no letters, no numbers.
+תאריך: 2027-01-02
