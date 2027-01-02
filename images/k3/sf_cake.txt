@@ -1,0 +1,5 @@
+file: sf_cake.webp
+tool: ChatGPT
+date: 2027-01-02
+sheet: picture 9 of 3x3 (cropped)
+prompt: Create an image, square 1:1, divided into exactly NINE separate square pictures in a grid of 3 columns and 3 rows with thick pure white gaps between them. Each picture is a full colorful scene with one big clear subject. Bright friendly polished 3D cartoon film style for small children. No text, no letters, no numbers, no people. Row 1, the same green meadow with a small house three times: a big dark grey cloud in the sky; heavy rain falling from the cloud and puddles; a sunny sky with a bright rainbow. Row 2, the same snowy garden three times: one big snowball on the snow; two snowballs stacked without a face; a finished happy snowman with a carrot nose, a red scarf and a black hat. Row 3, the same kitchen table three times: a bowl with cake batter, eggs and a whisk; a plain baked cake coming out of an open oven on a tray; a finished decorated cake with white cream, strawberries and one candle.

@@ -1,0 +1,5 @@
+file: bg_art.webp
+tool: ChatGPT
+date: 2027-01-02
+sheet: top strip
+prompt: Create an image, square 1:1, split into exactly 3 equal horizontal strips, one above the other, no border, no gap. Each strip is a very wide background picture for a children's game, completely empty of characters. Bright friendly polished 3D cartoon film style, soft light. No text, no letters, no numbers, no people, no animals. TOP STRIP, sunny painter's studio wall: light cream wall with two big sunny windows, shelves with colorful paint jars and brushes, colorful paint splashes on the wall, garlands. MIDDLE STRIP, cozy forest camping at night: dark blue starry sky, big round moon, dark pine trees, warm golden string lights hanging between the trees, a glowing little tent far away. BOTTOM STRIP, happy summer fair far away: blue sky with fluffy clouds, colorful striped tents, a big ferris wheel, strings of colorful flags, green hills, horizon near the bottom edge.
