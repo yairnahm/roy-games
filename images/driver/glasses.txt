@@ -1,0 +1,5 @@
+file: glasses.webp
+tool: ChatGPT
+date: 2027-01-02
+sheet: cell 14 of 4x4 (magenta removed)
+prompt: Generate a new image, square 1:1, on a completely flat solid pure magenta background (#FF00FF), no shadow on the background. Bright friendly polished 3D cartoon film style for small children. No pink, purple or magenta in the objects. No text, no letters, no numbers, no people. Exactly SIXTEEN separate objects in a neat 4 by 4 grid with wide magenta gaps, every object centered in its cell and about the same size. Row 1: a fluffy white sheep standing, side view; a brown and white cow standing, side view; a mother duck with three ducklings walking, side view; an elephant standing, side view. Row 2: a glass of water with a straw; a green umbrella open; a warm blue knitted blanket folded; an ice cream cone. Row 3: a cheese sandwich; a brown boot; a green trash bin with open lid; a brown teddy bear. Row 4: a broom; a pair of yellow sunglasses; a wooden railway bridge over a small river; a green mountain with a round stone railway tunnel entrance.
