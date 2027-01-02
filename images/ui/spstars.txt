@@ -1,5 +1,3 @@
-file: spstars.webp
-tool: ChatGPT
-date: 2027-01-01
-sheet: C, cell 5 of 4x2
-prompt: Generate an image, landscape 3:2 (1536x1024). One picture divided into an exact regular grid of 4 columns and 2 rows, 8 equal cells that touch each other, no gaps, no frames and no text labels. Each cell is a separate bright glossy 3D cartoon icon for a preschool game: one big clear subject, centered, fully inside its own cell with a margin around it, on a plain soft pastel background that fills the whole cell. Use a different pastel color for neighbouring cells. All in one consistent style. No letters, words or numbers. Cells, left to right, row by row: 1) a fast cheerful green caterpillar racing with motion lines; 2) a wooden hourglass with golden sand, next to a blue triangle and a red circle with happy faces; 3) a cute bunny popping out of a burrow; 4) a watermelon sliced in the air into two halves with juice splashes; 5) a small light-blue robot catching golden stars in a straw basket; 6) a glass jar full of glowing fireflies; 7) three soap bubbles, small, medium and large, rising in a row; 8) a running sneaker with lightning trails and stars around it.
+spstars.webp
+צילום מסך מתוך המשחק "רועי תופס כוכבים" עצמו (לא נוצר ישירות ב-GPT; הרקע והחפצים מ-GPT, ראו קובצי txt ב-images/speed וב-images/freeze).
+תאריך: 2027-01-02

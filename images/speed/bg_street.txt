@@ -1,0 +1,5 @@
+file: bg_street.webp
+tool: ChatGPT
+date: 2027-01-02
+sheet: full picture
+prompt: Create an image, 1536x1024 landscape. Polished, rich 3D cartoon style for a preschool game, soft warm light. A cheerful small-town street at golden hour, seen straight on: in the far background soft hills and a few small distant houses, a big calm sky with fluffy clouds filling the upper two thirds, round green trees and flower bushes along the horizon at about 70% of the height, and in the front a clean wide light grey street with a sidewalk filling the lowest quarter. The whole middle must stay empty and calm, because game buildings will be placed there. No people, no vehicles, no animals, no fire, no text.

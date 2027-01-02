@@ -1,0 +1,5 @@
+file: truck.webp
+tool: ChatGPT
+date: 2027-01-02
+sheet: cell 7 of 4x2 (magenta removed)
+prompt: Create an image, 1536x1024 landscape: a neat 4 by 2 grid of 8 separate objects, each centered in its own equal cell with wide empty gaps, nothing touching, on a perfectly flat solid pure magenta (#FF00FF) background with no shadows. Polished, rich glossy 3D cartoon style for a preschool game. Top row: 1. a big playful orange and yellow cartoon flame with a cheeky mischievous face; 2. a big orange flame without a face, different shape; 3. a small sleepy flame with tired eyes; 4. a soft white round steam cloud with a happy smiling face. Bottom row: 5. a cute orange kitten, upper body only, waving hello with one paw; 6. a cute grey puppy, upper body only, waving hello with one paw; 7. a cheerful red fire truck, full side view, facing right, with a ladder and a blue light; 8. a red fire hydrant. No people, no text, no magenta or pink in the objects.

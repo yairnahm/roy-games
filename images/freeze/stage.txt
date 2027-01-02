@@ -1,0 +1,5 @@
+file: stage.webp
+tool: ChatGPT
+date: 2027-01-02
+sheet: full picture
+prompt: Create an image, 1536x1024 landscape. Polished, rich 3D cartoon style for a preschool game. A joyful children's disco stage seen straight on: a shiny sparkling mirror disco ball hanging at the top center, soft purple and blue curtains at both sides, strings of warm round light bulbs, two big colorful toy loudspeakers at the far left and far right edges, and a large glossy floor of glowing colorful square tiles (yellow, pink, turquoise, purple) filling the lower third in perspective. The whole center of the stage must be empty and calm, because a dancing character will stand there. Soft magical light, small floating sparkles. No people, no animals, no text.

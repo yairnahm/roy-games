@@ -1,5 +1,3 @@
-file: freeze.webp
-tool: ChatGPT
-date: 2026-12-31
-sheet: C4, cell 8 of 4x3
-prompt: Generate an image, landscape 3:2 (1536x1024). One picture divided into an exact regular grid of 4 columns and 3 rows, 12 equal cells that touch each other, no gaps, no frames and no text labels. Each cell is a separate bright glossy 3D cartoon icon for a preschool game: one big clear subject, centered, fully inside its own cell with a margin around it, on a plain soft pastel background that fills the whole cell. Use a different pastel color for neighbouring cells. All in one consistent style. No letters, words or numbers except where I ask for them. Cells, left to right, row by row: 1) a golden bell, a small drum and music notes; 2) a cartoon boy with a thought bubble holding a red heart; 3) a toothbrush, a bed and a smiling sun as a daily routine; 4) a funny stretchy blue rubber man reaching with very long arms; 5) three colorful wooden toy blocks showing the Hebrew letters א ב ג; 6) an open picture dictionary book with a picture of a pizza slice; 7) a small toy shop front with a striped awning and shelves of toys; 8) a teddy bear frozen in a dance pose on a disco floor with a disco ball; 9) a small green turtle being freed from strips of sticky tape; 10) a cartoon puppy blowing gently on a birthday candle; 11) a cartoon boy detective with a brown hat and a magnifying glass; 12) a tall colorful block castle tower with a flag;
+freeze.webp
+צילום מסך מתוך המשחק "ריקוד הפסלים" עצמו (לא נוצר ישירות ב-GPT; הרקע והחפצים מ-GPT, ראו קובצי txt ב-images/speed וב-images/freeze).
+תאריך: 2027-01-02
