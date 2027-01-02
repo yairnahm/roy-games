@@ -1,0 +1,5 @@
+file: bg_work.webp
+tool: ChatGPT
+date: 2027-01-02
+sheet: middle strip
+prompt: Create an image, square 1:1, split into exactly 3 equal horizontal strips, one above the other, no border, no gap. Each strip is a very wide background picture for a children's game, completely empty of characters. Bright friendly polished 3D cartoon film style, soft light. No text, no letters, no numbers, no people, no animals. TOP STRIP, magic theater: big rich red velvet curtains open to the sides with gold ropes, a deep blue starry backdrop in the middle with soft spotlights. MIDDLE STRIP, cozy carpenter workshop wall: warm wooden plank wall with hanging hand tools, shelves with paint cans and two sunny windows. BOTTOM STRIP, sunny farm far away: blue sky with fluffy clouds, soft round green hills, rows of fields, a tiny red barn and a windmill on the horizon, horizon near the bottom edge.
