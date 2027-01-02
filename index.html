@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2027-01-02-v225-train-3d -->
+<!DOCTYPE html><!-- build: 2027-01-02-v226-train-stars -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -3359,7 +3359,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v225</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v226</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -3382,14 +3382,14 @@
         <div id="t3-top"><button id="t3-exit" aria-label="חזרה ללוח הראשי"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v9h12v-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="t3-strip"></div></div>
         <button id="t3-back" class="t3-go" aria-label="לתחנה הקודמת"><img src="images/train3d/b_back.webp" alt="" loading="lazy"></button>
         <button id="t3-next" class="t3-go" aria-label="לתחנה הבאה"><img src="images/train3d/b_next.webp" alt="" loading="lazy"></button>
-        <button id="t3-card" aria-label="לשחק בתחנה"><img class="g" alt=""><img class="p" src="images/train3d/b_play.webp" alt="" loading="lazy"><img class="s" src="images/ui/btn_star.webp" alt="" loading="lazy"></button>
+        <button id="t3-card" aria-label="לשחק בתחנה"><img class="g" alt=""><img class="p" src="images/train3d/b_play.webp" alt="" loading="lazy"><img class="s" src="images/train3d/star.svg" alt="" loading="lazy"></button>
 
         <!-- Train Complete Overlay -->
         <div id="train-complete-overlay" class="hidden" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); display:flex; align-items:center; justify-content:center; z-index:200; backdrop-filter:blur(8px);">
             <div class="modal-box" style="text-align:center; padding:18px; border:6px solid #ffd166; background:#fff; border-radius:28px; max-width:520px; width:92%; max-height:96vh; overflow:auto; box-sizing:border-box;">
                 <img src="images/train3d/card_full.webp" alt="" loading="lazy" style="width:min(100%, 70vh); border-radius:20px; display:block; margin:0 auto;">
                 <h2 style="font-size:clamp(22px, 5vmin, 34px); font-weight:900; color:#2e9e44; margin:12px 0 6px;">עברנו בכל התחנות!</h2>
-                <div style="display:flex; justify-content:center; gap:10px; margin-bottom:12px;" aria-label="שלושה כוכבים"><img src="images/ui/btn_star.webp" alt="" loading="lazy" style="width:clamp(46px,12vmin,76px)"><img src="images/ui/btn_star.webp" alt="" loading="lazy" style="width:clamp(46px,12vmin,76px)"><img src="images/ui/btn_star.webp" alt="" loading="lazy" style="width:clamp(46px,12vmin,76px)"></div>
+                <div style="display:flex; justify-content:center; gap:10px; margin-bottom:12px;" aria-label="שלושה כוכבים"><img src="images/train3d/star.svg" alt="" loading="lazy" style="width:clamp(46px,12vmin,76px)"><img src="images/train3d/star.svg" alt="" loading="lazy" style="width:clamp(46px,12vmin,76px)"><img src="images/train3d/star.svg" alt="" loading="lazy" style="width:clamp(46px,12vmin,76px)"></div>
                 <button class="action-btn" onclick="closeTrainRouteComplete()" style="width:100%; min-height:64px; font-size:22px; font-weight:900; border-radius:20px;">חזרה הביתה</button>
             </div>
         </div>
@@ -18623,6 +18623,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             { id: 'castle', g: ['#97d56a', '#8acb5d'], tuft: '#5fa63c', side: '#6fb148', haze: '#ffd9a0', spr: ['cs1', 'cs4', 'cs2', 'cs1', 'cs3'], sz: [9, 9.5, 8, 9, 8.5], dot: ['#ffd54f', '#fff', '#ff8a80'], fx: 'gold', say: 'תחנת הטירה!', games: ['key', 'path', 'bridge', 'detective', 'memory', 'sprule'] }
         ];
         const N = W.length, IM = {}, need = ['loco', 'wagon1', 'wagon2', 'st_' + 'x'];
+        const STAR = Object.assign(new Image(), { src: B + 'star.svg' });
         const im = n => IM[n] || (IM[n] = Object.assign(new Image(), { src: B + n + '.webp', decoding: 'async' }));
         const ready = i => i.complete && i.naturalWidth;
         const load = k => { const w = W[k]; if (!w) return; im('st_' + w.id); im('sky_' + w.id); w.spr.forEach(im); };
@@ -18717,7 +18718,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 // רציף ותחנה
                 const ni = world(q * SL + 2), rz = q * SL - Zs(ni);
                 if (rz >= -4 && rz <= 24) { const c = w.id === 'snow' ? '#dfeaf4' : w.id === 'candy' ? '#fff3e0' : w.id === 'space' ? '#cfd4e6' : '#ead9b8'; const A = (o, e, h) => e ? P(zb + o, yb + h, b) : P(za + o, ya + h, a); quad(A(3, 1, .55), A(6.6, 1, .55), A(6.6, 0, .55), A(3, 0, .55), q & 1 ? c : mixc(c, '#8d7a5c', .1)); quad(A(3, 1, .55), A(3, 0, .55), A(3, 0, 0), A(3, 1, 0), '#a08a66'); quad(A(3, 1, .57), A(3.4, 1, .57), A(3.4, 0, .57), A(3, 0, .57), '#ffca28'); if (rz === -4) quad(A(3, 0, .55), A(6.6, 0, .55), A(6.6, 0, 0), A(3, 0, 0), '#b59c73'); }
-                if (rz === 12) { const near = at === ni && arrived, r = stand('st_' + w.id, tx(q * SL) + 10.6, q * SL + 1, 14.6, { key: 'st' + ni, st: ni, squash: near && !calm() ? Math.sin(T * 3) * .35 : 0 }); if (r && st.d[ni]) { const q2 = im('../ui/btn_star'); if (ready(q2)) { const z = r[2] * .26; g.drawImage(q2, r[0] - z / 2, r[1] - z * .55 + Math.sin(T * 2) * 3, z, z); } } }
+                if (rz === 12) { const near = at === ni && arrived, r = stand('st_' + w.id, tx(q * SL) + 10.6, q * SL + 1, 14.6, { key: 'st' + ni, st: ni, squash: near && !calm() ? Math.sin(T * 3) * .35 : 0 }); if (r && st.d[ni]) { const q2 = STAR; if (ready(q2)) { const z = r[2] * .26; g.drawImage(q2, r[0] - z / 2, r[1] - z * .55 + Math.sin(T * 2) * 3, z, z); } } }
                 // שער בין העולמות
                 if (Math.abs((q * SL + SL / 2) / SEG % 1 - .5) < SL / 2 / SEG && q > 0 && q * SL < Zs(N - 1)) arch(q * SL);
                 // עצים, חיות ודמויות
@@ -18755,7 +18756,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         const run = () => { D.body.classList.add('t3-on'); cancelAnimationFrame(raf); size(); last = performance.now(); raf = requestAnimationFrame(step); };
         const halt = () => { cancelAnimationFrame(raf); raf = 0; D.body.classList.remove('t3-on'); };
         const scr = get('train-route-screen'), strip = get('t3-strip'), card = get('t3-card'), nx = get('t3-next'), bk = get('t3-back');
-        W.forEach((w, i) => { const b = D.createElement('button'); b.className = 't3-st'; b.setAttribute('aria-label', w.say.replace('!', '')); b.innerHTML = '<i><img src="' + B + 'st_' + w.id + '.webp" alt="" loading="lazy"></i><b><img src="images/ui/btn_star.webp" alt="" loading="lazy"></b>'; b.onclick = () => go(i); strip.appendChild(b); });
+        W.forEach((w, i) => { const b = D.createElement('button'); b.className = 't3-st'; b.setAttribute('aria-label', w.say.replace('!', '')); b.innerHTML = '<i><img src="' + B + 'st_' + w.id + '.webp" alt="" loading="lazy"></i><b><img src="images/train3d/star.svg" alt="" loading="lazy"></b>'; b.onclick = () => go(i); strip.appendChild(b); });
         const hud = () => {
             [...strip.children].forEach((b, i) => { b.classList.toggle('on', i === tgt); b.classList.toggle('ok', !!st.d[i]); });
             nx.classList.toggle('off', tgt >= N - 1); bk.classList.toggle('off', tgt <= 0); nx.classList.toggle('hey', arrived && !!st.d[at] && at < N - 1);
@@ -18767,7 +18768,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             if (!arrived || play.busy) return; play.busy = true; stopAllSpeech(); playTrainWhistleSynth(); hop.train = T;
             setTimeout(() => { play.busy = false; if (scr.classList.contains('hidden') || !isTrainRouteMode) return; halt(); isProcessing = false; const id = st.g[at]; currentGameMode = id; currentDifficulty = level(id); hide('train-route-screen'); setAppBackground(id); startGameEngine(currentDifficulty); }, 900);
         };
-        const open = () => { setAppBackground('create'); show('train-route-screen'); arrived = true; v = 0; tgt = at = st.at; s = Zs(at); stop = 1; parts = []; puffs = []; [at, at + 1, at - 1].forEach(load); ['loco', 'wagon1', 'wagon2', '../ui/btn_star'].forEach(im); hud(); run(); };
+        const open = () => { setAppBackground('create'); show('train-route-screen'); arrived = true; v = 0; tgt = at = st.at; s = Zs(at); stop = 1; parts = []; puffs = []; [at, at + 1, at - 1].forEach(load); ['loco', 'wagon1', 'wagon2'].forEach(im); hud(); run(); };
         CV.addEventListener('pointerdown', e => { const r = CV.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, h = hits.slice().reverse().find(q => x > q.x && x < q.x + q.w && y > q.y && y < q.y + q.h); if (!h) return; if (h.k === 'train') { hop.train = T; playTrainWhistleSynth(); return; } hop[h.k] = T; if (h.s !== undefined) { if (arrived && h.s === at) play(); else go(h.s); } else playClickSound(); });
         nx.onclick = () => go(tgt + 1); bk.onclick = () => go(tgt - 1); card.onclick = play; get('t3-exit').onclick = () => exitTrainRoute();
         window.addEventListener('resize', () => { if (raf) size(); }); window.addEventListener('orientationchange', () => setTimeout(() => { if (raf) size(); }, 250));
