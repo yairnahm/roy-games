@@ -1,0 +1,5 @@
+file: sp3.webp
+tool: ChatGPT
+date: 2027-01-02
+sheet: ss, cell 7 of 4x2 (magenta removed)
+prompt: Generate a new image, wide landscape 3:2: a picture sheet with exactly 8 separate objects, 4 columns and 2 rows, each fully inside its own cell with wide empty space around it, on a completely flat solid pure magenta background (#FF00FF), no shadows on the background, no grid lines. Bright friendly polished 3D cartoon film style for small children, each object standing on its own base as a stand-alone decoration, seen from the front. No pink, purple or magenta in the objects. No text. Row 1, snow land: a tall snowy fir tree with golden lights; a blue and white ice igloo; a smiling polar bear cub with a red scarf; a cluster of tall light blue ice crystals. Row 2, space on the moon: a grey moon rock with craters and a yellow flag; a small white moon rover with orange wheels; a smiling green alien in a tiny silver flying saucer on landing legs; a yellow planet with an orange ring standing on a small rock.

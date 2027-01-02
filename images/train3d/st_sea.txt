@@ -1,0 +1,5 @@
+file: st_sea.webp
+tool: ChatGPT
+date: 2027-01-02
+sheet: st1, right half (magenta removed)
+prompt: Generate a new image, wide landscape 3:2: two separate toy train STATION buildings side by side, one in the left half and one in the right half, with a clear gap between them, on a completely flat solid pure magenta background (#FF00FF), no shadow on the background. Bright friendly polished 3D cartoon film style for small children, very rich detail, warm light, seen from the front at a slight three-quarter angle, each with a low platform at its base. No pink, purple or magenta anywhere in the buildings. No text, no letters, no numbers, empty signs. LEFT: a FOREST station, a big hollow tree trunk house with a leaf roof, round glowing windows, mushrooms, hanging lanterns, a friendly fox and an owl on the roof. RIGHT: a SEA station, a red and white striped lighthouse with a blue shell shaped roof waiting room, sand, starfish, a lifebuoy, a smiling dolphin jumping out of a small wave next to the platform.

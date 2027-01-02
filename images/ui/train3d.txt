@@ -1,0 +1,5 @@
+file: train3d.webp
+tool: ChatGPT
+date: 2027-01-02
+sheet: p4, bottom strip, cropped
+prompt: Generate a new image, wide landscape 3:2, split into exactly 2 equal horizontal strips, one above the other, no border, no gap. Bright friendly polished 3D cartoon film style, soft light. No text. TOP STRIP: a very wide panorama background for a children's train game, only sky and far away distant scenery, the horizon is exactly at the bottom edge of the strip, no ground, no rails, no characters: fairy tale kingdom, golden evening sky with soft clouds and a rainbow, far green hills with small distant castles with blue roofs and round trees along the bottom. BOTTOM STRIP: a beautiful menu card picture, a red and gold toy steam train with a blue and a yellow wagon driving around a curved track through a colourful world, with a forest, a candy house, a snowy mountain, a rocket and a castle, a cute small white and blue robot with a dark blue face screen and one antenna with a yellow ball waving from the wagon.

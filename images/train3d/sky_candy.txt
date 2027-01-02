@@ -1,0 +1,5 @@
+file: sky_candy.webp
+tool: ChatGPT
+date: 2027-01-02
+sheet: p2, top strip
+prompt: Generate a new image, wide landscape 3:2, split into exactly 2 equal horizontal strips, one above the other, no border, no gap. Each strip is a very wide panorama background for a children's train game: only sky and far away distant scenery, the horizon is exactly at the bottom edge of the strip, no ground, no rails, no characters. Bright friendly polished 3D cartoon film style, soft light. No text. TOP STRIP, candy land: peach and light yellow sky with cotton candy clouds, far hills made of mint ice cream and cookies with white cream tops, distant lollipops along the bottom. BOTTOM STRIP, dinosaur land: warm orange and golden sunset sky, far smoking volcanoes, distant jungle and tall fern trees along the bottom.

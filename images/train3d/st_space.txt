@@ -1,0 +1,5 @@
+file: st_space.webp
+tool: ChatGPT
+date: 2027-01-02
+sheet: st3, right half (magenta removed)
+prompt: Generate a new image, wide landscape 3:2: two separate toy train STATION buildings side by side, one in the left half and one in the right half, with a clear gap between them, on a completely flat solid pure magenta background (#FF00FF), no shadow on the background. Bright friendly polished 3D cartoon film style for small children, very rich detail, warm light, seen from the front at a slight three-quarter angle, each with a low platform at its base. No pink, purple or magenta anywhere in the buildings. No text, no letters, no numbers, empty signs. LEFT: a SNOW station, a wooden cabin with a thick snow roof, icicles, warm yellow windows, a smiling snowman with a red scarf, a penguin with a wool hat, small snowy pine trees. RIGHT: a SPACE station, a silver and teal rocket shaped building with a glass dome, a satellite dish, orange lights, a moon rock platform with small craters, a cute green alien waving from the dome.

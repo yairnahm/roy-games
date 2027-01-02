@@ -1,0 +1,5 @@
+file: st_candy.webp
+tool: ChatGPT
+date: 2027-01-02
+sheet: st2, left half (magenta removed)
+prompt: Generate a new image, wide landscape 3:2: two separate toy train STATION buildings side by side, one in the left half and one in the right half, with a clear gap between them, on a completely flat solid pure magenta background (#FF00FF), no shadow on the background. Bright friendly polished 3D cartoon film style for small children, very rich detail, warm light, seen from the front at a slight three-quarter angle, each with a low platform at its base. No pink, purple or magenta anywhere in the buildings. No text, no letters, no numbers, empty signs. LEFT: a CANDY station, a gingerbread house with white icing roof, red and white candy cane columns, big yellow and mint green lollipops, a chocolate platform, a smiling gingerbread man waving. RIGHT: a DINOSAUR station, a stone cave house under a small smoking volcano, big fern leaves, a cracked dinosaur egg with a baby dinosaur peeking out, a friendly big green dinosaur looking over the roof.

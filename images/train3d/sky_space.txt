@@ -1,0 +1,5 @@
+file: sky_space.webp
+tool: ChatGPT
+date: 2027-01-02
+sheet: p3, bottom strip
+prompt: Generate a new image, wide landscape 3:2, split into exactly 2 equal horizontal strips, one above the other, no border, no gap. Each strip is a very wide panorama background for a children's train game: only sky and far away distant scenery, the horizon is exactly at the bottom edge of the strip, no ground, no rails, no characters. Bright friendly polished 3D cartoon film style, soft light. No text. TOP STRIP, snow land: pale blue winter sky with soft green northern lights, far white snowy mountains and distant snowy fir trees along the bottom. BOTTOM STRIP, space: deep blue starry sky with a colourful galaxy, the big blue earth, an orange ringed planet, far grey moon mountains along the bottom.

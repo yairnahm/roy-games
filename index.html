@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2027-01-02-v224-solo-player -->
+<!DOCTYPE html><!-- build: 2027-01-02-v225-train-3d -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -3359,7 +3359,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v224</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v225</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -3378,84 +3378,19 @@
 
         <!-- Train Route Screen (v78) -->
     <div id="train-route-screen" class="hidden" style="background: linear-gradient(135deg, #0288d1, #26c6da); display:flex; flex-direction:column; align-items:center; justify-content:flex-start; min-height:100vh; padding:2vmin; box-sizing:border-box; width:100%; position:fixed; top:0; left:0; z-index:150; overflow-y:auto;">
-        <div class="top-bar" style="align-self:stretch; max-width:950px; margin:0 auto 2vmin; width:100%;">
-            <button class="exit-btn" onclick="exitTrainRoute()">➜ יציאה</button>
-            <h2 style="margin:0; font-size:clamp(18px,4.5vw,28px); color:#e65100; direction:rtl; font-weight:900;">🚂 מסלול הרכבת של רועי</h2>
-            <div style="width:60px;"></div>
-        </div>
-        
-        <div class="train-route-map-box" style="position:relative; width:min(96vw, 950px); aspect-ratio:2.0/1; background:linear-gradient(to bottom, #81d4fa, #a5d6a7); border:10px solid #5d4037; border-radius:36px; box-shadow:0 20px 50px rgba(0,0,0,0.35); overflow:hidden; margin:0 auto; user-select:none; touch-action:none;">
-            <!-- Layered Cartoon Hills -->
-            <div style="position:absolute; bottom:-80px; left:-80px; width:550px; height:220px; background:#81c784; border-radius:50% / 100% 100% 0 0; z-index:1; opacity:0.9;"></div>
-            <div style="position:absolute; bottom:-100px; right:-100px; width:650px; height:260px; background:#66bb6a; border-radius:50% / 100% 100% 0 0; z-index:1; opacity:0.9;"></div>
-            
-            <!-- Cartoon Background Decorations -->
-            <div style="position:absolute; left:48%; top:10%; font-size:60px; z-index:2; opacity:0.5; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.1));">🏔️</div>
-            <div style="position:absolute; left:18%; top:50%; font-size:45px; z-index:2; opacity:0.75; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.1));">🏠</div>
-            <div style="position:absolute; left:75%; top:48%; font-size:50px; z-index:2; opacity:0.7; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.1));">🏞️</div>
-            
-            <!-- Trees and Flowers -->
-            <div style="position:absolute; left:6%; top:15%; font-size:42px; z-index:2;">🌲</div>
-            <div style="position:absolute; left:30%; top:58%; font-size:38px; z-index:2;">🌳</div>
-            <div style="position:absolute; left:66%; top:60%; font-size:40px; z-index:2;">🌲</div>
-            <div style="position:absolute; left:88%; top:12%; font-size:42px; z-index:2;">🌳</div>
-            
-            <div style="position:absolute; left:18%; top:78%; font-size:22px; z-index:2; opacity:0.8;">🌸</div>
-            <div style="position:absolute; left:52%; top:74%; font-size:22px; z-index:2; opacity:0.8;">🌼</div>
-            <div style="position:absolute; left:80%; top:82%; font-size:22px; z-index:2; opacity:0.8;">🌸</div>
-            
-            <!-- Floating Cloud Animation -->
-            <style>
-                .train-cloud {
-                    position:absolute; font-size:45px; z-index:2; opacity:0.8;
-                    animation: floatCloud 24s linear infinite alternate;
-                }
-                @keyframes floatCloud {
-                    0% { transform: translateX(0); }
-                    100% { transform: translateX(60px); }
-                }
-            </style>
-            <div class="train-cloud" style="left:12%; top:8%;">☁️</div>
-            <div class="train-cloud" style="right:25%; top:6%; animation-delay: -10s; animation-duration: 30s;">☁️</div>
-
-            <!-- Curved Railroad SVG (7-stations coordinates curve spline) -->
-            <svg style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:5;" viewBox="0 0 1000 500" preserveAspectRatio="none">
-                <!-- Under-ballast -->
-                <path d="M 100 375 C 160 200, 160 200, 220 200 C 280 200, 300 350, 360 350 C 420 350, 440 150, 500 150 C 560 150, 580 350, 640 350 C 700 350, 720 200, 780 200 C 840 200, 840 200, 900 375" stroke="rgba(0,0,0,0.15)" stroke-width="36" fill="none" stroke-linecap="round"/>
-                <!-- Railroad sleepers -->
-                <path id="train-rail-path" d="M 100 375 C 160 200, 160 200, 220 200 C 280 200, 300 350, 360 350 C 420 350, 440 150, 500 150 C 560 150, 580 350, 640 350 C 700 350, 720 200, 780 200 C 840 200, 840 200, 900 375" stroke="#8d6e63" stroke-width="26" stroke-dasharray="10 16" fill="none" stroke-linecap="round"/>
-                <!-- Steel rails -->
-                <path d="M 100 368 C 160 193, 160 193, 220 193 C 280 193, 300 343, 360 343 C 420 343, 440 143, 500 143 C 560 143, 580 343, 640 343 C 700 343, 720 193, 780 193 C 840 193, 840 193, 900 368" stroke="#cfd8dc" stroke-width="3.5" fill="none"/>
-                <path d="M 100 382 C 160 207, 160 207, 220 207 C 280 207, 300 357, 360 357 C 420 357, 440 157, 500 157 C 560 157, 580 357, 640 357 C 700 357, 720 207, 780 207 C 840 207, 840 207, 900 382" stroke="#cfd8dc" stroke-width="3.5" fill="none"/>
-            </svg>
-
-            <!-- Station Nodes Containers -->
-            <div id="train-stations-layer" style="position:absolute; width:100%; height:100%; top:0; left:0; pointer-events:auto; z-index:10;"></div>
-
-            <!-- Roy's Train Avatar -->
-            <div id="train-roy-avatar" style="position:absolute; width:clamp(75px, 15vw, 96px); height:clamp(75px, 15vw, 96px); z-index:20; transition: left 1.2s ease-in-out, top 1.2s ease-in-out; transform: translate(-50%, -50%); pointer-events:auto; cursor:pointer; left:10%; top:75%;">
-                <div style="position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
-                    <!-- Circular window with gold border for Roy's picture -->
-                    <div style="width:clamp(65px, 13vw, 84px); height:clamp(65px, 13vw, 84px); border-radius:50%; border:5px solid #ffca28; box-shadow:0 8px 24px rgba(0,0,0,0.35); overflow:hidden; background:#fff; position:relative; z-index:2;">
-                        <img src="images/roy_train_driver.webp" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='images/roy_sunglasses.webp'" />
-                    </div>
-                    <!-- Small train emoji decoration -->
-                    <span style="position:absolute; bottom:-6px; right:-6px; font-size:clamp(28px, 6vw, 36px); filter:drop-shadow(0 3px 6px rgba(0,0,0,0.3)); z-index:3;">🚂</span>
-                </div>
-            </div>
-        </div>
+        <canvas id="t3-cv"></canvas>
+        <div id="t3-top"><button id="t3-exit" aria-label="חזרה ללוח הראשי"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v9h12v-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="t3-strip"></div></div>
+        <button id="t3-back" class="t3-go" aria-label="לתחנה הקודמת"><img src="images/train3d/b_back.webp" alt="" loading="lazy"></button>
+        <button id="t3-next" class="t3-go" aria-label="לתחנה הבאה"><img src="images/train3d/b_next.webp" alt="" loading="lazy"></button>
+        <button id="t3-card" aria-label="לשחק בתחנה"><img class="g" alt=""><img class="p" src="images/train3d/b_play.webp" alt="" loading="lazy"><img class="s" src="images/ui/btn_star.webp" alt="" loading="lazy"></button>
 
         <!-- Train Complete Overlay -->
         <div id="train-complete-overlay" class="hidden" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); display:flex; align-items:center; justify-content:center; z-index:200; backdrop-filter:blur(8px);">
-            <div class="modal-box" style="text-align:center; padding:30px; border:6px solid #ffd166; background:#fff; border-radius:24px; box-shadow:0 12px 30px rgba(0,0,0,0.2); max-width:480px; width:90%; box-sizing:border-box;">
-                <h2 style="font-size:clamp(24px, 6vw, 36px); font-weight:900; color:#4caf50; text-shadow:0 2px 4px rgba(0,0,0,0.1); margin-top:0;">🚂 רכבת המנצחים! 🏆</h2>
-                <div style="font-size:clamp(16px, 4vw, 21px); font-weight:bold; color:#37474f; margin:15px 0 25px 0; direction:rtl; line-height:1.4;">
-                    כל הכבוד רועי! סיימת את כל תחנות הרכבת ופתרת את כל החידות! אתה אלוף אמיתי! 🎉
-                </div>
-                <div style="font-size:clamp(28px, 7vw, 42px); font-weight:900; color:#ff9800; margin-bottom:25px; display:flex; align-items:center; justify-content:center; gap:6px;">
-                    +15 ⭐
-                </div>
-                <button class="action-btn" onclick="closeTrainRouteComplete()" style="width:100%; height:55px; font-size:20px; font-weight:900; border-radius:18px;">חזרה לתפריט הראשי 🏠</button>
+            <div class="modal-box" style="text-align:center; padding:18px; border:6px solid #ffd166; background:#fff; border-radius:28px; max-width:520px; width:92%; max-height:96vh; overflow:auto; box-sizing:border-box;">
+                <img src="images/train3d/card_full.webp" alt="" loading="lazy" style="width:min(100%, 70vh); border-radius:20px; display:block; margin:0 auto;">
+                <h2 style="font-size:clamp(22px, 5vmin, 34px); font-weight:900; color:#2e9e44; margin:12px 0 6px;">עברנו בכל התחנות!</h2>
+                <div style="display:flex; justify-content:center; gap:10px; margin-bottom:12px;" aria-label="שלושה כוכבים"><img src="images/ui/btn_star.webp" alt="" loading="lazy" style="width:clamp(46px,12vmin,76px)"><img src="images/ui/btn_star.webp" alt="" loading="lazy" style="width:clamp(46px,12vmin,76px)"><img src="images/ui/btn_star.webp" alt="" loading="lazy" style="width:clamp(46px,12vmin,76px)"></div>
+                <button class="action-btn" onclick="closeTrainRouteComplete()" style="width:100%; min-height:64px; font-size:22px; font-weight:900; border-radius:20px;">חזרה הביתה</button>
             </div>
         </div>
     </div>
@@ -4324,9 +4259,7 @@
             var agc = get('active-game-container');
             if (agc) agc.style.height = '';
             if (typeof isTrainRouteMode !== 'undefined' && isTrainRouteMode) {
-                setAppBackground('create');
-                show('train-route-screen');
-                renderTrainRouteMap();
+                train3d.back();
                 return;
             }
             if(currentGameMode.startsWith('gem_') || currentGameMode.startsWith('gen_') || currentGameMode.startsWith('can_') || currentGameMode.startsWith('sto_') || currentGameMode === 'emotion' || currentGameMode === 'emparts' || currentGameMode === 'missing' || currentGameMode === 'mgamish' || currentGameMode === 'firstletter' || currentGameMode === 'sharing' || currentGameMode === 'growth' || currentGameMode === 'goodbad' || currentGameMode === 'numwar' || currentGameMode === 'towertalk' || currentGameMode === 'cooppuzzle' || currentGameMode === 'tidyup' || currentGameMode === 'patterns' || currentGameMode === 'origins' || currentGameMode === 'families' || currentGameMode === 'whatneeds' || currentGameMode === 'calm' || currentGameMode === 'sounds' || currentGameMode === 'soundmatch' || currentGameMode === 'feelwhen' || currentGameMode === 'assemble' || currentGameMode === 'store' || currentGameMode === 'freeze' || currentGameMode === 'rescue' || currentGameMode === 'candle' || currentGameMode === 'detective' || currentGameMode === 'towertalk' || currentGameMode === 'path' || currentGameMode === 'museum' || currentGameMode === 'bridge' || currentGameMode === 'key' || currentGameMode === 'rescue2' || currentGameMode === 'inventor' || currentGameMode === 'predict' || currentGameMode === 'cluegrow' || currentGameMode === 'nestfix' || currentGameMode === 'fairswing' || currentGameMode === 'carefulfast' || currentGameMode === 'stopthink' || currentGameMode === 'together2' || (typeof WINNERS_GAMES !== 'undefined' && WINNERS_GAMES.indexOf(currentGameMode) > -1)) { setAppBackground('hub'); show('hub-screen'); updateWalletDisplay(); } else if(currentGameMode === 'faces') { show('faces-mode-screen'); } else { show('unified-diff-screen'); }
@@ -4404,12 +4337,7 @@
             var agc = get('active-game-container');
             if (agc) agc.style.height = '';
             if (typeof isTrainRouteMode !== 'undefined' && isTrainRouteMode) {
-                setAppBackground('create');
-                show('train-route-screen');
-                let oldIdx = trainRouteCurrentIndex;
-                trainRouteCurrentIndex++;
-                renderTrainRouteMap();
-                animateTrainMovement(oldIdx, trainRouteCurrentIndex);
+                train3d.won();
                 return;
             }
             
@@ -4432,340 +4360,9 @@
         // Train Route Mode (v78)
         // ==========================================
         let isTrainRouteMode = false;
-        let trainRouteStations = [];
-        let trainRouteCurrentIndex = 0;
-
-        const TRAIN_GAMES_INFO = {
-            'memory': { icon: '🧠', title: 'משחק הזיכרון' },
-            'diffscene': { icon: '🖼️', title: 'מה שונה בתמונה?' },
-            'diffvideo': { icon: '🎬', title: 'מה שונה בסרטון?' },
-            'tracing': { icon: '✏️', title: 'השלם את הצורה' },
-            'counting': { icon: '🔢', title: 'ספור את הצורות' },
-            'sequence': { icon: '🔄', title: 'סדר נכון' },
-            'diff': { icon: '🔎', title: 'זהה את השונה' },
-            'oddone': { icon: '🍎', title: 'יוצא דופן' },
-            'patterns': { icon: '🔴', title: 'תבניות' },
-            
-            'firstletter': { icon: '🔡', title: 'באיזו אות מתחיל?' },
-            'wordmatch': { icon: '🖼️', title: 'איזו מילה מתאימה?' },
-            'phfill': { icon: '✏️', title: 'השלם את המילה' },
-            'phsound': { icon: '🎈', title: 'תופסים את הצליל' },
-            'phsort': { icon: '🚂', title: 'רכבת הצלילים' },
-            'balltrack': { icon: '⚽', title: 'מסלול הכדור' },
-            'spworm': { icon: '🐛', title: 'תפסו את התולעת' },
-            'sprule': { icon: '⏳', title: 'מהר, לפני שהחול נגמר' },
-            'sppeek': { icon: '🐰', title: 'מי הציץ?' },
-            'spfruit': { icon: '🍉', title: 'חותכים פירות' },
-            'spstars': { icon: '⭐', title: 'רובי תופס כוכבים' },
-            'spfire': { icon: '✨', title: 'גחליליות בצנצנת' },
-            'spbubble': { icon: '🔢', title: 'בועות לפי הסדר' },
-            'phbuild': { icon: '🧱', title: 'בונים מילה' },
-            'phrhyme': { icon: '🎶', title: 'מי מתחרז?' },
-            'phclap': { icon: '👏', title: 'כמה הברות?' },
-            'phread': { icon: '📖', title: 'קוראים ומוצאים' },
-            'phswap': { icon: '🔄', title: 'מחליפים צליל' },
-            'mgamish': { icon: '🧠', title: 'גמישות מחשבתית' },
-            'tools': { icon: '🔨', title: 'מה הכלי המתאים?' },
-            'context': { icon: '🧩', title: 'מה שייך לכאן?' },
-            'vparts': { icon: '🚜', title: 'חלקי רכבים' },
-            'shape': { icon: '🖼️', title: 'השלם את הצורה' },
-            'bigger': { icon: '⚖️', title: 'מה יותר גדול?' },
-            'emotion': { icon: '🎭', title: 'איך הם מרגישים?' },
-            'habitat': { icon: '🏠', title: 'מי גר כאן?' },
-            'origins': { icon: '🥛', title: 'מאיפה זה מגיע?' },
-            'families': { icon: '🐕', title: 'הורה וגור' },
-            'shadow': { icon: '👤', title: 'של מי הצללית?' },
-            'halfhalf': { icon: '✂️', title: 'השלם את החצי' },
-            'assemble': { icon: '🧩', title: 'הרכבת חפצים' },
-            'store': { icon: '🏪', title: 'החנות של רועי' },
-            'freeze': { icon: '🕺', title: 'ריקוד הפסלים' },
-            'rescue': { icon: '🐢', title: 'חילוץ החיות' },
-            'candle': { icon: '🕯️', title: 'לכבות את הנר' },
-            'detective': { icon: '🔍', title: 'הבלש רועי' },
-            'towertalk': { icon: '🗼', title: 'מגדל התורות' },
-            'path': { icon: '🗺️', title: 'הנתיב המסתורי' },
-            'museum': { icon: '🦖', title: 'המוזיאון של רועי' },
-            'bridge': { icon: '🌉', title: 'בונים מחדש' },
-            'key': { icon: '🔑', title: 'המפתח הגבוה' },
-            'rescue2': { icon: '🐱', title: 'מצילים ותקועים' },
-            'inventor': { icon: '🔧', title: 'ממציאים פותרים' },
-            'predict': { icon: '🧪', title: 'מה יקרה אם...?' },
-            'cluegrow': { icon: '🌱', title: 'ניסוי הצמח הקסום' },
-            'nestfix': { icon: '🪺', title: 'מקננים מחדש' },
-            'fairswing': { icon: '🤗', title: 'מי מגיע לנדנדה?' },
-            'carefulfast': { icon: '🚶', title: 'זהיר או מהיר?' },
-            'stopthink': { icon: '💭', title: 'עצרו וחשבו' },
-            'together2': { icon: '🤝', title: 'יחד פותרים' },
-            'gem_fairswing': { icon: '🕵️', title: 'בלשי הרגשות' },
-            'gem_cluegrow': { icon: '🪴', title: 'מעבדת הצמחים הקסומה' },
-            'gem_carefulfast': { icon: '🧸', title: 'חדר הצעצועים השבירים' },
-            'gem_nestfix': { icon: '🐦', title: 'מחסה לציפור' },
-            'gem_stopthink': { icon: '🏺', title: 'תעלומת הכד השבור' },
-            'gem_together2': { icon: '🌲', title: 'משפט היער' },
-            'gem_inventor': { icon: '🎒', title: 'התיק למסע' },
-            'gem_predict': { icon: '🗺️', title: 'מפה לאיבוד' },
-            'gem_bridge': { icon: '🌉', title: 'גשר התבניות' },
-            'gem_rescue2': { icon: '⏰', title: 'מכונת הזמן של הטעויות' },
-            'gen_missing': { icon: '🔍', title: 'מזהים את החסר' },
-            'gen_team': { icon: '🐘', title: 'צוות המשימה' },
-            'gen_unexpected': { icon: '🌊', title: 'סכנת ההצפה' },
-            'gen_inquiry': { icon: '🎭', title: 'אלוף השאלות' },
-            'gen_better': { icon: '🚜', title: 'החלופה הטובה ביותר' },
-            'gen_flexibility': { icon: '🌉', title: 'דרך אחרת' },
-            'gen_patterns': { icon: '🔴', title: 'מפענחי התבניות' },
-            'gen_decisions': { icon: '🧭', title: 'מבוך ההחלטות' },
-            'gen_iteration': { icon: '🚀', title: 'ניסוי וטעייה' },
-            'gen_coaching': { icon: '🤖', title: 'המאמן הצעיר' },
-            'can_flashlight': { icon: '🕵️', title: 'בלשי הרגשות - קנבס' },
-            'can_tower': { icon: '🏗️', title: 'מגדל יציב - פיזיקה' },
-            'can_shelter': { icon: '🐦', title: 'מחסה לציפור - רוח' },
-            'can_pattern': { icon: '🔴', title: 'גשר התבניות - קנבס' },
-            'can_rescue': { icon: '🐱', title: 'מצילים ותקועים - גשר' },
-            'can_speed_odd': { icon: '⚡', title: 'זהה במהירות את השונה' },
-            'sto_rescue': { icon: '📖', title: 'מסע הצלת היער הקסום' },
-            'routine': { icon: '🌅', title: 'סדר יום' },
-            'feelwhen': { icon: '💭', title: 'מה מרגישים כש...' },
-            'cooppuzzle': { icon: '🧩', title: 'פאזל שיתופי' },
-            'coopmemory': { icon: '🧠', title: 'זיכרון משותף' },
-            'tidyup': { icon: '🧹', title: 'סדר בחדר' },
-            'numwar': { icon: '🃏', title: 'מלחמת מספרים' },
-            'whatneeds': { icon: '🧰', title: 'מה צריך לעשות?' },
-            'calm': { icon: '🌬️', title: 'רגע של רוגע' },
-            'sounds': { icon: '🔊', title: 'מי עושה כך?' },
-            'soundmatch': { icon: '🎵', title: 'זיהוי צלילים' },
-            'faces': { icon: '🧑', title: 'פרצופים' },
-            'sharing': { icon: '🍕', title: 'שיתוף ואוכל' },
-            'growth': { icon: '🌱', title: 'צמיחה ולמידה' },
-            'goodbad': { icon: '👍', title: 'מעשה טוב או רע' }
-        };
-
-        const TRAIN_STATION_COORDS = [
-            { left: '10%', top: '75%' },
-            { left: '22%', top: '40%' },
-            { left: '36%', top: '70%' },
-            { left: '50%', top: '30%' },
-            { left: '64%', top: '70%' },
-            { left: '78%', top: '40%' },
-            { left: '90%', top: '75%' }
-        ];
-
-        function startTrainRoute() {
-            playClickSound();
-            isTrainRouteMode = true;
-            isProcessing = false; // Reset lock protection
-            trainRouteCurrentIndex = 0;
-            
-            // Choose 7 random unique games from TRAIN_GAMES_INFO keys
-            let keys = Object.keys(TRAIN_GAMES_INFO);
-            let shuffled = shuffle(keys);
-            trainRouteStations = [];
-            
-            for (let i = 0; i < 7; i++) {
-                let gameId = shuffled[i];
-                let info = TRAIN_GAMES_INFO[gameId];
-                let difficulty = 1;
-                let requiresLvl = ['memory', 'diffscene', 'diffvideo', 'tracing', 'counting', 'sequence', 'diff', 'oddone', 'patterns', 'shape', 'bigger', 'origins', 'families', 'shadow', 'halfhalf', 'routine', 'tidyup', 'numwar', 'patterns', 'shape'];
-                if (requiresLvl.indexOf(gameId) > -1) {
-                    difficulty = 1 + rand(0, 3);
-                }
-                trainRouteStations.push({
-                    gameId: gameId,
-                    icon: info.icon,
-                    title: info.title,
-                    difficulty: difficulty
-                });
-            }
-            
-            hideAllScreens();
-            setAppBackground('create');
-            show('train-route-screen');
-            renderTrainRouteMap();
-        }
-
-        function exitTrainRoute() {
-            playClickSound();
-            isTrainRouteMode = false;
-            hideAllScreens();
-            setAppBackground('hub');
-            show('start-screen');
-        }
-
-        function renderTrainRouteMap() {
-            let layer = get('train-stations-layer');
-            if (!layer) return;
-            layer.innerHTML = '';
-            
-            trainRouteStations.forEach((station, idx) => {
-                let coord = TRAIN_STATION_COORDS[idx];
-                let isCompleted = idx < trainRouteCurrentIndex;
-                let isActive = idx === trainRouteCurrentIndex;
-                
-                let node = D.createElement('div');
-                node.style.position = 'absolute';
-                node.style.left = coord.left;
-                node.style.top = coord.top;
-                node.style.transform = 'translate(-50%, -50%)';
-                node.style.zIndex = '30'; // Top layer above tracks & backgrounds
-                
-                let content = '';
-                let borderStyle = 'border: 4px solid #b0bec5; background: #eceff1; color: #90a4ae;';
-                let pulsingClass = '';
-                
-                let badgeColor = isCompleted ? '#2e7d32' : (isActive ? '#ff8f00' : '#78909c');
-                let numberBadge = `<div style="position:absolute; top:-6px; right:-6px; width:26px; height:26px; border-radius:50%; background:${badgeColor}; border:2px solid #fff; color:#fff; font-size:14px; font-weight:900; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 4px rgba(0,0,0,0.2); z-index:10;">${idx + 1}</div>`;
-
-                if (isCompleted) {
-                    borderStyle = 'border: 4px solid #2e7d32; background: #e8f5e9; color: #2e7d32;';
-                    content = '<span style="font-weight:900; font-size:26px;">✓</span>';
-                } else if (isActive) {
-                    borderStyle = 'border: 4px solid #ff8f00; background: #fffde7; color: #ff8f00; box-shadow:0 0 15px rgba(255,143,0,0.5);';
-                    content = `<span style="font-size:35px;">${station.icon}</span>`;
-                    pulsingClass = 'active-station-pulse';
-                    
-                    // Bind the click handler directly via JS property on the node element
-                    node.style.cursor = 'pointer';
-                    node.onclick = (e) => {
-                        e.stopPropagation();
-                        launchTrainStationGame(idx);
-                    };
-                    
-                    if (!D.getElementById('train-pulse-styles')) {
-                        let s = D.createElement('style');
-                        s.id = 'train-pulse-styles';
-                        s.innerHTML = `
-                            .active-station-pulse {
-                                animation: trainPulse 1.2s infinite alternate;
-                            }
-                            @keyframes trainPulse {
-                                0% { transform: scale(1); }
-                                100% { transform: scale(1.15); box-shadow: 0 0 25px rgba(255,143,0,0.8); }
-                            }
-                        `;
-                        D.head.appendChild(s);
-                    }
-                } else {
-                    content = '<span style="font-size:24px; filter:grayscale(100%); opacity:0.4;">🔒</span>';
-                }
-                
-                node.innerHTML = `
-                    <div class="${pulsingClass}" style="position:relative; width:72px; height:72px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 12px rgba(0,0,0,0.15); transition:all 0.3s; ${borderStyle}">
-                        ${content}
-                        ${numberBadge}
-                    </div>
-                    <div style="position:absolute; top:78px; left:50%; transform:translateX(-50%); white-space:nowrap; background:rgba(255,255,255,0.85); border-radius:10px; padding:3px 8px; border:2px solid #5d4037; font-size:12px; font-weight:bold; color:#3e2723; direction:rtl; text-align:center; box-shadow:0 2px 4px rgba(0,0,0,0.1); pointer-events:none;">
-                        תחנה ${idx + 1}: ${station.title}
-                    </div>
-                `;
-                layer.appendChild(node);
-            });
-            
-            let avatar = get('train-roy-avatar');
-            if (avatar) {
-                if (trainRouteCurrentIndex < 7) {
-                    let activeCoord = TRAIN_STATION_COORDS[trainRouteCurrentIndex];
-                    avatar.style.display = 'block';
-                    avatar.style.left = activeCoord.left;
-                    avatar.style.top = activeCoord.top;
-                    
-                    // Make the train avatar itself clickable to launch the game
-                    avatar.style.pointerEvents = 'auto';
-                    avatar.style.cursor = 'pointer';
-                    avatar.onclick = (e) => {
-                        e.stopPropagation();
-                        launchTrainStationGame(trainRouteCurrentIndex);
-                    };
-                } else {
-                    avatar.style.display = 'none';
-                    avatar.onclick = null;
-                }
-            }
-        }
-
-        function animateTrainMovement(oldIdx, newIdx) {
-            if (newIdx >= 7) {
-                setTimeout(() => {
-                    triggerTrainRouteComplete();
-                }, 1500);
-                return;
-            }
-            
-            let pathEl = D.getElementById('train-rail-path');
-            let avatar = get('train-roy-avatar');
-            if (!pathEl || !avatar) return;
-            
-            // Clear any CSS transitions to avoid conflicts with frame-by-frame JS rendering
-            avatar.style.transition = 'none';
-            
-            let totalLength = pathEl.getTotalLength();
-            let tStart = oldIdx / 6;
-            let tEnd = newIdx / 6;
-            let duration = 1600; // 1.6 seconds of smooth travel
-            let startTime = null;
-            
-            // Easing function: easeInOutCubic for natural acceleration and deceleration
-            function easeInOutCubic(x) {
-                return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-            }
-            
-            function step(timestamp) {
-                if (!startTime) startTime = timestamp;
-                let elapsed = timestamp - startTime;
-                let progress = elapsed / duration;
-                if (progress > 1) progress = 1;
-                
-                let eased = easeInOutCubic(progress);
-                let tCurrent = tStart + (tEnd - tStart) * eased;
-                
-                try {
-                    let point = pathEl.getPointAtLength(tCurrent * totalLength);
-                    // Convert back to responsive percentages
-                    avatar.style.left = (point.x / 10) + '%';
-                    avatar.style.top = (point.y / 5) + '%';
-                } catch(e){}
-                
-                if (progress < 1) {
-                    requestAnimationFrame(step);
-                } else {
-                    // Restore default transition settings and synchronize final values
-                    avatar.style.transition = 'left 1.2s ease-in-out, top 1.2s ease-in-out';
-                    renderTrainRouteMap();
-                }
-            }
-            
-            requestAnimationFrame(step);
-        }
-
-        function launchTrainStationGame(idx) {
-            isProcessing = false; // Force clear any potential locks
-            let station = trainRouteStations[idx];
-            if (!station) return;
-            
-            playTrainWhistleSynth();
-            
-            isProcessing = true;
-            setTimeout(() => {
-                try {
-                    isProcessing = false;
-                    
-                    if (station.gameId === 'missing') {
-                        mLang = 'he';
-                    } else if (station.gameId === 'firstletter') {
-                        flLang = 'he';
-                    } else if (station.gameId === 'faces') {
-                        facesLang = 'he';
-                        facesMode = 'game';
-                    }
-                    
-                    currentGameMode = station.gameId;
-                    currentDifficulty = station.difficulty;
-                    
-                    startGameEngine(station.difficulty);
-                } catch (e) {
-                    console.error("ERROR LAUNCHING GAME:", e);
-                    alert("שגיאה בטעינת המשחק: " + e.message + "\n" + e.stack);
-                }
-            }, 1200);
-        }
+        // המסך עצמו (מסלול תלת ממדי) נמצא בבלוק TRAIN3D שבסוף הקובץ
+        function startTrainRoute() {}
+        function exitTrainRoute() {}
 
         function triggerTrainRouteComplete() {
             playSuccessSound();
@@ -4777,14 +4374,7 @@
                 }
             } catch(e){}
             
-            for (let i = 0; i < 15; i++) {
-                setTimeout(() => {
-                    purseCount++;
-                    updateWalletDisplay();
-                    playClickSound();
-                }, i * 150);
-            }
-            
+            starWallet.full += 3; try { localStorage.setItem('starWallet', JSON.stringify(starWallet)); } catch (e) {} updateWalletDisplay();
             show('train-complete-overlay');
         }
 
@@ -18744,7 +18334,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
     <script>
     (function () {
         const PIC = id => 'images/ui/' + id + '.webp', store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
-        const CAT_PIC = { train: 'cat_train', lang: 'cat_lang', think: 'cat_think', emotion: 'cat_emotion', numbers: 'cat_numbers', world: 'cat_world', create: 'cat_create', action: 'cat_action', success: 'cat_success', problem: 'cat_problem', solve: 'cat_solve', gemini_solve: 'cat_gemini', genius_solve: 'cat_genius', canvas_solve: 'cat_canvas', story_solve: 'cat_story' };
+        const CAT_PIC = { train: 'train3d', lang: 'cat_lang', think: 'cat_think', emotion: 'cat_emotion', numbers: 'cat_numbers', world: 'cat_world', create: 'cat_create', action: 'cat_action', success: 'cat_success', problem: 'cat_problem', solve: 'cat_solve', gemini_solve: 'cat_gemini', genius_solve: 'cat_genius', canvas_solve: 'cat_canvas', story_solve: 'cat_story' };
         const CAT_WORLD = { lang: 'class', numbers: 'class', think: 'class', world: 'meadow', emotion: 'meadow', story_solve: 'meadow', problem: 'lab', solve: 'lab', gemini_solve: 'lab', genius_solve: 'lab', canvas_solve: 'lab', create: 'play', action: 'play', success: 'play' };
         const COOP = ['numwar', 'towertalk', 'cooppuzzle', 'coopmemory', 'tidyup']; // צריך שני שחקנים: לא בהפתעה
         const START_ID = { openFacesLangScreen: 'faces', openMgGame: 'mgamish', openFirstLetterLangScreen: 'firstletter', openMissingLangScreen: 'missing' };
@@ -18758,7 +18348,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             const o = c.getAttribute('onclick') || '', m = /openDifficultyScreen\('([^']+)'/.exec(o), fn = (/^(\w+)/.exec(o) || [])[1], id = m ? m[1] : (START_ID[fn] || fn);
             const g = cards[id] = { id, card: c, pic: m ? id : fn, cats: (c.dataset.cat || '').split(' '), title: (c.querySelector('.hub-title') || {}).textContent || '' };
             order.push(id); paint(c, g.pic);
-            c.addEventListener('click', () => { store('u2LastGame', id); store('u2LastCat', curCat || g.cats[0]); }, true);
+            c.addEventListener('click', e => { if (e.target.closest('.fb-q')) return; store('u2LastGame', id); store('u2LastCat', curCat || g.cats[0]); }, true);
         });
         const usable = id => !cards[id].card.classList.contains('hidden');
         const inCat = cat => order.filter(id => cards[id].cats.includes(cat) && usable(id));
@@ -18833,7 +18423,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         const leave = () => { if (levelCompleteAutoTimeout) { clearTimeout(levelCompleteAutoTimeout); levelCompleteAutoTimeout = null; } const st = get('story-game-container'); if (st && ov.classList.contains('hidden') === false && !train()) st.classList.add('hidden'); };
         const onWin = () => {
             const next = ov.querySelector('#u2-win-next'), im = next.querySelector('img'), tx = next.querySelector('span');
-            if (train()) { plan = closeLevelComplete; tx.textContent = 'לתחנה הבאה'; im.src = PIC('cat_train'); }
+            if (train()) { plan = closeLevelComplete; tx.textContent = 'חזרה לרכבת'; im.src = PIC('train3d'); }
             else if (nextLevel()) { plan = goNextLevel; tx.textContent = 'לרמה הבאה'; im.src = PIC((cards[currentGameMode] || {}).pic || 'btn_star'); }
             else { const id = nextGame(); leave(); plan = () => { leave(); const c = cards[id].cats.includes(curCat) ? curCat : cards[id].cats[0]; quitActiveGame(); open(id, c); }; tx.innerHTML = 'למשחק הבא<small>' + cards[id].title + '</small>'; im.src = PIC(cards[id].pic); }
             // לרמה או לתחנה הבאה ממשיכים לבד אחרי 10 שניות, כדי שילד לא ייתקע; למשחק אחר רק בלחיצה
@@ -18987,5 +18577,256 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
     })();
     </script>
 <!-- HERO-END -->
+<!-- TRAIN3D-START -->
+    <style>
+        #train-route-screen:not(.hidden) { position: fixed; inset: 0; z-index: 60; overflow: hidden; padding: 0 !important; margin: 0; min-height: 0 !important; width: 100% !important; max-width: none !important; background: #8fd3ff !important; direction: rtl; font-family: 'Rubik', sans-serif; }
+        #t3-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+        #t3-top { position: absolute; top: max(8px, env(safe-area-inset-top)); left: 8px; right: 8px; display: flex; align-items: center; gap: 8px; pointer-events: none; }
+        #t3-top > * { pointer-events: auto; }
+        #t3-exit { flex: none; width: 64px; height: 64px; border-radius: 50%; border: 4px solid #fff; background: linear-gradient(#ff8a65, #e64a19); box-shadow: 0 4px 0 #a93510, 0 7px 14px rgba(0,0,0,.25); cursor: pointer; padding: 0; }
+        #t3-exit svg { width: 34px; height: 34px; display: block; margin: auto; }
+        #t3-strip { flex: 1; display: flex; justify-content: center; align-items: center; min-width: 0; margin-left: 64px; position: relative; }
+        #t3-strip::before { content: ''; position: absolute; left: 7%; right: 7%; top: 50%; height: 8px; margin-top: -4px; border-radius: 9px; background: repeating-linear-gradient(90deg, #8d6e63 0 8px, #fff8 8px 15px); }
+        .t3-st { position: relative; flex: 1 1 0; max-width: 92px; min-width: 0; aspect-ratio: 1; border: none; background: none; padding: 0; margin: 0 1px; cursor: pointer; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+        .t3-st i { position: absolute; inset: 7%; border-radius: 50%; background: #fff; border: 4px solid #fff; box-shadow: 0 3px 9px rgba(20,40,80,.3); overflow: hidden; display: block; }
+        .t3-st i img { width: 112%; height: 112%; margin: -6%; object-fit: contain; display: block; }
+        .t3-st.on { transform: scale(1.22); z-index: 2; } .t3-st.on i { border-color: #ffb300; background: #fff8d6; }
+        .t3-st b { position: absolute; left: -2%; bottom: -2%; width: 46%; display: none; } .t3-st b img { width: 100%; display: block; } .t3-st.ok b { display: block; }
+        .t3-go { position: absolute; bottom: max(14px, env(safe-area-inset-bottom)); width: clamp(84px, 17vmin, 140px); aspect-ratio: 1; border: none; background: none; padding: 0; cursor: pointer; filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); transition: transform .15s, opacity .3s; }
+        .t3-go img { width: 100%; height: 100%; display: block; } .t3-go:active { transform: scale(.9); }
+        .t3-go.off { opacity: .28; pointer-events: none; } #t3-next { left: 14px; } #t3-back { right: 14px; }
+        .t3-go.hey img { animation: t3hey 1s ease-in-out infinite alternate; } @keyframes t3hey { to { transform: scale(1.14); } }
+        #t3-card { position: absolute; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); width: clamp(150px, 30vmin, 270px); transform: translate(-50%, 130%); opacity: 0; transition: transform .55s cubic-bezier(.3,1.5,.5,1), opacity .3s; pointer-events: none; border: 6px solid #fff; border-radius: 30px; background: #fff; padding: 0; cursor: pointer; box-shadow: 0 10px 26px rgba(10,30,70,.4); }
+        #t3-card.in { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+        #t3-card > img.g { width: 100%; aspect-ratio: 384/340; object-fit: cover; border-radius: 22px; display: block; }
+        #t3-card > img.p { position: absolute; width: 46%; left: 27%; top: -24%; filter: drop-shadow(0 5px 6px rgba(0,0,0,.35)); animation: t3hey 1s ease-in-out infinite alternate; }
+        #t3-card > img.s { position: absolute; width: 32%; right: -9%; bottom: -7%; display: none; } #t3-card.ok > img.s { display: block; }
+        body.calm-mode .t3-go img, body.calm-mode #t3-card > img.p { animation: none !important; }
+        @media (prefers-reduced-motion: reduce) { .t3-go img, #t3-card > img.p { animation: none !important; } }
+        @media (orientation: landscape) and (max-height: 520px) { #t3-exit { width: 54px; height: 54px; } .t3-st { max-width: 54px; } #t3-card { width: 27vh; left: 50%; } .t3-go { width: 84px; } #t3-strip { margin-left: 54px; } }
+        @media (max-width: 480px) { #t3-exit { width: 50px; height: 50px; border-width: 3px; } #t3-strip { margin-left: 0; } }
+        #train-complete-overlay { z-index: 200 !important; }
+        body.t3-on #floating-audio-skip-btn { display: none !important; }
+    </style>
+    <script>
+    (function () {
+        const B = 'images/train3d/', TAU = Math.PI * 2, SEG = 232, FAR = 185, CV = get('t3-cv'), g = CV.getContext('2d');
+        const calm = () => roySettings.calmMode || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+        // עולם לכל תחנה: קרקע, נוף, חלקיקים ומשחקים שמתאימים למוטיב
+        const W = [
+            { id: 'forest', g: ['#86d162', '#79c656'], tuft: '#55a03c', side: '#5faa45', haze: '#a9dba0', spr: ['fo1', 'fo2', 'fo3', 'fo1', 'fo2', 'fo4'], sz: [13, 15, 6, 11, 12, 6.5], dot: ['#fff', '#ffd54f', '#ff8a80'], fx: 'leaf', say: 'תחנת היער!', games: ['habitat', 'shadow', 'families', 'sppeek', 'spfire', 'spworm'] },
+            { id: 'sea', g: ['#f8e2a8', '#f3d997'], side: '#2fb4de', haze: '#8fdcf0', spr: ['se1', 'se2', 'se3', 'se1', 'se4'], sz: [14, 8, 7.5, 12, 6.5], dot: ['#fff', '#ffab91', '#e6c079'], fx: 'bub', say: 'תחנת הים!', games: ['rescue', 'spbubble', 'phclap', 'can_rescue', 'sounds', 'bigger'] },
+            { id: 'candy', g: ['#ffd7e4', '#ffc8d9'], side: '#f9a9c4', haze: '#ffe6c8', spr: ['cd1', 'cd2', 'cd3', 'cd4', 'cd1'], sz: [12, 12.5, 9, 7.5, 10], dot: ['#ff5d8f', '#4fc3f7', '#ffd54f', '#81c784'], fx: 'conf', say: 'תחנת הממתקים!', games: ['spfruit', 'sharing', 'halfhalf', 'patterns', 'memory', 'store'] },
+            { id: 'dino', g: ['#c3cb62', '#b7c056'], tuft: '#8c9a36', side: '#98a544', haze: '#f4c07a', spr: ['di1', 'di3', 'di2', 'di1', 'di4'], sz: [13.5, 12, 10, 12, 8], dot: ['#8d9a3c', '#e0c088', '#fff3c4'], fx: 'ash', say: 'תחנת הדינוזאורים!', games: ['museum', 'shape', 'oddone', 'assemble', 'vparts', 'bridge'] },
+            { id: 'snow', g: ['#f6fbff', '#e7f2fc'], side: '#c9e2f6', haze: '#dbeefb', spr: ['sn1', 'sn2', 'sn4', 'sn1', 'sn3'], sz: [14, 8.5, 8.5, 12, 7], dot: ['#bfe0f8', '#fff', '#a9d3f2'], fx: 'snow', say: 'תחנת השלג!', games: ['freeze', 'wordmatch', 'diffscene', 'counting', 'routine', 'candle'] },
+            { id: 'space', g: ['#b4b9cf', '#a8aec5'], side: '#8e94ae', haze: '#6f7fb8', spr: ['sp1', 'sp4', 'sp2', 'sp3'], sz: [8.5, 11, 7.5, 9], dot: ['#8d93ab', '#9aa0b8', '#c9cede'], fx: 'star', say: 'תחנת החלל!', games: ['spstars', 'balltrack', 'sequence', 'tools', 'phbuild', 'phsound'] },
+            { id: 'castle', g: ['#97d56a', '#8acb5d'], tuft: '#5fa63c', side: '#6fb148', haze: '#ffd9a0', spr: ['cs1', 'cs4', 'cs2', 'cs1', 'cs3'], sz: [9, 9.5, 8, 9, 8.5], dot: ['#ffd54f', '#fff', '#ff8a80'], fx: 'gold', say: 'תחנת הטירה!', games: ['key', 'path', 'bridge', 'detective', 'memory', 'sprule'] }
+        ];
+        const N = W.length, IM = {}, need = ['loco', 'wagon1', 'wagon2', 'st_' + 'x'];
+        const im = n => IM[n] || (IM[n] = Object.assign(new Image(), { src: B + n + '.webp', decoding: 'async' }));
+        const ready = i => i.complete && i.naturalWidth;
+        const load = k => { const w = W[k]; if (!w) return; im('st_' + w.id); im('sky_' + w.id); w.spr.forEach(im); };
+        const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };   // אקראי קבוע לפי מקום
+        const Zs = i => i * SEG;
+        // המסילה: בין שתי תחנות פיתול וגבעות; בתחנות היא ישרה
+        const AMP = [26, -30, 24, -26, 32, -24], HIL = [7, 5, 9, 6, 8, 6];
+        const seg = z => { const k = Math.floor(z / SEG); return [k, z / SEG - k]; };
+        const tx = z => { const [k, u] = seg(z); return k < 0 || k >= N - 1 ? 0 : AMP[k] * (1 - Math.cos(TAU * u)) / 2; };
+        const ty = z => { const [k, u] = seg(z); return k < 0 || k >= N - 1 ? 0 : HIL[k] * (1 - Math.cos(TAU * 2 * u)) / 2; };
+        const world = z => Math.max(0, Math.min(N - 1, Math.round(z / SEG)));
+
+        let st = null, s = 0, v = 0, tgt = 0, at = 0, stop = 1, raf = 0, last = 0, T = 0, parts = [], puffs = [], hits = [], hop = {}, W_ = 0, H_ = 0, D_ = 1, slow = 0, cam = null, chugAt = 0, arrived = true;
+        const save = () => { try { localStorage.setItem('train3d', JSON.stringify(st)); } catch (e) {} };
+        const read = () => { try { const o = JSON.parse(localStorage.getItem('train3d')); return o && o.g && o.g.length === N && o.d && o.g.every(x => typeof x === 'string') ? o : null; } catch (e) { return null; } };
+        const level = id => { if (!/^(sp|ph|memory|diffscene|counting|sequence|oddone|patterns|shape|bigger|families|shadow|halfhalf|routine|balltrack|wordmatch)/.test(id)) return 1; let d = 1; try { while (d < 3 && awardedStars[id + '-' + d]) d++; } catch (e) {} return d; };
+        const fresh = () => { const used = {}; return { g: W.map(w => { const l = w.games.filter(x => !used[x]); const x = l[Math.floor(Math.random() * l.length)]; used[x] = 1; return x; }), d: W.map(() => 0), at: 0 }; };
+
+        // ----- גודל המסך -----
+        const size = () => { const r = CV.getBoundingClientRect(); if (!r.width) return; W_ = r.width; H_ = r.height; D_ = Math.min(window.devicePixelRatio || 1, slow ? 1 : 1.6); CV.width = Math.round(W_ * D_); CV.height = Math.round(H_ * D_); };
+        // ----- הקרנה בפרספקטיבה -----
+        const P = (x, y, z) => { const d = z - cam.z; return [cam.cx + cam.f * ((x - cam.x) / d - cam.yaw), cam.hy + cam.f * (cam.y - y) / d, cam.f / d]; };
+        const quad = (a, b, c, d, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.closePath(); g.fill(); };
+        const mix = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)), A = p(a), C = p(b); return '#' + A.map((x, i) => Math.round(x + (C[i] - x) * t).toString(16).padStart(2, '0')).join(''); };
+        const MC = {}; const mixc = (a, b, t) => { const q = Math.round(t * 10), k = a + b + q; return MC[k] || (MC[k] = mix(a, b, q / 10)); };
+
+        const sky = (k, a) => {
+            const i = im('sky_' + W[k].id); if (a <= 0) return;
+            g.globalAlpha = a; if (!ready(i)) { g.fillStyle = W[k].haze; g.fillRect(0, 0, W_, cam.hy + 4); g.globalAlpha = 1; return; }
+            const h = Math.max(cam.hy + 26, W_ * 1.15 * i.naturalHeight / i.naturalWidth), w = h * i.naturalWidth / i.naturalHeight, y = cam.hy + 5 - h;
+            let x = (W_ - w) / 2 - cam.yaw * cam.f * .55; let n = 0;
+            while (x > 0) { x -= w; n++; }
+            for (; x < W_; x += w, n++) { if (n % 2) { g.save(); g.translate(x + w, 0); g.scale(-1, 1); g.drawImage(i, 0, y, w + 1, h); g.restore(); } else g.drawImage(i, x, y, w + 1, h); }
+            g.globalAlpha = 1;
+        };
+        // דמות שעומדת בנוף: צל, גובה, קפיצה בלחיצה
+        const stand = (n, x, z, w, o) => {
+            const i = im(n); if (!ready(i)) return; o = o || {};
+            const p = P(x, ty(z), z), W2 = w * p[2], h = W2 * i.naturalHeight / i.naturalWidth; if (p[0] + W2 < -40 || p[0] - W2 > W_ + 40 || W2 < 2) return;
+            const t = hop[o.key], up = t ? Math.abs(Math.sin((T - t) * 7)) * Math.max(0, 1 - (T - t) / 1.4) * h * .16 : 0; if (t && T - t > 1.4) delete hop[o.key];
+            const a = Math.min(1, (FAR - (z - cam.z)) / 26, (z - cam.z - 2.2) / 3); if (a <= 0) return; g.globalAlpha = a;
+            g.fillStyle = 'rgba(20,40,60,.2)'; g.beginPath(); g.ellipse(p[0], p[1], W2 * .5, W2 * .09, 0, 0, TAU); g.fill();
+            g.save(); g.translate(p[0], p[1] + h * .03 - up); if (o.flip) g.scale(-1, 1); if (o.sway && !calm()) g.transform(1, 0, Math.sin(T * 1.3 + z) * .025, 1, 0, 0); if (o.squash) g.scale(1 + o.squash * .05, 1 - o.squash * .05);
+            g.drawImage(i, -W2 / 2, -h, W2, h); g.restore(); g.globalAlpha = 1;
+            if (o.key) hits.push({ k: o.key, x: p[0] - W2 / 2, y: p[1] - h - up, w: W2, h, s: o.st });
+            return [p[0], p[1] - h - up, W2];
+        };
+        const arch = z => {   // שער קשת בענן בין עולם לעולם
+            const C = ['#ef5350', '#ffa726', '#ffee58', '#66bb6a', '#42a5f5', '#7e57c2'], x = tx(z), y = ty(z), p = P(x, y, z), d = z - cam.z, a = Math.min(1, (FAR - d) / 26, (d - 2) / 5); if (a <= 0) return; g.globalAlpha = a; g.lineCap = 'butt';
+            const R = 8.6 * p[2], th = .62 * p[2];
+            C.forEach((c, i) => { g.strokeStyle = c; g.lineWidth = th + 1; g.beginPath(); g.arc(p[0], p[1], R - i * th, Math.PI, TAU); g.stroke(); });
+            g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = th * .3; g.beginPath(); g.arc(p[0], p[1], R + th * .2, Math.PI * 1.08, Math.PI * 1.7); g.stroke();
+            [-1, 1].forEach(q => { const X = p[0] + q * (R - 2.5 * th); g.fillStyle = '#fff'; [[-2.6, 0, 2], [0, -.9, 2.7], [2.6, 0, 2]].forEach(c => { g.beginPath(); g.arc(X + c[0] * th * .8, p[1] + c[1] * th * .8, c[2] * th * .8, 0, TAU); g.fill(); }); }); g.globalAlpha = 1;
+        };
+
+        const CARS = [['loco', 9.6, 3.5], ['wagon1', 4.9, 3.6], ['wagon2', 0, 3.6]];
+        const car = (n, z, w, k) => {
+            const i = im(n); if (!ready(i)) return; const moving = Math.min(1, Math.abs(v) / 20), p = P(tx(z), ty(z), z), W2 = w * p[2], h = W2 * i.naturalHeight / i.naturalWidth;
+            const sl = (tx(z + 2) - tx(z - 2)) / 4, bob = calm() ? 0 : Math.sin(T * 17 + k * 2) * moving * .018 * W2, t = hop.train ? Math.max(0, 1 - (T - hop.train) / .9) : 0;
+            g.fillStyle = 'rgba(20,30,50,.3)'; g.beginPath(); g.ellipse(p[0], p[1], W2 * .56, W2 * .13, 0, 0, TAU); g.fill();
+            g.save(); g.translate(p[0], p[1] + W2 * .05 + bob - Math.abs(Math.sin((T - (hop.train || 0)) * 10 + k)) * t * W2 * .12); g.transform(1, 0, sl * .22, 1, 0, 0); g.rotate(sl * .1 * (calm() ? 0 : 1)); g.drawImage(i, -W2 / 2, -h, W2, h); g.restore();
+            hits.push({ k: 'train', x: p[0] - W2 / 2, y: p[1] - h, w: W2, h });
+            return [p[0], p[1] - h, W2];
+        };
+        const smokeDraw = (front) => puffs.forEach(q => { if ((q.z > s + 9) !== front) return; const d = q.z - cam.z; if (d < 9) return; const p = P(q.x, q.y, q.z), r = (q.r + q.t * .75) * p[2]; g.globalAlpha = Math.max(0, .8 * (1 - q.t / 2.4) * Math.min(1, (d - 9) / 8)); g.fillStyle = '#fff'; g.beginPath(); g.arc(p[0], p[1], r, 0, TAU); g.arc(p[0] + r * .7, p[1] + r * .2, r * .7, 0, TAU); g.fill(); g.globalAlpha = 1; });
+
+        function draw() {
+            hits = []; const portrait = H_ > W_, k = stop, zc = s - (9.5 + 3.5 * k);
+            const face = (tx(s + 24) - tx(zc)) / (24 + s - zc), f = Math.min(H_ * (.82 - .04 * k), W_ * (.98 - .18 * k));
+            cam = { z: zc, x: tx(zc) - 2.6 * (1 - k) + (portrait ? 3.1 : 2.4) * k, y: Math.max(ty(zc), ty(s) - 1) + 6.1 + .3 * k, f, yaw: face * .8, cx: W_ / 2 };
+            cam.cx += cam.f * ((tx(s) - tx(zc)) / (s - zc) - cam.yaw) * -0.55;
+            cam.hy = H_ * (portrait ? .4 : .34) + f * (ty(s + 6) - ty(zc)) / (6 + s - zc) * .6;
+            g.setTransform(D_, 0, 0, D_, 0, 0);
+            // שמיים: מעבר הדרגתי בין עולמות סביב השער
+            const u = (s + 30) / SEG, lo = Math.max(0, Math.min(N - 1, Math.floor(u))), hi = Math.min(N - 1, lo + 1), fr = Math.max(0, Math.min(1, (u - lo - .5) * 7 + .5)); sky(lo, 1); if (hi !== lo && fr > 0) sky(hi, fr);
+            const hz = mixc(W[lo].haze, W[hi].haze, fr), wf = world(s + FAR);
+            const gr = g.createLinearGradient(0, cam.hy, 0, H_); gr.addColorStop(0, hz); gr.addColorStop(.25, W[wf].g[1]); gr.addColorStop(1, W[wf].g[0]); g.fillStyle = gr; g.fillRect(0, cam.hy + 3, W_, H_);
+            const SL = 4, z0 = Math.floor((zc + 1.6) / SL), z1 = Math.floor((zc + FAR) / SL), X = 130; let trainDone = false;
+            smokeDraw(true);
+            for (let q = z1; q >= z0; q--) {
+                const a = Math.max(q * SL, zc + 1.5), b = (q + 1) * SL, za = tx(a), zb = tx(b), ya = ty(a), yb = ty(b), w = W[world(q * SL + 2)], far = Math.min(1, Math.max(0, (a - zc - 70) / (FAR - 70)));
+                const G = mixc(w.g[q & 1 ? 1 : 0], w.haze, far * .9), pl = (o, e) => e ? P(zb + o, yb, b) : P(za + o, ya, a);
+                quad(pl(-X, 1), pl(X, 1), pl(X, 0), pl(-X, 0), G);
+                const sd = w.id === 'sea' ? 15 : 24, S = mixc(w.side, w.haze, far * .85), wv = w.id === 'sea' ? Math.sin(q * 1.7 + T * 1.2) * 1.1 : Math.sin(q * .9) * 2.2, wn = w.id === 'sea' ? Math.sin((q + 1) * 1.7 + T * 1.2) * 1.1 : Math.sin((q + 1) * .9) * 2.2;
+                [-1, 1].forEach(m => { quad(pl(m * (sd + wn), 1), pl(m * X, 1), pl(m * X, 0), pl(m * (sd + wv), 0), S); if (w.id === 'sea') quad(pl(m * (sd + wn), 1), pl(m * (sd + wn + .9), 1), pl(m * (sd + wv + .9), 0), pl(m * (sd + wv), 0), 'rgba(255,255,255,.75)'); });
+                // פרטים קטנים על הקרקע
+                if (a - zc < 75) for (let j = 0; j < 9; j++) { const r = rnd(q * 9 + j), o = (r < .5 ? -1 : 1) * (3.4 + rnd(q * 7 + j * 3) * (sd - 5)), z = q * SL + rnd(q + j * 5) * SL; if (z - zc < 2) continue; const p = P(tx(z) + o, ty(z), z), e = (w.id === 'space' ? .55 : .2) * (1 + rnd(j + q * 3)) * p[2]; g.fillStyle = w.dot[(q + j + 900) % w.dot.length]; g.beginPath(); g.ellipse(p[0], p[1], e, e * .45, 0, 0, TAU); g.fill(); if (w.tuft && j > 4) { const t = .5 * p[2]; g.fillStyle = w.tuft; g.beginPath(); g.moveTo(p[0] - t * .6, p[1]); g.lineTo(p[0] - t * .5, p[1] - t); g.lineTo(p[0] - t * .15, p[1] - t * .2); g.lineTo(p[0] + t * .05, p[1] - t * 1.3); g.lineTo(p[0] + t * .2, p[1] - t * .2); g.lineTo(p[0] + t * .6, p[1] - t * .9); g.lineTo(p[0] + t * .6, p[1]); g.closePath(); g.fill(); } if (w.id === 'space') { g.fillStyle = 'rgba(60,66,96,.28)'; g.beginPath(); g.ellipse(p[0], p[1] + e * .08, e * .7, e * .28, 0, 0, TAU); g.fill(); } }
+                // סוללה, אדנים ופסים
+                quad(pl(-2.5, 1), pl(2.5, 1), pl(2.5, 0), pl(-2.5, 0), mixc(w.id === 'candy' ? '#a9745a' : w.id === 'space' ? '#7d84a0' : '#cdb48d', w.haze, far * .8));
+                if (a - zc < 105) for (let j = 1; j >= 0; j--) { const z = q * SL + j * 2 + .6; if (z < zc + 1.6) continue; const x = tx(z), y = ty(z), c = w.id === 'candy' ? (((q * 2 + j) & 1) ? '#fff' : '#ef5350') : '#8a5a3a'; quad(P(x - 2, y + .12, z + .75), P(x + 2, y + .12, z + .75), P(x + 2, y + .12, z), P(x - 2, y + .12, z), c); if (z - zc < 50) quad(P(x - 2, y + .12, z), P(x + 2, y + .12, z), P(x + 2, y - .1, z), P(x - 2, y - .1, z), w.id === 'candy' ? '#b8402f' : '#5d3a24'); }
+                [-1.25, 1.25].forEach(o => { const R = (e, d, h) => e ? P(zb + o + d, yb + h, b) : P(za + o + d, ya + h, a); quad(R(1, -.16, .12), R(1, .16, .12), R(0, .16, .12), R(0, -.16, .12), '#54606e'); quad(R(1, -.13, .3), R(1, .13, .3), R(0, .13, .3), R(0, -.13, .3), '#e3ebf2'); });
+                // רציף ותחנה
+                const ni = world(q * SL + 2), rz = q * SL - Zs(ni);
+                if (rz >= -4 && rz <= 24) { const c = w.id === 'snow' ? '#dfeaf4' : w.id === 'candy' ? '#fff3e0' : w.id === 'space' ? '#cfd4e6' : '#ead9b8'; const A = (o, e, h) => e ? P(zb + o, yb + h, b) : P(za + o, ya + h, a); quad(A(3, 1, .55), A(6.6, 1, .55), A(6.6, 0, .55), A(3, 0, .55), q & 1 ? c : mixc(c, '#8d7a5c', .1)); quad(A(3, 1, .55), A(3, 0, .55), A(3, 0, 0), A(3, 1, 0), '#a08a66'); quad(A(3, 1, .57), A(3.4, 1, .57), A(3.4, 0, .57), A(3, 0, .57), '#ffca28'); if (rz === -4) quad(A(3, 0, .55), A(6.6, 0, .55), A(6.6, 0, 0), A(3, 0, 0), '#b59c73'); }
+                if (rz === 12) { const near = at === ni && arrived, r = stand('st_' + w.id, tx(q * SL) + 10.6, q * SL + 1, 14.6, { key: 'st' + ni, st: ni, squash: near && !calm() ? Math.sin(T * 3) * .35 : 0 }); if (r && st.d[ni]) { const q2 = im('../ui/btn_star'); if (ready(q2)) { const z = r[2] * .26; g.drawImage(q2, r[0] - z / 2, r[1] - z * .55 + Math.sin(T * 2) * 3, z, z); } } }
+                // שער בין העולמות
+                if (Math.abs((q * SL + SL / 2) / SEG % 1 - .5) < SL / 2 / SEG && q > 0 && q * SL < Zs(N - 1)) arch(q * SL);
+                // עצים, חיות ודמויות
+                if (q % 3 === 0 && (rz < -12 || rz > 26)) [-1, 1].forEach(m => { const r = rnd(q * 3 + m), i = (((q / 3 + (m > 0 ? 2 : 0)) % w.spr.length) + w.spr.length) % w.spr.length; if (r < .12) return; stand(w.spr[i], tx(q * SL) + m * (w.sz[i] * .5 + 4.4 + r * (w.id === 'sea' ? 4 : 13)), q * SL + 1, w.sz[i], { key: 'o' + q + m, flip: r > .6, sway: /1$|2$/.test(w.spr[i]) }); });
+                if (q % 3 === 0 && rz >= -12 && rz <= 26) { const i = ((q / 3 % w.spr.length) + w.spr.length) % w.spr.length; stand(w.spr[i], tx(q * SL) - w.sz[i] * .5 - 5 - rnd(q) * 6, q * SL + 1, w.sz[i], { key: 'l' + q, sway: true }); }
+                CARS.forEach((c, j) => { const z = s + c[1]; if (z >= q * SL && z < (q + 1) * SL) { if (j < 2) { const y = P(tx(z), ty(z) + .75, z - .2), y2 = P(tx(z - 4), ty(z - 4) + .75, z - 4); g.strokeStyle = '#3e4652'; g.lineWidth = .3 * y2[2]; g.beginPath(); g.moveTo(y[0], y[1]); g.lineTo(y2[0], y2[1]); g.stroke(); } car(c[0], z, c[2], j); if (!j) smokeDraw(false); } });
+            }
+            drawParts();
+        }
+        // ----- חלקיקים לפי העולם -----
+        const PC = { leaf: ['#7cb342', '#c0ca33', '#ffb300'], bub: ['#fff'], conf: ['#ff5d8f', '#4fc3f7', '#ffd54f', '#81c784', '#fff'], ash: ['#ffb74d', '#ff8a65', '#fff3c4'], snow: ['#fff'], star: ['#fff59d', '#fff', '#b3e5fc'], gold: ['#ffd54f', '#fff59d'] };
+        const star = (x, y, r) => { g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, q = i % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.fill(); };
+        const drawParts = () => parts.forEach(p => { g.globalAlpha = Math.min(1, p.t * 2, (p.l - p.t) * 2) * .9; g.fillStyle = p.c; const r = p.r; if (p.k === 'bub') { g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y, r, 0, TAU); g.stroke(); g.fillStyle = 'rgba(255,255,255,.25)'; g.fill(); } else if (p.k === 'leaf' || p.k === 'conf') { g.save(); g.translate(p.x, p.y); g.rotate(p.a + p.t * 2); g.beginPath(); if (p.k === 'leaf') g.ellipse(0, 0, r, r * .45, 0, 0, TAU); else g.rect(-r * .8, -r * .35, r * 1.6, r * .7); g.fill(); g.restore(); } else if (p.k === 'star' || p.k === 'gold') star(p.x, p.y, r); else { g.beginPath(); g.arc(p.x, p.y, r * .7, 0, TAU); g.fill(); } g.globalAlpha = 1; });
+        const stepParts = dt => {
+            const k = W[world(s + 20)].fx, c = PC[k], up = k === 'bub' || k === 'ash', n = calm() ? 0 : W_ < 600 ? 16 : 26, sp = Math.min(1, Math.abs(v) / 50);
+            if (parts.length < n && Math.random() < dt * 9) parts.push({ k, x: Math.random() * W_, y: up ? H_ * (.5 + Math.random() * .5) : Math.random() * H_ * .5, vx: (Math.random() - .5) * 30, vy: (up ? -1 : 1) * (25 + Math.random() * 35) * (k === 'star' || k === 'gold' ? .25 : 1), r: 4 + Math.random() * 6, c: c[Math.floor(Math.random() * c.length)], a: Math.random() * 6, t: 0, l: 4 + Math.random() * 3 });
+            parts.forEach(p => { p.t += dt; const e = 1 + sp * 3; p.x += (p.vx + Math.sin(p.t * 2 + p.a) * 18 + (p.x - W_ / 2) * sp * .9 * Math.sign(v || 1)) * dt; p.y += (p.vy * e * .6 + (p.y - H_ * .35) * sp * .9 * Math.sign(v || 1)) * dt; }); parts = parts.filter(p => p.t < p.l && p.x > -40 && p.x < W_ + 40 && p.y < H_ + 40);
+            if (!calm()) { if (Math.random() < dt * (3 + Math.abs(v) * .22)) { const z = s + 10.8; puffs.push({ x: tx(z), y: ty(z) + 5.4, z, r: .45, t: 0, vx: (Math.random() - .5) * 1.5 }); } puffs.forEach(p => { p.t += dt; p.y += dt * (3.4 - p.t); p.x += p.vx * dt; }); } puffs = puffs.filter(p => p.t < 2.3);
+        };
+        // ----- צלילים -----
+        const vol = () => roySettings.muted ? 0 : roySettings.volume;
+        const chug = () => { try { if (!audioCtx || audioCtx.state !== 'running' || !vol()) return; const t = audioCtx.currentTime, n = audioCtx.createBufferSource(), len = Math.floor(audioCtx.sampleRate * .09), b = audioCtx.createBuffer(1, len, audioCtx.sampleRate), a = b.getChannelData(0); for (let i = 0; i < len; i++) a[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2); const fl = audioCtx.createBiquadFilter(), G = audioCtx.createGain(); fl.type = 'bandpass'; fl.frequency.value = 420 + Math.random() * 160; G.gain.value = .11 * vol(); n.buffer = b; n.connect(fl); fl.connect(G); G.connect(audioCtx.destination); n.start(t); } catch (e) {} };
+
+        // ----- נסיעה -----
+        const step = now => {
+            raf = requestAnimationFrame(step); if (D.hidden) { last = now; return; }
+            let dt = Math.min(.05, (now - last) / 1000 || .016); if (!slow && T > 2) { lag = lag * .97 + (now - last) * .03; if (lag > 30) { slow = 1; size(); } } last = now; T += dt;
+            const goal = Zs(tgt), d = goal - s, A = 30, mx = 58 * Math.sqrt(Math.max(1, Math.abs(d) / SEG)) * (calm() ? .75 : 1);
+            if (Math.abs(d) < .25 && Math.abs(v) < 4) { s = goal; v = 0; if (!arrived) arrive(); }
+            else { const want = Math.sign(d) * Math.min(mx, Math.sqrt(2 * A * .8 * Math.abs(d)) + .6); const dv = want - v; v += Math.sign(dv) * Math.min(Math.abs(dv), (Math.sign(dv) === Math.sign(v) || !v ? A : A * 2.4) * dt); s += v * dt; if (Math.sign(goal - s) !== Math.sign(d)) s = goal; chugAt -= Math.abs(v) * dt; if (chugAt < 0) { chugAt = 9; chug(); } }
+            const k = Math.max(0, 1 - Math.abs(goal - s) / 34); stop += ((arrived ? 1 : k) - stop) * Math.min(1, dt * 4);
+            stepParts(dt); draw();
+        };
+        let lag = 16;
+        const run = () => { D.body.classList.add('t3-on'); cancelAnimationFrame(raf); size(); last = performance.now(); raf = requestAnimationFrame(step); };
+        const halt = () => { cancelAnimationFrame(raf); raf = 0; D.body.classList.remove('t3-on'); };
+        const scr = get('train-route-screen'), strip = get('t3-strip'), card = get('t3-card'), nx = get('t3-next'), bk = get('t3-back');
+        W.forEach((w, i) => { const b = D.createElement('button'); b.className = 't3-st'; b.setAttribute('aria-label', w.say.replace('!', '')); b.innerHTML = '<i><img src="' + B + 'st_' + w.id + '.webp" alt="" loading="lazy"></i><b><img src="images/ui/btn_star.webp" alt="" loading="lazy"></b>'; b.onclick = () => go(i); strip.appendChild(b); });
+        const hud = () => {
+            [...strip.children].forEach((b, i) => { b.classList.toggle('on', i === tgt); b.classList.toggle('ok', !!st.d[i]); });
+            nx.classList.toggle('off', tgt >= N - 1); bk.classList.toggle('off', tgt <= 0); nx.classList.toggle('hey', arrived && !!st.d[at] && at < N - 1);
+            card.classList.toggle('in', arrived); card.classList.toggle('ok', !!st.d[at]); if (arrived) card.querySelector('.g').src = 'images/ui/' + st.g[at] + '.webp';
+        };
+        const go = i => { i = Math.max(0, Math.min(N - 1, i)); if (i === tgt) { if (arrived) { hop['st' + i] = T; } return; } playClickSound(); const back = Zs(i) < s; if (arrived) { playTrainWhistleSynth(); speakLetter(back ? 'נוסעים אחורה!' : 'כולם לעלות לרכבת!', 'he'); } tgt = i; arrived = false; st.at = i; save(); load(i); load(i + 1); load(i - 1); hud(); };
+        const arrive = () => { arrived = true; at = tgt; hop['st' + at] = T; hop.train = T; hud(); speakLetter(W[at].say, 'he'); };
+        const play = () => {
+            if (!arrived || play.busy) return; play.busy = true; stopAllSpeech(); playTrainWhistleSynth(); hop.train = T;
+            setTimeout(() => { play.busy = false; if (scr.classList.contains('hidden') || !isTrainRouteMode) return; halt(); isProcessing = false; const id = st.g[at]; currentGameMode = id; currentDifficulty = level(id); hide('train-route-screen'); setAppBackground(id); startGameEngine(currentDifficulty); }, 900);
+        };
+        const open = () => { setAppBackground('create'); show('train-route-screen'); arrived = true; v = 0; tgt = at = st.at; s = Zs(at); stop = 1; parts = []; puffs = []; [at, at + 1, at - 1].forEach(load); ['loco', 'wagon1', 'wagon2', '../ui/btn_star'].forEach(im); hud(); run(); };
+        CV.addEventListener('pointerdown', e => { const r = CV.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, h = hits.slice().reverse().find(q => x > q.x && x < q.x + q.w && y > q.y && y < q.y + q.h); if (!h) return; if (h.k === 'train') { hop.train = T; playTrainWhistleSynth(); return; } hop[h.k] = T; if (h.s !== undefined) { if (arrived && h.s === at) play(); else go(h.s); } else playClickSound(); });
+        nx.onclick = () => go(tgt + 1); bk.onclick = () => go(tgt - 1); card.onclick = play; get('t3-exit').onclick = () => exitTrainRoute();
+        window.addEventListener('resize', () => { if (raf) size(); }); window.addEventListener('orientationchange', () => setTimeout(() => { if (raf) size(); }, 250));
+        new MutationObserver(() => { if (scr.classList.contains('hidden') && raf) halt(); }).observe(scr, { attributes: true, attributeFilter: ['class'] });
+
+        startTrainRoute = function () { playClickSound(); isTrainRouteMode = true; isProcessing = false; st = read(); if (!st || st.d.every(x => x)) { st = fresh(); save(); } hideAllScreens(); open(); setTimeout(() => { if (arrived && raf) speakLetter(W[at].say, 'he'); }, 500); };
+        exitTrainRoute = function () { playClickSound(); isTrainRouteMode = false; halt(); hide('train-complete-overlay'); hideAllScreens(); setAppBackground('hub'); show('category-screen'); updateWalletDisplay(); window.scrollTo(0, 0); };
+        window.train3d = {
+            back: () => open(),                       // יציאה ממשחק באמצע: חוזרים לאותה תחנה
+            won: () => { st.d[at] = 1; save(); open(); hop['st' + at] = T; if (st.d.every(x => x)) setTimeout(() => { if (isTrainRouteMode) { speakLetter('כל הכבוד! עברנו בכל התחנות!', 'he'); triggerTrainRouteComplete(); } }, 1400); },
+            state: () => ({ s, v, at, tgt, arrived, g: st && st.g, d: st && st.d, lag, slow, hits }), go, play, W, set: o => { Object.assign(st, o); save(); }
+        };
+    })();
+    </script>
+<!-- TRAIN3D-END -->
+<!-- FEEDBACK-START -->
+    <style>
+        .fb-q { width: 46px; height: 46px; border-radius: 50%; border: 3px solid #fff; background: linear-gradient(#9575cd, #5e35b1); color: #fff; font: 900 26px/1 'Rubik', sans-serif; padding: 0; cursor: pointer; box-shadow: 0 3px 8px rgba(30,20,70,.35); flex: none; display: flex; align-items: center; justify-content: center; z-index: 3; }
+        .hub-card { position: relative; } .hub-card > .fb-q { position: absolute; top: 6px; left: 6px; }
+        #fb-box { position: fixed; inset: 0; z-index: 100001; background: rgba(15,25,60,.6); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 12px; box-sizing: border-box; direction: rtl; font-family: 'Rubik', sans-serif; }
+        #fb-box.hidden { display: none; }
+        #fb-in { background: #fff; border-radius: 28px; padding: 16px; width: min(560px, 100%); box-sizing: border-box; box-shadow: 0 16px 40px rgba(0,0,0,.35); margin: auto; text-align: center; color: #1b3a6b; }
+        #fb-head { display: flex; align-items: center; gap: 12px; text-align: right; } #fb-head img { width: 84px; border-radius: 16px; flex: none; } #fb-head h2 { margin: 0; font-size: clamp(20px, 4vmin, 28px); font-weight: 900; }
+        #fb-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; } #fb-chips button { border: 2px solid #b9a5e2; background: #f5f0ff; color: #4a2d8f; border-radius: 99px; min-height: 44px; padding: 4px 14px; font: 700 16px 'Rubik', sans-serif; cursor: pointer; } #fb-chips button.on { background: #5e35b1; color: #fff; border-color: #5e35b1; }
+        #fb-t { width: 100%; box-sizing: border-box; min-height: 110px; border: 3px solid #cfd8ea; border-radius: 18px; padding: 10px 14px; font: 500 18px/1.4 'Rubik', sans-serif; direction: rtl; resize: vertical; color: #1b3a6b; user-select: text; -webkit-user-select: text; touch-action: auto; } #fb-t:focus { outline: none; border-color: #7e57c2; }
+        #fb-row { display: flex; gap: 10px; margin-top: 12px; } #fb-row button { flex: 1; min-height: 60px; border: none; border-radius: 20px; font: 900 20px 'Rubik', sans-serif; cursor: pointer; } #fb-send { background: linear-gradient(#5ccb5f, #2e9e44); color: #fff; } #fb-send:disabled { opacity: .45; } #fb-no { background: #e6ebf5; color: #1b3a6b; }
+        @media (max-width: 480px) { #floating-audio-skip-btn > span:last-child { display: none; } }
+        @media (max-height: 480px) { #fb-in { padding: 10px 14px; } #fb-head img { width: 48px; } #fb-chips { margin: 6px 0; } #fb-chips button { min-height: 40px; font-size: 14px; padding: 2px 11px; } #fb-t { min-height: 62px; } #fb-row { margin-top: 8px; } #fb-row button { min-height: 50px; } #fb-msg { margin-top: 2px; } }
+        #fb-msg { font-weight: 800; font-size: 18px; min-height: 24px; margin-top: 8px; color: #2e7d32; }
+    </style>
+    <div id="fb-box" class="hidden"><div id="fb-in"><div id="fb-head"><img alt=""><h2></h2></div><div id="fb-chips"></div><textarea id="fb-t" maxlength="1500" placeholder="מה לתקן במשחק הזה?" aria-label="מה לתקן במשחק הזה?"></textarea><div id="fb-row"><button id="fb-send">שליחה</button><button id="fb-no">סגירה</button></div><div id="fb-msg" role="status"></div></div></div>
+    <script>
+    (function () {
+        // כפתור "?" ליד כל משחק: שולח הערה לטופס Google "תיקונים למשחקים של רועי", עם שם המשחק והמזהה שלו
+        const URL_ = 'https://docs.google.com/forms/d/e/1FAIpQLSeeDxCmERxmjuZIrFcmUr0tVgoCoLOjYWFpki73nflnmMfJTQ/formResponse';
+        const F = { name: 'entry.1632178509', id: 'entry.1977351645', env: 'entry.1916570170', text: 'entry.1348374617' }, KEY = 'fbQueue';
+        const box = get('fb-box'), ta = get('fb-t'), send = get('fb-send'), msg = get('fb-msg'), chips = get('fb-chips'), errs = []; let cur = null, closing = 0;
+        window.addEventListener('error', e => { if (e.message) errs.push(currentGameMode + ': ' + String(e.message).slice(0, 120) + ' @' + (e.lineno || '')); if (errs.length > 3) errs.shift(); });
+        const ver = () => { const c = [...D.childNodes].find(n => n.nodeType === 8 && /build/.test(n.data)); return ((c && c.data) || D.documentElement.outerHTML.slice(0, 300)).match(/v\d+/) || ['?']; };
+        const q = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }, setQ = a => { try { localStorage.setItem(KEY, JSON.stringify(a.slice(-30))); } catch (e) {} };
+        const post = o => { const b = new URLSearchParams(); Object.keys(F).forEach(k => b.append(F[k], o[k] || '')); return fetch(URL_, { method: 'POST', mode: 'no-cors', body: b }); };
+        let flushing = false; const flush = async () => { if (flushing || navigator.onLine === false) return; flushing = true; try { let a = q(); while (a.length) { await post(a[0]); a = q(); a.shift(); setQ(a); } } catch (e) {} flushing = false; };
+        ['ההגייה לא טובה', 'לא ברור מה עושים', 'קשה מדי', 'קל מדי', 'כפתור לא מגיב', 'המשחק נתקע', 'התמונה לא ברורה'].forEach(t => { const b = D.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => { b.classList.toggle('on'); upd(); }; chips.appendChild(b); });
+        const picked = () => [...chips.children].filter(b => b.classList.contains('on')).map(b => b.textContent), upd = () => { send.disabled = !(ta.value.trim() || picked().length); };
+        ta.addEventListener('input', upd); ['keydown', 'keyup', 'keypress'].forEach(t => ta.addEventListener(t, e => e.stopPropagation()));
+        const close = () => { clearTimeout(closing); box.classList.add('hidden'); ta.blur(); cur = null; };
+        window.openFeedback = (id, name, where) => { clearTimeout(closing); stopAllSpeech(); cur = { id, name, where }; box.querySelector('h2').textContent = name; const i = box.querySelector('img'); i.style.display = ''; i.onerror = () => { i.style.display = 'none'; }; i.src = where.pic; ta.value = ''; msg.textContent = ''; [...chips.children].forEach(b => b.classList.remove('on')); upd(); box.classList.remove('hidden'); };
+        send.onclick = async () => { if (!cur || send.disabled) return; send.disabled = true; const o = { name: cur.name, id: cur.id, env: [ver()[0], cur.where.lvl ? 'רמה ' + cur.where.lvl + ', שאלה ' + (currentStep + 1) : 'מהלוח', innerWidth + 'x' + innerHeight, location.hostname === 'roy-games.invalid' ? 'אפליקציה' : 'אתר', roySettings.calmMode ? 'מצב רגוע' : ''].concat(errs).filter(Boolean).join(' | '), text: picked().concat(ta.value.trim()).filter(Boolean).join(' · ') }; setQ(q().concat(o)); await flush(); msg.textContent = q().length ? 'נשמר. יישלח כשיהיה אינטרנט.' : 'נשלח, תודה!'; closing = setTimeout(close, 1700); };
+        get('fb-no').onclick = close; box.addEventListener('click', e => { if (e.target === box && !ta.value.trim()) close(); });
+        const btn = (name, fn) => { const b = D.createElement('button'); b.type = 'button'; b.className = 'fb-q'; b.textContent = '?'; b.setAttribute('aria-label', 'הערה על המשחק ' + name); b.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); fn(); }); return b; };
+        // כרטיסי המשחקים בלוח
+        const NAMES = {}; const START_ID = { openFacesLangScreen: 'faces', openMgGame: 'mgamish', openFirstLetterLangScreen: 'firstletter', openMissingLangScreen: 'missing' };
+        D.querySelectorAll('#hub-screen .hub-card').forEach(c => { const o = c.getAttribute('onclick') || '', m = /openDifficultyScreen\('([^']+)'/.exec(o), fn = (/^(\w+)/.exec(o) || [])[1], id = m ? m[1] : (START_ID[fn] || fn), name = ((c.querySelector('.hub-title') || {}).textContent || id).trim(), pic = 'images/ui/' + (m ? id : fn) + '.webp'; NAMES[id] = { name, pic }; c.appendChild(btn(name, () => openFeedback(id, name, { pic }))); });
+        const tc = D.querySelector('[data-u2cat="train"]'); NAMES.train3d = { name: 'מסלול הרכבת', pic: 'images/ui/train3d.webp' }; if (tc) tc.appendChild(btn('מסלול הרכבת', () => openFeedback('train3d', 'מסלול הרכבת', NAMES.train3d)));
+        // בתוך המשחק עצמו
+        get('active-top-bar').appendChild(btn('הנוכחי', () => { const g = NAMES[currentGameMode] || { name: currentGameMode, pic: 'images/ui/' + currentGameMode + '.webp' }; openFeedback(currentGameMode, g.name, { pic: g.pic, lvl: currentDifficulty || 1 }); }));
+        window.addEventListener('online', flush); setTimeout(flush, 4000);
+    })();
+    </script>
+<!-- FEEDBACK-END -->
 </body>
 </html>
