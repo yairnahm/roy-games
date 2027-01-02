@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2027-01-02-v231-driver-lever -->
+<!DOCTYPE html><!-- build: 2027-01-02-v232-multitouch-catch -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -3361,7 +3361,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v231</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v232</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -17456,7 +17456,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             },
             down(x, y) {
                 const w = S.w, r = Math.max(this.r() * 1.35, 42); if (w.mode === 'hid' || w.c > 0) return;
-                if (near([w].concat(w.seg), x, y, () => r)) { w.c = .95; w.ap2 = null; w.mode = 'run'; if (w.t <= 0) w.t = rnd(3, 5); burst(w.x, w.y, 'heart', ['#ff5c8a', '#ff8fb1'], 8, 160); good(w.x, w.y); float(w.x, Math.max(hud + 40, w.y - R0() * 1.9), 'תפסתי!', '#e65100'); }
+                if (near([{ x: w.x, y: w.y - this.r() * .45, R: this.r() * 1.9 }, w].concat(w.seg), x, y, o => Math.max(r, o.R || 0))) { w.c = .95; w.ap2 = null; w.mode = 'run'; if (w.t <= 0) w.t = rnd(3, 5); burst(w.x, w.y, 'heart', ['#ff5c8a', '#ff8fb1'], 8, 160); good(w.x, w.y); float(w.x, Math.max(hud + 40, w.y - R0() * 1.9), 'תפסתי!', '#e65100'); }
                 else { bad(x, y, true); if (L > 1) w.dash = .4; }
             },
             hint() { const w = S.w; return w.mode === 'hid' || w.c > 0 ? null : { x: w.x, y: w.y, r: R0() * 1.1 }; },
@@ -17535,6 +17535,10 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             down(x, y) { S.tr = [{ x, y, t: T }]; this.hitAll(x, y, x, y); }, drag(x, y, px, py) { S.tr.push({ x, y, t: T }); this.hitAll(x, y, px, py); },
             hint() { const o = S.f.find(o => o.n !== 'stone' && o.y < H * .8); return o && { x: o.x, y: o.y, r: S.r }; }, aim: () => S.f.filter(o => o.n !== 'stone' && o.y < H - 30), wrong: () => S.f.filter(o => o.n === 'stone' && o.y < H - 30) };
 
+        // הצורה המדויקת של דמות מתוך התמונה שלה: כל נקודה אטומה, ביחס למרכז ולגובה
+        const body = n => { const i = pic(n); if (!ready(i)) return null; if (i.body) return i.body; const h = 40, w = Math.round(h * i.naturalWidth / i.naturalHeight), v = document.createElement('canvas'); v.width = w; v.height = h; const x = v.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data, o = []; for (let a = 0; a < h; a++) for (let b = 0; b < w; b++) if (d[(a * w + b) * 4 + 3] > 90) o.push([(b + .5 - w / 2) / h, (a + .5) / h - .5]); return i.body = o; };
+        // האם עיגול נוגע בדמות, בכל נקודה בהיקף שלה, גם כשהיא נטויה או הפוכה
+        const touches = (n, x, y, h, rot, fl, px, py, r) => { const B = body(n); if (!B) return Math.abs(px - x) < h * .6 + r && Math.abs(py - y) < h * .45 + r; const q = Math.cos(-rot), z = Math.sin(-rot), dx = px - x, dy = py - y, u = (dx * q - dy * z) / h * (fl < 0 ? -1 : 1), v = (dx * z + dy * q) / h, k = (r / h + .018) ** 2; for (const b of B) if ((b[0] - u) ** 2 + (b[1] - v) ** 2 < k) return true; return false; };
         // ===== 5. תופסים כוכבים =====
         const stars = { bg: 'bg_night', icon: 'star', rounds: 3,
             init() { S.goal = [6, 8, 10][L - 1]; S.full = [50, 50, 45][L - 1]; S.say = L > 1 ? 'stars2' : 'stars'; S.f = []; S.next = .8; S.x = S.tx = W / 2; S.v = 0; S.wet = 0; S.sq = 0; },
@@ -17544,7 +17548,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 const ox = S.x; S.x += (clamp(S.tx, rw * .36, W - rw * .36) - S.x) * Math.min(1, dt * (S.wet ? 4 : 13)); S.v += ((S.x - ox) / Math.max(dt, .001) - S.v) * .2;
                 if (S.live && S.next <= 0) { const d = L > 1 && Math.random() < [0, .3, .38][L - 1] && !S.ld; S.ld = d; let x = rnd(r * 1.4, W - r * 1.4); if (!d && S.lx !== undefined) x = clamp(S.lx + rnd(-.45, .45) * W, r * 1.4, W - r * 1.4); if (!d) S.lx = x; S.f.push({ x, y: hud, d, ph: rnd(0, 9), k: 1 }); S.next = [1.25, .95, .75][L - 1] / spd(); }
                 for (const o of S.f) { o.y += v * (o.d ? 1.15 : 1) * dt; if (o.got) { o.k -= dt * 6; continue; } if (o.out) { o.k -= dt * 2.5; continue; }
-                    if (o.y > by - rh * .3 && o.y < by + rh * .3 && Math.abs(o.x - S.x) < rw * (o.d ? .28 : .44) + r * (o.d ? .2 : .5) && S.live) { o.got = 1; if (o.d) { S.wet = 1.1; bad(S.x, by); burst(S.x, by, 'drop', ['#4fc3f7', '#b3e5fc'], 16, 260); } else { S.sq = .25; good(o.x, by); } }
+                    if (S.live && (o.d ? o.y > by - rh * .3 && o.y < by + rh * .3 && Math.abs(o.x - S.x) < rw * .28 + r * .2 : touches('../roy/astro_body', S.x, by + Math.sin(T * 1.8) * rh * .05, rh, clamp(S.v * .0004, -.2, .2), S.fl === undefined ? 1 : S.fl, o.x, o.y, r))) { o.got = 1; if (o.d) { S.wet = 1.1; bad(S.x, by); burst(S.x, by, 'drop', ['#4fc3f7', '#b3e5fc'], 16, 260); } else { S.sq = .25; good(o.x, by); } }
                     else if (o.y > H - r) { o.out = 1; if (o.d) burst(o.x, H - 8, 'drop', ['#4fc3f7'], 5, 130); } }
                 S.f = S.f.filter(o => o.k > 0);
             },
@@ -17662,7 +17666,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         };
         window.addEventListener('resize', resize);
         // לבדיקות: איפה המטרות עכשיו, בפיקסלים של המסך
-        window.spState = () => { if (!S || !cv) return null; const b = cv.getBoundingClientRect(), f = l => (l || []).map(o => [Math.round(b.left + o.x), Math.round(b.top + o.y)]); return { n: S.n, goal: S.goal, live: S.live, left: Math.round(S.left), step: currentStep, rule: S.say, w: W, h: H, aim: S.live && G.aim ? f(G.aim()) : [], wrong: S.live && G.wrong ? f(G.wrong()) : [], r: Math.round(S.r || R0()), set: k => { S.left = k; S.hold = 0; } }; };
+        window.spState = () => { if (!S || !cv) return null; const b = cv.getBoundingClientRect(), f = l => (l || []).map(o => [Math.round(b.left + o.x), Math.round(b.top + o.y)]); return { n: S.n, goal: S.goal, live: S.live, left: Math.round(S.left), step: currentStep, rule: S.say, w: W, h: H, aim: S.live && G.aim ? f(G.aim()) : [], wrong: S.live && G.wrong ? f(G.wrong()) : [], r: Math.round(S.r || R0()), by: S.by, x: S.x, rw: S.rw, rh: S.rh, put: (x, y) => { S.f = [{ x, y, ph: 1, k: 1 }]; S.next = 99; S.goal = 999; }, set: k => { S.left = k; S.hold = 0; } }; };
     })();
     </script>
 <!-- SP-END -->
@@ -19180,8 +19184,9 @@ precision lowp float; void main(){}`;
             else if (Q.num) { const n = S.pax.filter(p => p.st === 'in').length, a = [n]; while (a.length < 3) { const r = Math.max(1, n + Math.floor(Math.random() * 5) - 2); if (!a.includes(r)) a.push(r); } a.sort((x, y) => x - y); o = a.map(x => [x, x === n]); h = a.map(x => '<b>' + x + '</b>'); }
             else if (Q.free) { o = Q.o.map(x => [x, 1]); h = Q.o.map(x => k === 'smoke' ? '<i style="background:' + (x === 'rainbow' ? 'conic-gradient(#ff5d5d,#ffb02e,#ffe94a,#5dd16a,#4fb3ff,#a66bff,#ff5d5d)' : x) + '"></i>' : pic(B + x + '.webp')); }
             else { const c = [Q.o[0]].concat(shuffle(Q.o.slice(1)).slice(0, Lv > 1 ? 2 : 1)); o = shuffle(c.map(x => [x, x === Q.o[0]])); h = o.map(x => pic(B + x[0] + '.webp')); S.mood = Q.m; const inn = S.pax.filter(p => p.st === 'in'); S.moodFor = Q.one ? [inn[Math.floor(Math.random() * inn.length)]] : inn; if (Q.w) S.weather = { k: Q.w, t: T }; }
-            const box = $('#td-q'); box.innerHTML = '<img class="r" src="images/roy/driver_face.webp" alt="">' + h.map((x, i) => '<button class="c" data-i="' + i + '">' + x + '</button>').join(''); box.className = 'on'; el.classList.add('asking'); S.q.o = o; hint('card'); [...box.querySelectorAll('button')].forEach((b, i) => b.onclick = () => answer(i, b)); talk(k);
+            const box = $('#td-q'); box.innerHTML = '<img class="r" src="images/roy/driver_face.webp" alt="">' + h.map((x, i) => '<button class="c" data-i="' + i + '">' + x + '</button>').join(''); box.className = 'on'; el.classList.add('asking'); S.q.o = o; hint('card'); const t0 = T; [...box.querySelectorAll('button')].forEach((b, i) => hit(b, () => T - t0 > .35 && answer(i, b))); talk(k);
         };
+        const hit = (b, f) => { let t = -1e9; b.addEventListener('pointerdown', e => { e.preventDefault(); t = performance.now(); b.classList.add('dn'); f(); }); b.addEventListener('click', () => { if (performance.now() - t > 900) f(); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => b.addEventListener(n, () => b.classList.remove('dn'))); };
         const pic = s => '<img src="' + s + '" alt="">';
         const answer = (i, b) => {
             const q = S && S.q; if (!q || q.done) return; const [x, ok] = q.o[i];
@@ -19379,11 +19384,11 @@ precision lowp float; void main(){}`;
             S.s = SS(0); S.pax = people(); cam = { tw: 0, c: null }; size(); MS = makeModels(); legs = Array.from({ length: N - 1 }, (_, k) => buildLeg(E, k)); load(0); load(1); S.pax.filter(p => p.from === 0).forEach((p, q) => { p.st = 'wait'; p.pos = waitP(0, q); }); E.g.enable(E.g.DEPTH_TEST);
             const hold = (id, k) => { const b = $('#td-' + id); b.addEventListener('pointerdown', e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) {} if (!S) return; held[k] = 1; b.classList.add('dn'); S.touch = T; if (k === 'brake') setLev(0, 1); }); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => b.addEventListener(n, () => { delete held[k]; b.classList.remove('dn'); })); b.addEventListener('contextmenu', e => e.preventDefault()); };
             hold('brake', 'brake'); { const b = $('#td-lev'); let id = null; const at = e => { const r = b.getBoundingClientRect(); return (.835 - (e.clientY - r.top) / r.height) / .65; }, end = e => { if (id === null || e.pointerId !== id) return; id = null; b.classList.remove('dn'); if (S && !locked()) setLev(Math.round(S.lev * 3) / 3, 1); };
-                b.addEventListener('pointerdown', e => { e.preventDefault(); if (!S || isProcessing) return; S.touch = T; if (locked()) return nope(); id = e.pointerId; try { b.setPointerCapture(id); } catch (x) {} b.classList.add('dn'); setLev(at(e), 1); }); b.addEventListener('pointermove', e => { if (id !== e.pointerId || !S) return; if (locked()) { id = null; b.classList.remove('dn'); return; } S.touch = T; setLev(at(e), 1); }); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => b.addEventListener(n, end)); b.addEventListener('contextmenu', e => e.preventDefault());
+                b.addEventListener('pointerdown', e => { e.preventDefault(); if (!S || isProcessing) return; S.touch = T; if (id !== null) return; if (locked()) return nope(); id = e.pointerId; try { b.setPointerCapture(id); } catch (x) {} b.classList.add('dn'); setLev(at(e), 1); }); b.addEventListener('pointermove', e => { if (id !== e.pointerId || !S) return; if (locked()) { id = null; b.classList.remove('dn'); return; } S.touch = T; setLev(at(e), 1); }); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => b.addEventListener(n, end)); b.addEventListener('contextmenu', e => e.preventDefault());
                 b.addEventListener('keydown', e => { const d = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (!d || !S) return; e.preventDefault(); if (locked()) return nope(); setLev((S.notch + d) / 3, 1); }); }
-            $('#td-horn').onclick = () => press('horn'); $('#td-act').onclick = () => S && S.act && press(S.act); $('#td-cam').onclick = () => { if (!S) return; playClickSound(); S.touch = T; S.cam = S.phase === 'ride' || S.phase === 'ask' ? null : S.cam; S.drag = null; nextShot(); S.camHold = 14; };
+            hit($('#td-horn'), () => press('horn')); hit($('#td-act'), () => S && S.act && press(S.act)); hit($('#td-cam'), () => { if (!S) return; playClickSound(); S.touch = T; S.cam = S.phase === 'ride' || S.phase === 'ask' ? null : S.cam; S.drag = null; nextShot(); S.camHold = 14; });
             let g0 = null; cv.addEventListener('pointerdown', e => { e.preventDefault(); if (!S || isProcessing) return; const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = null, bd = 1e9; for (const p of S.pax) if (p.st && p.pos && p.st !== 'hop' && (p.st === 'in' || p.from === S.at)) { const q = proj(headOf(p)); if (!q) continue; const d = Math.hypot(q[0] - x, q[1] + q[2] * .2 - y), lim = Math.max(38, q[2] * 1.9); if (d < lim && d < bd) { bd = d; best = p; } } if (best) return tapPax(best); const t = proj(onPt(S.s, 0, 3.4)); if (t && Math.hypot(t[0] - x, t[1] - y) < Math.max(40, t[2] * 3)) { playTrainWhistleSynth(); S.hop = T; } g0 = { id: e.pointerId, x, y, d: S.drag ? S.drag.slice() : [0, 0] }; });
-            cv.addEventListener('pointermove', e => { if (!g0 || g0.id !== e.pointerId || !S) return; const r = cv.getBoundingClientRect(), dx = e.clientX - r.left - g0.x, dy = e.clientY - r.top - g0.y; if (Math.hypot(dx, dy) < 9 && !S.drag) return; held.cam = 1; S.dragT = T; S.drag = [g0.d[0] - dx * 4 / W_, g0.d[1] + dy * 2 / H_]; }); ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => { g0 = null; delete held.cam; }));
+            cv.addEventListener('pointermove', e => { if (!g0 || g0.id !== e.pointerId || !S) return; const r = cv.getBoundingClientRect(), dx = e.clientX - r.left - g0.x, dy = e.clientY - r.top - g0.y; if (Math.hypot(dx, dy) < 9 && !S.drag) return; held.cam = 1; S.dragT = T; S.drag = [g0.d[0] - dx * 4 / W_, g0.d[1] + dy * 2 / H_]; }); ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, e => { if (g0 && g0.id !== e.pointerId) return; g0 = null; delete held.cam; }));
             if (window.ResizeObserver) new ResizeObserver(size).observe(el); last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
             after(600, () => conductor('welcome', 'שלום לנוסעים, וברוכים הבאים לרכבת של רועי.', () => { S.pax.forEach(p => { if (p.from === 0) p.st = null; }); board(0); }));
         };
