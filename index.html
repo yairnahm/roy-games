@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2027-01-02-v237-batch2 -->
+<!DOCTYPE html><!-- build: 2027-01-02-v238-winfix -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -3363,7 +3363,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v237</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v238</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -18475,7 +18475,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             const calm = D.body.classList.contains('calm-mode') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
             if (!calm && typeof confetti === 'function') [0, 500, 1000].forEach((t, i) => setTimeout(() => { if (ov.classList.contains('hidden')) return; try { confetti({ particleCount: 90, spread: 80, angle: i % 2 ? 120 : 60, origin: { x: i % 2 ? 1 : 0, y: .7 }, zIndex: 10000 }); } catch (e) {} }, t));
         };
-        new MutationObserver(() => { const v = !ov.classList.contains('hidden'); if (v && !busy) { busy = true; setTimeout(onWin, 0); } else if (!v) busy = false; }).observe(ov, { attributes: true, attributeFilter: ['class'] });
+        new MutationObserver(() => { const v = !ov.classList.contains('hidden'); if (v && !busy) { busy = true; setTimeout(() => { if (!ov.classList.contains('hidden')) onWin(); }, 0); } else if (!v) { busy = false; if (levelCompleteAutoTimeout) { clearTimeout(levelCompleteAutoTimeout); levelCompleteAutoTimeout = null; } } }).observe(ov, { attributes: true, attributeFilter: ['class'] });
         get('u2-win-next').onclick = () => { if (plan) plan(); else closeLevelComplete(); };
         get('u2-again').onclick = () => { leave(); const m = currentGameMode, d = currentDifficulty; if (['faces', 'mgamish', 'firstletter', 'missing'].includes(m)) { quitActiveGame(); if (cards[m]) cards[m].card.click(); } else { setAppBackground(m); startGameEngine(d); } };
         get('u2-home').onclick = () => { leave(); quitActiveGame(); curCat = null; backToCategories(); };
