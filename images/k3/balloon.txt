@@ -1,0 +1,5 @@
+file: balloon.webp
+tool: ChatGPT
+date: 2027-01-02
+sheet: cell 12 of 4x4 (magenta removed)
+prompt: Create an image, square 1:1, on a completely flat solid pure magenta background (#FF00FF), no shadow on the background. Bright friendly polished 3D cartoon film style for small children. No pink, purple or magenta in the objects. No text, no letters, no numbers, no people. Exactly SIXTEEN separate objects in a neat 4 by 4 grid with wide magenta gaps, every object centered in its cell and about the same size, nothing touching the cell borders. Row 1: one shiny red apple; one orange with a green leaf; one single yellow banana; one orange carrot with green top. Row 2: one ripe red tomato; one white egg in a small egg cup; one golden bread bun; one round chocolate chip cookie. Row 3: one ice cream cone with a vanilla and strawberry-red scoop; one brown teddy bear sitting; one red and white beach ball; one blue balloon on a string. Row 4: a friendly green and gold toy cash register, front view, closed drawer; an empty brown paper shopping bag with handles, front view; a shiny golden shop bell; a small wooden open treasure tray with compartments, empty, front view.
