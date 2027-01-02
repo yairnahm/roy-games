@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2027-01-02-v226-train-stars -->
+<!DOCTYPE html><!-- build: 2027-01-02-v227-excited-voice -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -3359,7 +3359,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v226</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v227</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -18646,6 +18646,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         const size = () => { const r = CV.getBoundingClientRect(); if (!r.width) return; W_ = r.width; H_ = r.height; D_ = Math.min(window.devicePixelRatio || 1, slow ? 1 : 1.6); CV.width = Math.round(W_ * D_); CV.height = Math.round(H_ * D_); };
         // ----- הקרנה בפרספקטיבה -----
         const P = (x, y, z) => { const d = z - cam.z; return [cam.cx + cam.f * ((x - cam.x) / d - cam.yaw), cam.hy + cam.f * (cam.y - y) / d, cam.f / d]; };
+        // כמה מרובעים באותו צבע בפעולת ציור אחת
+        const quads = (L, col) => { g.fillStyle = col; g.beginPath(); for (let i = 0; i < L.length; i += 4) { g.moveTo(L[i][0], L[i][1]); g.lineTo(L[i + 1][0], L[i + 1][1]); g.lineTo(L[i + 2][0], L[i + 2][1]); g.lineTo(L[i + 3][0], L[i + 3][1]); g.closePath(); } g.fill(); };
         const quad = (a, b, c, d, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.closePath(); g.fill(); };
         const mix = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)), A = p(a), C = p(b); return '#' + A.map((x, i) => Math.round(x + (C[i] - x) * t).toString(16).padStart(2, '0')).join(''); };
         const MC = {}; const mixc = (a, b, t) => { const q = Math.round(t * 10), k = a + b + q; return MC[k] || (MC[k] = mix(a, b, q / 10)); };
@@ -18708,13 +18710,25 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 const G = mixc(w.g[q & 1 ? 1 : 0], w.haze, far * .9), pl = (o, e) => e ? P(zb + o, yb, b) : P(za + o, ya, a);
                 quad(pl(-X, 1), pl(X, 1), pl(X, 0), pl(-X, 0), G);
                 const sd = w.id === 'sea' ? 15 : 24, S = mixc(w.side, w.haze, far * .85), wv = w.id === 'sea' ? Math.sin(q * 1.7 + T * 1.2) * 1.1 : Math.sin(q * .9) * 2.2, wn = w.id === 'sea' ? Math.sin((q + 1) * 1.7 + T * 1.2) * 1.1 : Math.sin((q + 1) * .9) * 2.2;
-                [-1, 1].forEach(m => { quad(pl(m * (sd + wn), 1), pl(m * X, 1), pl(m * X, 0), pl(m * (sd + wv), 0), S); if (w.id === 'sea') quad(pl(m * (sd + wn), 1), pl(m * (sd + wn + .9), 1), pl(m * (sd + wv + .9), 0), pl(m * (sd + wv), 0), 'rgba(255,255,255,.75)'); });
+                quads([1, -1].flatMap(m => [pl(m * (sd + wn), 1), pl(m * X, 1), pl(m * X, 0), pl(m * (sd + wv), 0)]), S);
+                if (w.id === 'sea' && a - zc < 130) quads([1, -1].flatMap(m => [pl(m * (sd + wn), 1), pl(m * (sd + wn + .9), 1), pl(m * (sd + wv + .9), 0), pl(m * (sd + wv), 0)]), 'rgba(255,255,255,.75)');
                 // פרטים קטנים על הקרקע
-                if (a - zc < 75) for (let j = 0; j < 9; j++) { const r = rnd(q * 9 + j), o = (r < .5 ? -1 : 1) * (3.4 + rnd(q * 7 + j * 3) * (sd - 5)), z = q * SL + rnd(q + j * 5) * SL; if (z - zc < 2) continue; const p = P(tx(z) + o, ty(z), z), e = (w.id === 'space' ? .55 : .2) * (1 + rnd(j + q * 3)) * p[2]; g.fillStyle = w.dot[(q + j + 900) % w.dot.length]; g.beginPath(); g.ellipse(p[0], p[1], e, e * .45, 0, 0, TAU); g.fill(); if (w.tuft && j > 4) { const t = .5 * p[2]; g.fillStyle = w.tuft; g.beginPath(); g.moveTo(p[0] - t * .6, p[1]); g.lineTo(p[0] - t * .5, p[1] - t); g.lineTo(p[0] - t * .15, p[1] - t * .2); g.lineTo(p[0] + t * .05, p[1] - t * 1.3); g.lineTo(p[0] + t * .2, p[1] - t * .2); g.lineTo(p[0] + t * .6, p[1] - t * .9); g.lineTo(p[0] + t * .6, p[1]); g.closePath(); g.fill(); } if (w.id === 'space') { g.fillStyle = 'rgba(60,66,96,.28)'; g.beginPath(); g.ellipse(p[0], p[1] + e * .08, e * .7, e * .28, 0, 0, TAU); g.fill(); } }
+                if (a - zc < (slow ? 48 : 75)) {
+                    const dots = {}, pit = [], tf = [];
+                    for (let j = 0; j < (slow ? 6 : 9); j++) { const r = rnd(q * 9 + j), o = (r < .5 ? -1 : 1) * (3.4 + rnd(q * 7 + j * 3) * (sd - 5)), z = q * SL + rnd(q + j * 5) * SL; if (z - zc < 2) continue; const p = P(tx(z) + o, ty(z), z), e = (w.id === 'space' ? .55 : .2) * (1 + rnd(j + q * 3)) * p[2]; if (e < .8 || p[0] < -60 || p[0] > W_ + 60) continue; const c = w.dot[(q + j + 900) % w.dot.length]; (dots[c] = dots[c] || []).push([p[0], p[1], e, e * .45]); if (w.tuft && j > 3 && p[2] > 7) tf.push([p[0], p[1], .5 * p[2]]); if (w.id === 'space') pit.push([p[0], p[1] + e * .08, e * .7, e * .28]); }
+                    const ov = (L, c) => { g.fillStyle = c; g.beginPath(); L.forEach(d => { g.moveTo(d[0] + d[2], d[1]); g.ellipse(d[0], d[1], d[2], d[3], 0, 0, TAU); }); g.fill(); };
+                    for (const c in dots) ov(dots[c], c); if (pit.length) ov(pit, 'rgba(60,66,96,.28)');
+                    if (tf.length) { g.fillStyle = w.tuft; g.beginPath(); tf.forEach(([x, y, t]) => { g.moveTo(x - t * .6, y); g.lineTo(x - t * .5, y - t); g.lineTo(x - t * .15, y - t * .2); g.lineTo(x + t * .05, y - t * 1.3); g.lineTo(x + t * .2, y - t * .2); g.lineTo(x + t * .6, y - t * .9); g.lineTo(x + t * .6, y); g.closePath(); }); g.fill(); }
+                }
                 // סוללה, אדנים ופסים
                 quad(pl(-2.5, 1), pl(2.5, 1), pl(2.5, 0), pl(-2.5, 0), mixc(w.id === 'candy' ? '#a9745a' : w.id === 'space' ? '#7d84a0' : '#cdb48d', w.haze, far * .8));
-                if (a - zc < 105) for (let j = 1; j >= 0; j--) { const z = q * SL + j * 2 + .6; if (z < zc + 1.6) continue; const x = tx(z), y = ty(z), c = w.id === 'candy' ? (((q * 2 + j) & 1) ? '#fff' : '#ef5350') : '#8a5a3a'; quad(P(x - 2, y + .12, z + .75), P(x + 2, y + .12, z + .75), P(x + 2, y + .12, z), P(x - 2, y + .12, z), c); if (z - zc < 50) quad(P(x - 2, y + .12, z), P(x + 2, y + .12, z), P(x + 2, y - .1, z), P(x - 2, y - .1, z), w.id === 'candy' ? '#b8402f' : '#5d3a24'); }
-                [-1.25, 1.25].forEach(o => { const R = (e, d, h) => e ? P(zb + o + d, yb + h, b) : P(za + o + d, ya + h, a); quad(R(1, -.16, .12), R(1, .16, .12), R(0, .16, .12), R(0, -.16, .12), '#54606e'); quad(R(1, -.13, .3), R(1, .13, .3), R(0, .13, .3), R(0, -.13, .3), '#e3ebf2'); });
+                if (a - zc < (slow ? 70 : 105)) {
+                    const top = {}, side = [];
+                    for (let j = 1; j >= 0; j--) { const z = q * SL + j * 2 + .6; if (z < zc + 1.6) continue; const x = tx(z), y = ty(z), c = w.id === 'candy' ? (((q * 2 + j) & 1) ? '#fff' : '#ef5350') : '#8a5a3a', l = P(x - 2, y + .12, z), r = P(x + 2, y + .12, z); (top[c] = top[c] || []).push(P(x - 2, y + .12, z + .75), P(x + 2, y + .12, z + .75), r, l); if (z - zc < (slow ? 28 : 50)) side.push(l, r, P(x + 2, y - .1, z), P(x - 2, y - .1, z)); }
+                    for (const c in top) quads(top[c], c); if (side.length) quads(side, w.id === 'candy' ? '#b8402f' : '#5d3a24');
+                }
+                const rail = (d, h) => [-1.25, 1.25].flatMap(o => [P(zb + o - d, yb + h, b), P(zb + o + d, yb + h, b), P(za + o + d, ya + h, a), P(za + o - d, ya + h, a)]);
+                if (a - zc < 60) quads(rail(.16, .12), '#54606e'); quads(rail(.13, .3), '#e3ebf2');
                 // רציף ותחנה
                 const ni = world(q * SL + 2), rz = q * SL - Zs(ni);
                 if (rz >= -4 && rz <= 24) { const c = w.id === 'snow' ? '#dfeaf4' : w.id === 'candy' ? '#fff3e0' : w.id === 'space' ? '#cfd4e6' : '#ead9b8'; const A = (o, e, h) => e ? P(zb + o, yb + h, b) : P(za + o, ya + h, a); quad(A(3, 1, .55), A(6.6, 1, .55), A(6.6, 0, .55), A(3, 0, .55), q & 1 ? c : mixc(c, '#8d7a5c', .1)); quad(A(3, 1, .55), A(3, 0, .55), A(3, 0, 0), A(3, 1, 0), '#a08a66'); quad(A(3, 1, .57), A(3.4, 1, .57), A(3.4, 0, .57), A(3, 0, .57), '#ffca28'); if (rz === -4) quad(A(3, 0, .55), A(6.6, 0, .55), A(6.6, 0, 0), A(3, 0, 0), '#b59c73'); }
