@@ -1,0 +1,5 @@
+file: bg_royal.webp
+tool: ChatGPT
+date: 2027-01-02
+sheet: top strip, floor cropped
+prompt: Create an image, square 1:1, split into exactly 3 equal horizontal strips, one above the other, no border, no gap. Each strip is a very wide background picture for a children's game, completely empty of characters. Bright friendly polished 3D cartoon film style, soft light. No text, no letters, no numbers, no people, no animals. TOP STRIP, magical royal room wall: deep teal wall with golden ornaments, tall windows with a starry evening sky, turquoise velvet curtains with golden ropes, glowing candles on the wall. MIDDLE STRIP, a big fairy tale castle far away: light stone towers with blue pointed roofs and waving yellow flags, green hills with flowers, blue sky with fluffy clouds, horizon near the bottom edge. BOTTOM STRIP, birthday party room wall: light yellow wall with colorful balloons, flag garlands, a big window with a sunny garden, shelves with toys.
