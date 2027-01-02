@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- build: 2027-01-01-v223-picture-games -->
+<!DOCTYPE html><!-- build: 2027-01-02-v224-solo-player -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -1866,6 +1866,56 @@
             }).join('');
         }
 
+        // ----- שחקן אחד או שניים. שחקן יחיד משחק במשחקים המשותפים מול רובי, שמשחק לבד -----
+        const COOP_GAMES = ['coopmemory', 'numwar', 'towertalk', 'cooppuzzle', 'tidyup'];
+        const isSolo = () => !!currentPlayerName && !coopPlayerName;
+        const P1 = () => currentPlayerName || 'רועי';
+        const P2 = () => isSolo() ? 'רובי' : (coopPlayerName || 'אבא יאיר');
+        const P1PIC = () => currentPlayerAvatar || 'images/roy_sunglasses.webp';
+        const P2PIC = () => isSolo() ? 'images/ui/robi_wave.webp' : (coopPlayerAvatar || 'images/aba_sunglasses.webp');
+        // ההקלטות הישנות אומרות "רועי" ו"אבא יאיר": רק כשהם באמת השחקנים
+        function playNameAudio(file, text) { playCoopAudio(P1() === 'רועי' && P2() === 'אבא יאיר' ? file : '', text); }
+
+        // רובי: כשמגיע התור שלו הוא חושב רגע ואז לוחץ על הקלפים שלו, כמו שחקן אמיתי
+        let robiActing = false;
+        (function () {
+            let since = 0, was = '';
+            const pick = a => a[Math.floor(Math.random() * a.length)];
+            const all = q => [...document.querySelectorAll('#active-game-container ' + q)];
+            const tap = el => { if (!el) return; robiActing = true; try { el.click(); } finally { robiActing = false; } };
+            const PLAY = {
+                numwar() { // לרוב מניח קלף קצת יותר קטן, כדי שהילד ינצח ברוב הסיבובים
+                    const c = all('#aba-cards .numwar-card:not(.disabled)'), v = +((document.querySelector('#arena-roy-slot .numwar-card') || {}).textContent || 0);
+                    const low = c.filter(e => +e.textContent < v);
+                    tap(low.length && Math.random() < .75 ? low[low.length - 1] : pick(c));
+                },
+                towertalk() { if (!isProcessing) tap(all('#aba-blocks .numwar-card:not(.disabled)')[0]); },
+                cooppuzzle() {
+                    const sel = all('#aba-pieces .coop-puzzle-piece.selected')[0];
+                    tap(sel ? all('.coop-puzzle-slot[data-index="' + sel.dataset.slot + '"]')[0] : pick(all('#aba-pieces .coop-puzzle-piece:not(.disabled)')));
+                },
+                coopmemory() {
+                    const open = all('.coop-mem-card.flipped:not(.matched)'); if (open.length > 1) return;
+                    const free = all('.coop-mem-card:not(.flipped):not(.matched)'), face = e => e.querySelector('.coop-mem-card-front').innerHTML;
+                    const pair = open[0] && free.find(e => face(e) === face(open[0]));
+                    tap(pair && Math.random() < .4 ? pair : pick(free));
+                },
+                tidyup() {
+                    const o = all('.tidy-opt-card').filter(e => e.onclick);
+                    tap(pick(o.length ? o : all('#tidy-items-container .coop-tidy-item[data-cat="aba"]:not(.disabled)')));
+                }
+            };
+            setInterval(() => {
+                const g = currentGameMode, shown = id => { const e = document.getElementById(id); return e && !e.classList.contains('hidden'); };
+                if (document.hidden || !isSolo() || !PLAY[g] || !shown('active-game-container') || shown('level-complete-overlay') || !window.getCurrentTurn || window.getCurrentTurn() !== 'aba') { since = 0; return; }
+                const now = Date.now(), sig = gameRunId + '|' + currentStep + '|' + document.querySelectorAll('#active-game-container .selected, #active-game-container .flipped, #active-game-container .tidy-opt-card').length;
+                if (!since || sig !== was) { since = now; was = sig; }
+                if (now - since < 1500) return;
+                since = now;
+                PLAY[g]();
+            }, 250);
+        })();
+
         let turnVerificationCounter = 0;
         let verificationPending = false;
         let freezeMusicAudio = null;
@@ -1960,21 +2010,8 @@
             let expectedTurn = window.getCurrentTurn ? window.getCurrentTurn() : 'roy';
             const verifyRun = gameRunId; // יצאו מהמשחק? החלון לא נפתח שוב מעל משחק אחר
             
-            let p1Name = currentPlayerName || 'רועי';
-            let p1Avatar = currentPlayerAvatar || 'images/roy_sunglasses.webp';
-            let p1Gender = userGender || 'boy';
-            
-            let p2Name = 'אבא יאיר';
-            let p2Avatar = 'images/aba_sunglasses.webp';
-            
-            if (p1Name === 'אבא יאיר' || p1Name === 'אבא אוהד') {
-                p2Name = p1Name;
-                p2Avatar = p1Avatar;
-                p1Name = 'רועי';
-                p1Avatar = 'images/roy_sunglasses.webp';
-                p1Gender = 'boy';
-            }
-            
+            const p1Name = P1(), p1Avatar = P1PIC(), p2Name = P2(), p2Avatar = P2PIC();
+
             modal.innerHTML = `
                 <h2 style="font-size: clamp(24px, 5vw, 36px); font-weight: 900; color: #1b5e20; margin: 0 0 10px 0;">מי לחץ עכשיו? 🤔</h2>
                 <p style="font-size: clamp(16px, 3.5vw, 20px); font-weight: bold; color: #555; margin: 0 0 30px 0;">${p1Name} או ${p2Name}?</p>
@@ -1983,20 +2020,20 @@
                     <!-- Roy Button -->
                     <div class="verify-avatar-btn roy-style" id="verify-btn-roy">
                         <img class="verify-avatar-img" src="${p1Avatar}" alt="${p1Name}">
-                        <span class="verify-avatar-name">${p1Name} ${p1Gender === 'girl' ? '👧' : '👦'}</span>
+                        <span class="verify-avatar-name">${p1Name}</span>
                     </div>
                     
                     <!-- Aba Button -->
                     <div class="verify-avatar-btn aba-style" id="verify-btn-aba">
                         <img class="verify-avatar-img" src="${p2Avatar}" alt="${p2Name}">
-                        <span class="verify-avatar-name">${p2Name} 👨</span>
+                        <span class="verify-avatar-name">${p2Name}</span>
                     </div>
                 </div>
             `;
             
             overlay.appendChild(modal);
             D.body.appendChild(overlay);
-            playCoopAudio('', `מי לחץ עכשיו? ${p1Name} או ${p2Name}?`);
+            playCoopAudio('', 'מי לחץ עכשיו?');
             
             let closed = false;
             
@@ -2027,11 +2064,9 @@
                         overlay.remove();
                         if (verifyRun !== gameRunId) return;
 
-                        let expectedName = expectedTurn === 'roy' ? 'רועי' : 'אבא יאיר';
-                        let wrongName = expectedTurn === 'roy' ? 'אבא יאיר' : 'רועי';
-                        let ruleText = `עכשיו תור ${expectedName} ולכן ${expectedName} צריך ללחוץ. כאשר יגיע התור של ${wrongName} רק הוא צריך ללחוץ. בואו ננסה שוב.`;
-                        let ruleFile = expectedTurn === 'roy' ? 'coop/coop_rule_roy.mp3' : 'coop/coop_rule_aba.mp3';
-                        playCoopAudio(ruleFile, ruleText);
+                        let expectedName = expectedTurn === 'roy' ? p1Name : p2Name;
+                                                let ruleText = `תור ${expectedName}!`;
+                                                playCoopAudio('', ruleText);
 
                         let fl = get('feedback-layer');
                         if (fl) {
@@ -2055,9 +2090,12 @@
         }
 
         window.checkTurnVerification = function(callback) {
-            const turnGames = ['coopmemory', 'numwar', 'towertalk', 'cooppuzzle', 'tidyup'];
-            if (turnGames.indexOf(currentGameMode) === -1) {
+            if (COOP_GAMES.indexOf(currentGameMode) === -1) {
                 callback();
+                return;
+            }
+            if (isSolo()) { // אין את מי לשאול "מי לחץ": בתור של רובי ההקשות של הילד לא נספרות
+                if (robiActing || window.getCurrentTurn() === 'roy') callback();
                 return;
             }
             if (verificationPending) {
@@ -2178,40 +2216,13 @@
             saveSettings();
             updateSettingsUI();
         }
+        // חזרה לבחירת השחקנים: הבחירה הנוכחית נשארת מסומנת, ו"חזור" לא משנה כלום
         function switchPlayer() {
             playClickSound();
-            currentPlayerName = null;
-            currentPlayerAvatar = null;
-            userGender = null;
-            coopPlayerName = null;
-            coopPlayerGender = null;
-            coopPlayerAvatar = null;
-            roySettings.currentPlayerName = null;
-            roySettings.currentPlayerAvatar = null;
-            roySettings.userGender = null;
-            roySettings.coopPlayerName = null;
-            roySettings.coopPlayerGender = null;
-            roySettings.coopPlayerAvatar = null;
             selectedPlayers = [];
-            saveSettings();
-            
-            // Clear visual selection state
-            document.querySelectorAll('.selected-player-card').forEach(c => {
-                c.classList.remove('selected-player-card');
-                let badge = c.querySelector('.player-badge');
-                if (badge) badge.remove();
-            });
-            
-            let statusText = get('player-select-status');
-            if (statusText) statusText.textContent = 'בחר את השחקן הראשון';
-            let startBtn = get('player-select-start-btn');
-            if (startBtn) {
-                startBtn.disabled = true;
-                startBtn.classList.add('dimmed');
-            }
-            
-            hideAllScreens();
-            show('player-selection-screen');
+            if (currentPlayerName) selectedPlayers.push({ name: currentPlayerName, gender: userGender, avatar: currentPlayerAvatar });
+            if (coopPlayerName) selectedPlayers.push({ name: coopPlayerName, gender: coopPlayerGender, avatar: coopPlayerAvatar });
+            openPlayersBoard();
         }
         function resetProgress() {
             playClickSound();
@@ -2582,10 +2593,11 @@
     </div>
 
     <div id="player-selection-screen" class="screen hidden" style="display:flex; flex-direction:column; align-items:center; padding-bottom: 50px;">
-        <h1 style="margin-top: 4vh; font-size: clamp(24px, 4.5vw, 36px); font-weight: 900; color: #37474f; text-align: center;">בחרו שני שחקנים למשחק! 🎮👥</h1>
+        <button id="player-select-back" class="exit-btn hidden" onclick="backToCategories()">➜ חזור</button>
+        <h1 style="margin-top: 4vh; font-size: clamp(24px, 4.5vw, 36px); font-weight: 900; color: #37474f; text-align: center;">מי משחק?</h1>
         
         <div id="player-select-status" style="font-size: clamp(18px, 3.5vw, 24px); font-weight: bold; color: #4caf50; background: rgba(76, 175, 80, 0.1); padding: 8px 24px; border-radius: 20px; margin-top: 15px; text-align: center; border: 2px dashed #4caf50;">
-            בחר את השחקן הראשון
+            בחרו שחקן אחד או שניים
         </div>
 
         <div class="grid-container" style="gap: clamp(12px, 2.5vw, 20px); margin-top: 3vh; max-width: 1000px; justify-content: center; display: flex; flex-wrap: wrap;">
@@ -3194,6 +3206,11 @@
         @media (min-width: 701px) { #u2-top { max-width: none; padding: 8px 40px 0 160px; min-height: 72px; } }
         #u2-top #hub-header { margin: 0 !important; flex: 1; text-align: right; font-size: clamp(24px, 4.6vmin, 42px); color: var(--u2-ink); text-shadow: 0 2px 0 #fff, 0 0 14px #fff; }
         .u2-round, #u2-top #parent-settings-btn { width: 60px !important; height: 60px !important; border-radius: 20px !important; border: 4px solid #fff !important; background: #fff !important; padding: 0; overflow: hidden; box-shadow: 0 5px 14px rgba(27,58,107,.25) !important; cursor: pointer; flex-shrink: 0; position: relative; }
+        #u2-who { height: 60px; border: 4px solid #fff; border-radius: 30px; background: #fff; padding: 0; display: flex; align-items: center; box-shadow: 0 5px 14px rgba(27,58,107,.25); cursor: pointer; flex-shrink: 0; position: relative; }
+        #u2-who .f { display: flex; direction: ltr; height: 100%; } #u2-who img { height: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 20%; } #u2-who img + img { margin-left: -14px; box-shadow: 0 0 0 3px #fff; }
+        #u2-who svg { position: absolute; bottom: -8px; left: -8px; width: 28px; height: 28px; padding: 4px; box-sizing: border-box; border-radius: 50%; background: #2e9e44; border: 2px solid #fff; }
+        body:has(#player-selection-screen:not(.hidden)) #floating-audio-skip-btn, body:has(#category-screen:not(.hidden)) #floating-audio-skip-btn { display: none !important; }
+        #player-select-start-btn { position: sticky; bottom: 14px; z-index: 30; }
         .u2-round img { width: 100%; height: 100%; object-fit: cover; display: block; }
         #u2-top #parent-settings-btn { border-radius: 50% !important; width: 48px !important; height: 48px !important; opacity: .8; }
         #u2-top #parent-settings-btn span { font-size: 22px !important; }
@@ -3277,7 +3294,7 @@
 
         @media (max-width: 700px) {
             #u2-top { padding: 58px 10px 0; gap: 7px; }
-            .u2-round, #u2-stars { height: 52px !important; } .u2-round { width: 52px !important; }
+            .u2-round, #u2-stars, #u2-who { height: 52px !important; } .u2-round { width: 52px !important; }
             #u2-stars { font-size: 20px; padding-left: 4px; } #u2-stars img { width: 38px; height: 38px; }
             #u2-top { justify-content: center; } #u2-top #hub-header { display: none; }
             #unified-diff-screen .top-bar { padding-top: 56px; }
@@ -3342,7 +3359,7 @@
     </div>
     <div id="feedback-layer" class="hidden feedback-icon"></div>
     <!-- Caching version helper badge -->
-    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v223</div>
+    <div style="position:fixed; bottom:5px; left:5px; font-size:10px; color:#fff; opacity:0.4; z-index:9999; font-family:monospace; pointer-events:none;">v224</div>
     
     <!-- Floating Audio Skip Button -->
     <button id="floating-audio-skip-btn" class="hidden" onclick="skipCurrentAudio()" style="position:fixed; bottom:20px; right:20px; z-index:10000; background:#ffa726; color:white; border:3px solid white; border-radius:50px; padding:12px 24px; font-weight:bold; font-size:18px; box-shadow:0 6px 20px rgba(0,0,0,0.3); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:'Rubik',sans-serif; transition:0.2s; outline:none;">
@@ -3825,87 +3842,64 @@
         function openPlayerSelectionScreen() {
             playClickSound();
             initAudio();
-            if (currentPlayerName && coopPlayerName) {
+            if (currentPlayerName) {
                 hideAllScreens();
                 setAppBackground('hub');
                 show('category-screen');
                 updateWalletDisplay();
             } else {
                 selectedPlayers = [];
-                hideAllScreens();
-                show('player-selection-screen');
+                openPlayersBoard();
             }
+        }
+        function openPlayersBoard() {
+            hideAllScreens();
+            renderSelectedPlayers();
+            get('player-select-back').classList.toggle('hidden', !currentPlayerName);
+            show('player-selection-screen');
+            window.scrollTo(0, 0);
+            speakLetter('מי משחק? בחרו שחקן אחד או שניים.', 'he');
         }
         
         function selectPlayerCard(name, gender, avatar, cardEl) {
             playClickSound();
             
-            let idx = selectedPlayers.findIndex(p => p.name === name);
-            if (idx > -1) {
-                // Deselect
-                selectedPlayers.splice(idx, 1);
-                cardEl.classList.remove('selected-player-card');
-                let badge = cardEl.querySelector('.player-badge');
-                if (badge) badge.remove();
-            } else {
-                // Max 2 players
-                if (selectedPlayers.length >= 2) {
-                    let first = selectedPlayers.shift();
-                    let firstCard = document.querySelector(`[data-player-name="${first.name}"]`);
-                    if (firstCard) {
-                        firstCard.classList.remove('selected-player-card');
-                        let badge = firstCard.querySelector('.player-badge');
-                        if (badge) badge.remove();
-                    }
-                }
-                
-                selectedPlayers.push({name: name, gender: gender, avatar: avatar});
-                cardEl.classList.add('selected-player-card');
+            const idx = selectedPlayers.findIndex(p => p.name === name);
+            if (idx > -1) selectedPlayers.splice(idx, 1);
+            else {
+                if (selectedPlayers.length >= 2) selectedPlayers.shift();
+                selectedPlayers.push({ name: name, gender: gender, avatar: avatar });
             }
-            
-            // Re-render badges
-            selectedPlayers.forEach((p, index) => {
-                let card = document.querySelector(`[data-player-name="${p.name}"]`);
-                if (card) {
-                    let badge = card.querySelector('.player-badge');
-                    if (!badge) {
-                        badge = D.createElement('div');
-                        badge.className = 'player-badge';
-                        card.appendChild(badge);
-                    }
-                    badge.textContent = (index + 1).toString();
-                }
+            renderSelectedPlayers();
+        }
+
+        function renderSelectedPlayers() {
+            document.querySelectorAll('#player-selection-screen [data-player-name]').forEach(card => {
+                const i = selectedPlayers.findIndex(p => p.name === card.dataset.playerName);
+                let badge = card.querySelector('.player-badge');
+                card.classList.toggle('selected-player-card', i > -1);
+                if (i < 0) { if (badge) badge.remove(); return; }
+                if (!badge) { badge = D.createElement('div'); badge.className = 'player-badge'; card.appendChild(badge); }
+                badge.textContent = i + 1;
             });
-            
-            let statusText = get('player-select-status');
-            let startBtn = get('player-select-start-btn');
-            
-            if (selectedPlayers.length === 0) {
-                statusText.textContent = 'בחר את השחקן הראשון';
-                startBtn.disabled = true;
-                startBtn.classList.add('dimmed');
-            } else if (selectedPlayers.length === 1) {
-                statusText.textContent = `נבחר: ${selectedPlayers[0].name}. בחר את השחקן השני`;
-                startBtn.disabled = true;
-                startBtn.classList.add('dimmed');
-            } else {
-                statusText.textContent = `מוכנים למשחק! ${selectedPlayers[0].name} ו-${selectedPlayers[1].name}`;
-                startBtn.disabled = false;
-                startBtn.classList.remove('dimmed');
-            }
+            const [a, b] = selectedPlayers, btn = get('player-select-start-btn');
+            get('player-select-status').textContent = !a ? 'בחרו שחקן אחד או שניים' : b ? `${a.name} ו${b.name} משחקים ביחד` : `${a.name} לבד. אפשר להוסיף עוד אחד`;
+            btn.disabled = !a;
+            btn.classList.toggle('dimmed', !a);
         }
         
         function startWithSelectedPlayers() {
-            if (selectedPlayers.length < 2) return;
+            if (!selectedPlayers.length) return;
             playClickSound();
             
             currentPlayerName = selectedPlayers[0].name;
             userGender = selectedPlayers[0].gender;
             currentPlayerAvatar = selectedPlayers[0].avatar;
             
-            coopPlayerName = selectedPlayers[1].name;
-            coopPlayerGender = selectedPlayers[1].gender;
-            coopPlayerAvatar = selectedPlayers[1].avatar;
+            const second = selectedPlayers[1] || { name: null, gender: null, avatar: null };
+            coopPlayerName = second.name;
+            coopPlayerGender = second.gender;
+            coopPlayerAvatar = second.avatar;
             
             saveSettings();
             
@@ -3914,8 +3908,9 @@
             show('category-screen');
             updateWalletDisplay();
             
-            let greeting = `שלום ${currentPlayerName} ו${coopPlayerName}! בואו נשחק ביחד.`;
-            speakLetter(greeting, 'he');
+            window.scrollTo(0, 0);
+            const other = coopPlayerName;
+            speakLetter(`שלום ${currentPlayerName}!`, 'he', other ? () => { if (coopPlayerName === other && !get('category-screen').classList.contains('hidden')) speakLetter(`שלום ${other}!`, 'he'); } : undefined);
         }
         function openGenderScreen() {
             playClickSound(); initAudio(); hideAllScreens();
@@ -10837,7 +10832,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             let abaHand = [];
             let royPlayed = [false, false, false, false, false];
             let abaPlayed = [false, false, false, false, false];
-            let currentTurn = 'roy'; // Roy starts
+            let currentTurn = 'roy'; window.getCurrentTurn = () => currentTurn;
             let lastRoyPlayedIdx = -1;
 
             function getRandomNumber(lvl) {
@@ -10876,11 +10871,11 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     // First child renders on the right (Aba), second child renders on the left (Roy) in RTL
                     sb.innerHTML = `
                         <div class="numwar-score-item aba">
-                            <span>אבא יאיר:</span>
+                            <span>${P2()}:</span>
                             <span class="numwar-score-val" id="score-aba">${abaScore}</span>
                         </div>
                         <div class="numwar-score-item roy">
-                            <span>רועי:</span>
+                            <span>${P1()}:</span>
                             <span class="numwar-score-val" id="score-roy">${royScore}</span>
                         </div>
                     `;
@@ -10894,8 +10889,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     <div class="numwar-layout">
                         <!-- Aba Side (Renders on Right in RTL) -->
                         <div class="numwar-side">
-                            <img class="numwar-avatar" src="${coopPlayerAvatar || 'images/aba_sunglasses.webp'}" alt="${coopPlayerName || 'אבא יאיר'}">
-                            <div class="numwar-name">${coopPlayerName || 'אבא יאיר'}</div>
+                            <img class="numwar-avatar" src="${P2PIC()}" alt="${P2()}">
+                            <div class="numwar-name">${P2()}</div>
                             <div class="numwar-cards-container" id="aba-cards"></div>
                         </div>
 
@@ -10906,17 +10901,17 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                                     <div class="numwar-pendulum-weight">⚖️</div>
                                 </div>
                             </div>
-                            <div class="numwar-arena-title" id="arena-status">תור ${currentPlayerName || 'רועי'} לשחק! 🌟</div>
+                            <div class="numwar-arena-title" id="arena-status">תור ${P1()} לשחק! 🌟</div>
                             <div class="numwar-battle-zone">
-                                <div class="numwar-arena-card-slot" data-label="${coopPlayerName || 'אבא'}" id="arena-aba-slot"></div>
-                                <div class="numwar-arena-card-slot" data-label="${currentPlayerName || 'רועי'}" id="arena-roy-slot"></div>
+                                <div class="numwar-arena-card-slot" data-label="${P2()}" id="arena-aba-slot"></div>
+                                <div class="numwar-arena-card-slot" data-label="${P1()}" id="arena-roy-slot"></div>
                             </div>
                         </div>
 
                         <!-- Roy Side (Renders on Left in RTL) -->
                         <div class="numwar-side">
-                            <img class="numwar-avatar" src="${currentPlayerAvatar || 'images/roy_sunglasses.webp'}" alt="${currentPlayerName || 'רועי'}">
-                            <div class="numwar-name">${currentPlayerName || 'רועי'}</div>
+                            <img class="numwar-avatar" src="${P1PIC()}" alt="${P1()}">
+                            <div class="numwar-name">${P1()}</div>
                             <div class="numwar-cards-container" id="roy-cards"></div>
                         </div>
                     </div>
@@ -10988,7 +10983,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 // Swing pendulum to Aba
                 var pend = get('numwar-pendulum');
                 if (pend) pend.className = 'numwar-pendulum-arm to-aba';
-                get('arena-status').textContent = 'תור אבא יאיר לבחור קלף! ⏳';
+                get('arena-status').textContent = `תור ${P2()} לבחור קלף! ⏳`;
                 
                 playClickSound();
                 
@@ -11028,12 +11023,12 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 if (royVal > abaVal) {
                     royScore++;
                     if (royCardEl) royCardEl.classList.add('winner-glow');
-                    get('arena-status').textContent = 'רועי מנצח בסיבוב!';
+                    get('arena-status').textContent = `${P1()} +1 ⭐`;
                     playSuccessSound();
                 } else if (abaVal > royVal) {
                     abaScore++;
                     if (abaCardEl) abaCardEl.classList.add('winner-glow');
-                    get('arena-status').textContent = 'אבא יאיר מנצח בסיבוב!';
+                    get('arena-status').textContent = `${P2()} +1 ⭐`;
                     playErrorSound();
                 } else {
                     if (royCardEl) royCardEl.classList.add('winner-glow');
@@ -11055,26 +11050,21 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     
                     if (currentStep >= 5) {
                         // End of match
-                        var finalMsg = '';
+                        var finalMsg = '', finalFile = '';
                         if (royScore > abaScore) {
-                            finalMsg = 'כל הכבוד! ניצחת את אבא!';
+                            finalMsg = `כל הכבוד ${P1()}!`; finalFile = 'coop/numwar_roy_win.mp3';
                             get('arena-status').textContent = finalMsg;
                             try { if(typeof confetti === 'function' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) confetti({particleCount: 150, origin:{y:0.6}, zIndex:1000}); } catch(e){}
                             showKisses();
                         } else if (abaScore > royScore) {
-                            finalMsg = 'אבא ניצח הפעם! כל הכבוד על המשחק!';
+                            finalMsg = `כל הכבוד ${P2()}!`; finalFile = 'coop/numwar_aba_win.mp3';
                             get('arena-status').textContent = finalMsg;
                         } else {
                             finalMsg = 'תיקו! כל הכבוד על המשחק!';
                             get('arena-status').textContent = finalMsg;
                         }
                         
-                        let fileMap = {
-                            'כל הכבוד! ניצחת את אבא!': 'coop/numwar_roy_win.mp3',
-                            'אבא ניצח הפעם! כל הכבוד על המשחק!': 'coop/numwar_aba_win.mp3',
-                            'תיקו! כל הכבוד על המשחק!': 'coop/numwar_tie.mp3'
-                        };
-                        playCoopAudio(fileMap[finalMsg] || 'coop/numwar_roy_win.mp3', finalMsg);
+                        if (finalFile) playNameAudio(finalFile, finalMsg); else playCoopAudio('coop/numwar_tie.mp3', finalMsg);
 
                         setTimeout(() => {
                             isProcessing = false;
@@ -11087,7 +11077,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         currentTurn = 'roy'; registerTurnSwitch();
                         var pend = get('numwar-pendulum');
                         if (pend) pend.className = 'numwar-pendulum-arm to-roy';
-                        get('arena-status').textContent = 'תור רועי לשחק! 🌟';
+                        get('arena-status').textContent = `תור ${P1()} לשחק! 🌟`;
                         isProcessing = false;
                         renderHands();
                     }
@@ -11244,14 +11234,14 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 if (sb) {
                     sb.innerHTML = `
                         <div class="numwar-score-item aba" style="background:#e8f5e9; border-radius:15px; padding:6px 12px;">
-                             <span>אבא יאיר:</span>
+                             <span>${P2()}:</span>
                              <span class="numwar-score-val" id="score-aba" style="color:#2e7d32; font-weight:bold;">${abaScore}</span>
                         </div>
                         <div class="numwar-score-val" style="background:#fff3cd; color:#856404; font-weight:900; border-radius:15px; padding:6px 16px;">
                             גובה מגדל: ${stackedBlocks.length}/5
                         </div>
                         <div class="numwar-score-item roy" style="background:#e3f2fd; border-radius:15px; padding:6px 12px;">
-                             <span>רועי:</span>
+                             <span>${P1()}:</span>
                              <span class="numwar-score-val" id="score-roy" style="color:#1565c0; font-weight:bold;">${royScore}</span>
                         </div>
                     `;
@@ -11332,10 +11322,10 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         
                         <!-- Aba Side (Mom/Dad) - Right in RTL -->
                         <div class="numwar-side numwar-side-container ${currentTurn === 'aba' ? 'active-turn' : 'inactive-turn'}" id="aba-side-box">
-                            <img class="numwar-avatar" src="${coopPlayerAvatar || 'images/aba_sunglasses.webp'}" alt="${coopPlayerName || 'אבא יאיר'}" style="border: 4px solid #4caf50;">
-                            <div class="numwar-name" style="color:#2e7d32;">${coopPlayerName || 'אבא יאיר'} 👨</div>
+                            <img class="numwar-avatar" src="${P2PIC()}" alt="${P2()}" style="border: 4px solid #4caf50;">
+                            <div class="numwar-name" style="color:#2e7d32;">${P2()}</div>
                             <div style="font-size:12px; color:#555; margin-bottom:8px; font-weight:bold;">
-                                ${currentTurn === 'aba' ? '🌟 התור שלך לשים! 🌟' : `רגע, מחכים ל${currentPlayerName || 'רועי'}...`}
+                                ${currentTurn === 'aba' ? '🌟 התור שלך לשים! 🌟' : `רגע, מחכים ל${P1()}...`}
                             </div>
                             <div class="numwar-cards-container" id="aba-blocks"></div>
                         </div>
@@ -11343,7 +11333,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         <!-- Arena (Center Tower Platform) -->
                         <div class="numwar-arena" style="position:relative;">
                             <div class="numwar-arena-title" id="arena-status" style="font-size:clamp(16px, 3.5vw, 21px); font-weight:900; background:#e8f5e9; border:2px solid #81c784; border-radius:15px; padding:6px 12px; margin-bottom:15px; direction:rtl;">
-                                תור רועי לשים קובייה! ⏳
+                                תור ${P1()} לשים קובייה! ⏳
                             </div>
                             
                             <div class="numwar-tower-container" id="tower-container" style="position:relative; width:100%; height:280px; background:rgba(255,255,255,0.4); border-radius:20px; border:2px dashed #b0bec5; overflow:hidden;">
@@ -11353,10 +11343,10 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
 
                         <!-- Roy Side - Left in RTL -->
                         <div class="numwar-side numwar-side-container ${currentTurn === 'roy' ? 'active-turn' : 'inactive-turn'}" id="roy-side-box">
-                            <img class="numwar-avatar" src="${currentPlayerAvatar || 'images/roy_sunglasses.webp'}" alt="${currentPlayerName || 'רועי'}" style="border: 4px solid #2196f3;">
-                            <div class="numwar-name" style="color:#1565c0;">${currentPlayerName || 'רועי'} ${userGender === 'girl' ? '👧' : '👦'}</div>
+                            <img class="numwar-avatar" src="${P1PIC()}" alt="${P1()}" style="border: 4px solid #2196f3;">
+                            <div class="numwar-name" style="color:#1565c0;">${P1()}</div>
                             <div style="font-size:12px; color:#555; margin-bottom:8px; font-weight:bold;">
-                                ${currentTurn === 'roy' ? '🌟 התור שלך לשים! 🌟' : `רגע, מחכים ל${coopPlayerName || 'אבא יאיר'}...`}
+                                ${currentTurn === 'roy' ? '🌟 התור שלך לשים! 🌟' : `רגע, מחכים ל${P2()}...`}
                             </div>
                             <div class="numwar-cards-container" id="roy-blocks"></div>
                         </div>
@@ -11397,8 +11387,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                             card.onclick = function() {
                                 if (currentTurn !== 'roy') {
                                     playErrorSound();
-                                    showTurnWarning('roy', 'רגע, עכשיו תור אבא 😊');
-                                    playCoopAudio('coop/towertalk_err_aba.mp3', 'רגע, עכשיו תור אבא');
+                                    showTurnWarning('roy', `רגע, עכשיו תור ${P2()} 😊`);
+                                    playNameAudio('coop/towertalk_err_aba.mp3', `תור ${P2()}!`);
                                     return;
                                 }
                                 if (isProcessing) return;
@@ -11438,8 +11428,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                             card.onclick = function() {
                                 if (currentTurn !== 'aba') {
                                     playErrorSound();
-                                    showTurnWarning('aba', `רגע, עכשיו תור ${currentPlayerName || 'רועי'} 😊`);
-                                    playCoopAudio('coop/towertalk_err_roy.mp3', 'רגע, עכשיו תור רועי');
+                                    showTurnWarning('aba', `רגע, עכשיו תור ${P1()} 😊`);
+                                    playNameAudio('coop/towertalk_err_roy.mp3', `תור ${P1()}!`);
                                     return;
                                 }
                                 if (isProcessing) return;
@@ -11529,7 +11519,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     } else {
                         // Switch turn
                         currentTurn = player === 'roy' ? 'aba' : 'roy'; registerTurnSwitch();
-                        let nameStr = currentTurn === 'roy' ? (currentPlayerName || 'רועי') : (coopPlayerName || 'אבא יאיר');
+                        let nameStr = currentTurn === 'roy' ? P1() : P2();
                         get('arena-status').textContent = `תור ${nameStr} לשים קובייה! ⏳`;
                         
                         // Update active state visual
@@ -11545,13 +11535,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                             }
                         }
 
-                        if (nameStr === 'רועי' && currentTurn === 'roy') {
-                            playCoopAudio('coop/towertalk_turn_roy.mp3', `תור רועי`);
-                        } else if (nameStr === 'אבא יאיר' && currentTurn === 'aba') {
-                            playCoopAudio('coop/towertalk_turn_aba.mp3', `תור אבא יאיר`);
-                        } else {
-                            playCoopAudio('', `תור ${nameStr}`);
-                        }
+                        playNameAudio('coop/towertalk_turn_' + currentTurn + '.mp3', `תור ${nameStr}!`);
                         
                         isProcessing = false;
                         renderHands();
@@ -11609,7 +11593,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
 
                         if (statusEl) {
-                            statusEl.textContent = 'בונים מחדש! תור רועי להתחיל... 🧱';
+                            statusEl.textContent = `בונים מחדש! תור ${P1()} להתחיל... 🧱`;
                             statusEl.style.color = '';
                         }
 
@@ -11620,7 +11604,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                             roySide.className = 'numwar-side numwar-side-container active-turn';
                         }
 
-                        playCoopAudio('coop/towertalk_turn_roy.mp3', 'תור רועי לשים קובייה');
+                        playNameAudio('coop/towertalk_turn_roy.mp3', `תור ${P1()}!`);
 
                         isProcessing = false;
                         renderHands();
@@ -11683,7 +11667,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 abaBlocks = [list[1], list[3]];
                 
                 drawLayout();
-                playCoopAudio('coop/towertalk_turn_roy.mp3', 'תור רועי לשים קובייה');
+                playNameAudio('coop/towertalk_turn_roy.mp3', `תור ${P1()}!`);
             };
         }
 
@@ -11711,7 +11695,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             
             let royScore = 0;
             let abaScore = 0;
-            let currentTurn = 'roy'; // Roy starts
+            let currentTurn = 'roy'; window.getCurrentTurn = () => currentTurn;
             let selectedPieceIndex = null;
             let placedPieces = [false, false, false, false];
             let selectedPuzzleImage = '';
@@ -11733,12 +11717,12 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 if (sb) {
                     sb.innerHTML = `
                         <div class="numwar-score-item aba">
-                            <span>אבא יאיר:</span>
+                            <span>${P2()}:</span>
                             <span class="numwar-score-val" id="score-aba">${abaScore}</span>
                         </div>
                         <div class="numwar-score-val" style="background:#e3f2fd;color:#0d47a1;font-weight:900;">הושלם: ${currentStep}/4</div>
                         <div class="numwar-score-item roy">
-                            <span>רועי:</span>
+                            <span>${P1()}:</span>
                             <span class="numwar-score-val" id="score-roy">${royScore}</span>
                         </div>
                     `;
@@ -11752,8 +11736,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     <div class="numwar-layout">
                         <!-- Aba Side (Renders on Right in RTL) -->
                         <div class="numwar-side">
-                            <img class="numwar-avatar" src="${coopPlayerAvatar || 'images/aba_sunglasses.webp'}" alt="${coopPlayerName || 'אבא יאיר'}">
-                            <div class="numwar-name">${coopPlayerName || 'אבא יאיר'}</div>
+                            <img class="numwar-avatar" src="${P2PIC()}" alt="${P2()}">
+                            <div class="numwar-name">${P2()}</div>
                             <div class="numwar-cards-container" id="aba-pieces"></div>
                         </div>
 
@@ -11764,7 +11748,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                                     <div class="numwar-pendulum-weight">⚖️</div>
                                 </div>
                             </div>
-                            <div class="numwar-arena-title" id="arena-status">${currentPlayerName || 'רועי'}, בחר חלק פאזל ולחץ על המקום הנכון! 🧩</div>
+                            <div class="numwar-arena-title" id="arena-status">${P1()}, בחר חלק פאזל ולחץ על המקום הנכון! 🧩</div>
                             
                             <div class="coop-puzzle-grid" id="puzzle-grid" style="direction: ltr;">
                                 <div class="coop-puzzle-slot" data-index="0" style="background-image:linear-gradient(rgba(255,255,255,0.4),rgba(255,255,255,0.4)), url('${selectedPuzzleImage}'); background-size:200% 200%; background-position:${puzzlePieces[0].bgPos};">1</div>
@@ -11776,8 +11760,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
 
                         <!-- Roy Side (Renders on Left in RTL) -->
                         <div class="numwar-side">
-                            <img class="numwar-avatar" src="${currentPlayerAvatar || 'images/roy_sunglasses.webp'}" alt="${currentPlayerName || 'רועי'}">
-                            <div class="numwar-name">${currentPlayerName || 'רועי'}</div>
+                            <img class="numwar-avatar" src="${P1PIC()}" alt="${P1()}">
+                            <div class="numwar-name">${P1()}</div>
                             <div class="numwar-cards-container" id="roy-pieces"></div>
                         </div>
                     </div>
@@ -11832,7 +11816,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     [1, 2].forEach(idx => {
                         var piece = puzzlePieces[idx];
                         var el = D.createElement('div');
-                        el.className = 'coop-puzzle-piece aba-piece';
+                        el.className = 'coop-puzzle-piece aba-piece'; el.dataset.slot = idx;
                         el.style.backgroundImage = "url('" + selectedPuzzleImage + "')";
                         el.style.backgroundSize = "200% 200%";
                         el.style.backgroundPosition = piece.bgPos;
@@ -11897,9 +11881,9 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     selectedPieceIndex = null;
                     updateScoreboard();
 
-                    let textMsg = currentTurn === 'roy' ? 'כל הכבוד רועי!' : 'כל הכבוד אבא!';
+                    let textMsg = `כל הכבוד ${currentTurn === 'roy' ? P1() : P2()}!`;
                     let filename = currentTurn === 'roy' ? 'coop/coop_roy_win.mp3' : 'coop/coop_aba_win.mp3';
-                    playCoopAudio(filename, textMsg);
+                    playNameAudio(filename, textMsg);
 
                     setTimeout(() => {
                         currentStep++;
@@ -11926,7 +11910,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                             var pend = get('numwar-pendulum');
                             if (pend) pend.className = 'numwar-pendulum-arm to-' + currentTurn;
 
-                            let nameStr = currentTurn === 'roy' ? 'רועי' : 'אבא יאיר';
+                            let nameStr = currentTurn === 'roy' ? P1() : P2();
                             get('arena-status').textContent = `תור ${nameStr} לבחור חלק פאזל! ⏳`;
 
                             isProcessing = false;
@@ -11983,7 +11967,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             window.startPuzzleBuild = function(type) {
                 selectedPuzzleImage = getPuzzleSvg(type);
                 drawLayout();
-                playCoopAudio('coop/coop_turn_roy.mp3', 'רועי, בחר חלק פאזל ולחץ על המקום הנכון');
+                playNameAudio('coop/coop_turn_roy.mp3', `תור ${P1()}!`);
             };
         }
 
@@ -11999,7 +11983,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             
             let royScore = 0;
             let abaScore = 0;
-            let currentTurn = 'roy'; // Roy starts
+            let currentTurn = 'roy'; window.getCurrentTurn = () => currentTurn;
             let firstCardIndex = null;
             let secondCardIndex = null;
             let isProcessing = false;
@@ -12083,12 +12067,12 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 if (sb) {
                     sb.innerHTML = `
                         <div class="numwar-score-item aba">
-                            <span>אבא יאיר:</span>
+                            <span>${P2()}:</span>
                             <span class="numwar-score-val" id="score-aba">${abaScore}</span>
                         </div>
                         <div class="numwar-score-val" style="background:#e3f2fd;color:#0d47a1;font-weight:900;">זוגות: ${matchedPairs}/${totalPairs}</div>
                         <div class="numwar-score-item roy">
-                            <span>רועי:</span>
+                            <span>${P1()}:</span>
                             <span class="numwar-score-val" id="score-roy">${royScore}</span>
                         </div>
                     `;
@@ -12168,11 +12152,11 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     secondCardIndex = null;
                     
                     let turnFile = currentTurn === 'roy' ? 'coop/coop_turn_roy.mp3' : 'coop/coop_turn_aba.mp3';
-                    let nextPlayerName = currentTurn === 'roy' ? 'רועי' : 'אבא יאיר';
+                    let nextPlayerName = currentTurn === 'roy' ? P1() : P2();
                     
-                    get('coop-memory-status').textContent = `תור ${currentTurn === 'roy' ? 'רועי' : 'אבא יאיר'}! ⏳`;
+                    get('coop-memory-status').textContent = `תור ${currentTurn === 'roy' ? P1() : P2()}! ⏳`;
                     
-                    playCoopAudio(turnFile, `תור ${nextPlayerName}!`);
+                    playNameAudio(turnFile, `תור ${nextPlayerName}!`);
                     updateTurnVisuals();
                     isProcessing = false;
                 }
@@ -12259,9 +12243,9 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     <div class="numwar-layout">
                         <!-- Aba Side (Right) -->
                         <div class="numwar-side" id="aba-side-wrap" style="transition: all 0.3s; border-radius:20px; padding:15px; flex: 1;">
-                            <img class="numwar-avatar" src="${coopPlayerAvatar || 'images/aba_sunglasses.webp'}" alt="${coopPlayerName || 'אבא יאיר'}">
-                            <div class="numwar-name">${coopPlayerName || 'אבא יאיר'}</div>
-                            <div style="font-size:13px; font-weight:bold; color:#5d4037; margin-top:15px; direction:rtl;">הזוגות של ${coopPlayerName || 'אבא'}:</div>
+                            <img class="numwar-avatar" src="${P2PIC()}" alt="${P2()}">
+                            <div class="numwar-name">${P2()}</div>
+                            <div style="font-size:13px; font-weight:bold; color:#5d4037; margin-top:15px; direction:rtl;">הזוגות של ${P2()}:</div>
                             <div id="aba-matched-pairs" style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:8px; font-size:24px; min-height:40px; background:rgba(255,255,255,0.5); padding:8px; border-radius:12px; border:2px dashed #90caf9;"></div>
                         </div>
 
@@ -12272,16 +12256,16 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                                     <div class="numwar-pendulum-weight">🧠</div>
                                 </div>
                             </div>
-                            <div class="numwar-arena-title" id="coop-memory-status" style="font-size:clamp(16px, 3.5vw, 22px);">${currentPlayerName || 'רועי'}, בחר כרטיסייה ראשונה! 🧠</div>
+                            <div class="numwar-arena-title" id="coop-memory-status" style="font-size:clamp(16px, 3.5vw, 22px);">${P1()}, בחר כרטיסייה ראשונה! 🧠</div>
                             
                             <div class="coop-memory-grid" id="coop-memory-grid"></div>
                         </div>
 
                         <!-- Roy Side (Left) -->
                         <div class="numwar-side" id="roy-side-wrap" style="transition: all 0.3s; border-radius:20px; padding:15px; flex: 1;">
-                            <img class="numwar-avatar" src="${currentPlayerAvatar || 'images/roy_sunglasses.webp'}" alt="${currentPlayerName || 'רועי'}">
-                            <div class="numwar-name">${currentPlayerName || 'רועי'}</div>
-                            <div style="font-size:13px; font-weight:bold; color:#5d4037; margin-top:15px; direction:rtl;">הזוגות של ${currentPlayerName || 'רועי'}:</div>
+                            <img class="numwar-avatar" src="${P1PIC()}" alt="${P1()}">
+                            <div class="numwar-name">${P1()}</div>
+                            <div style="font-size:13px; font-weight:bold; color:#5d4037; margin-top:15px; direction:rtl;">הזוגות של ${P1()}:</div>
                             <div id="roy-matched-pairs" style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:8px; font-size:24px; min-height:40px; background:rgba(255,255,255,0.5); padding:8px; border-radius:12px; border:2px dashed #a5d6a7;"></div>
                         </div>
                     </div>
@@ -12322,7 +12306,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 updateTurnVisuals();
                 renderCollectedPairs();
                 
-                playCoopAudio('coop/coop_turn_roy.mp3', 'רועי, בחר כרטיסייה ראשונה!');
+                playNameAudio('coop/coop_turn_roy.mp3', `תור ${P1()}!`);
             }
             
             function onCardClicked(idx, cardEl) {
@@ -12371,9 +12355,9 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }
                     } catch(e){}
                     
-                    let playerName = currentTurn === 'roy' ? 'רועי' : 'אבא יאיר';
-                    let praiseText = `כל הכבוד ${playerName}, מצאת את כוכב המזל ומגיע לך תור נוסף!`;
-                    get('coop-memory-status').textContent = `כוכב המזל! תור נוסף ל${currentTurn === 'roy' ? 'רועי' : 'אבא'}! ⭐🎉`;
+                    let playerName = currentTurn === 'roy' ? P1() : P2();
+                    let praiseText = `כל הכבוד ${playerName}!`;
+                    get('coop-memory-status').textContent = `כוכב המזל! תור נוסף ל${currentTurn === 'roy' ? P1() : P2()}! ⭐🎉`;
                     
                     speakLetter(praiseText, 'he');
                     
@@ -12417,7 +12401,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 
                 if (firstCardIndex === null) {
                     firstCardIndex = idx;
-                    let nameStr = currentTurn === 'roy' ? 'רועי' : 'אבא';
+                    let nameStr = currentTurn === 'roy' ? P1() : P2();
                     get('coop-memory-status').textContent = `${nameStr}, מצא את הזוג של ${card.emoji}! 🔍`;
                 } else {
                     secondCardIndex = idx;
@@ -12451,12 +12435,12 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                             }
                         } catch(e){}
                         
-                        let playerName = currentTurn === 'roy' ? 'רועי' : 'אבא יאיר';
-                        let praiseText = `כל הכבוד ${playerName}, מצאת זוג תואם ולכן מגיע לך תור נוסף!`;
-                        get('coop-memory-status').textContent = `זוג תואם! תור נוסף ל${currentTurn === 'roy' ? 'רועי' : 'אבא'}! 🎉`;
+                        let playerName = currentTurn === 'roy' ? P1() : P2();
+                        let praiseText = `כל הכבוד ${playerName}!`;
+                        get('coop-memory-status').textContent = `זוג תואם! תור נוסף ל${currentTurn === 'roy' ? P1() : P2()}! 🎉`;
                         
                         let praiseFile = currentTurn === 'roy' ? 'coop/coop_memory_praise_roy.mp3' : 'coop/coop_memory_praise_aba.mp3';
-                        playCoopAudio(praiseFile, praiseText);
+                        playNameAudio(praiseFile, praiseText);
                         
                         setTimeout(() => {
                             currentStep++;
@@ -12485,11 +12469,10 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                         }, 2500);
                         
                     } else {
-                        let nameStr = currentTurn === 'roy' ? 'רועי' : 'אבא';
+                        let nameStr = currentTurn === 'roy' ? P1() : P2();
                         let mismatchMsg = `לא זהה, ${nameStr}! מתהפך חזרה...`;
                         get('coop-memory-status').textContent = mismatchMsg + ' ⏳';
                         playErrorSound();
-                        speakLetter(mismatchMsg, 'he');
 
                         failTimeout = setTimeout(() => {
                             failTimeout = null;
@@ -12504,11 +12487,11 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                             secondCardIndex = null;
                             
                             let turnFile = currentTurn === 'roy' ? 'coop/coop_turn_roy.mp3' : 'coop/coop_turn_aba.mp3';
-                            let nextPlayerName = currentTurn === 'roy' ? 'רועי' : 'אבא יאיר';
+                            let nextPlayerName = currentTurn === 'roy' ? P1() : P2();
                             
-                            get('coop-memory-status').textContent = `תור ${currentTurn === 'roy' ? 'רועי' : 'אבא יאיר'}! ⏳`;
+                            get('coop-memory-status').textContent = `תור ${currentTurn === 'roy' ? P1() : P2()}! ⏳`;
                             
-                            playCoopAudio(turnFile, `תור ${nextPlayerName}!`);
+                            playNameAudio(turnFile, `תור ${nextPlayerName}!`);
                             updateTurnVisuals();
                             isProcessing = false;
                         }, 1400);
@@ -12586,7 +12569,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
             
             let royScore = 0;
             let abaScore = 0;
-            let currentTurn = 'roy'; // Roy starts
+            let currentTurn = 'roy'; window.getCurrentTurn = () => tidyPickIdx < TIDY_PICK_ORDER.length ? TIDY_PICK_ORDER[tidyPickIdx] : currentTurn;
             let itemsPool = [];
             let royBasketTitle = '';
             let abaBasketTitle = '';
@@ -12609,7 +12592,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
 
             function showCategorySelection() {
                 let picker = TIDY_PICK_ORDER[tidyPickIdx];
-                let pickerName = picker === 'roy' ? 'רועי' : 'אבא יאיר';
+                let pickerName = picker === 'roy' ? P1() : P2();
                 let takenVals = royCategories.concat(abaCategories);
 
                 var ws = get('game-workspace');
@@ -12620,7 +12603,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                             ${TIDY_CATEGORIES.map(cat => `
                             <div class="tidy-opt-card" data-val="${cat.val}" style="cursor:${takenVals.includes(cat.val) ? 'default' : 'pointer'}; opacity:${takenVals.includes(cat.val) ? '0.35' : '1'}; flex:1; min-width:130px; max-width:160px; padding:16px; border:4px solid ${takenVals.includes(cat.val) ? '#b0bec5' : cat.color}; border-radius:20px; background:#fff; text-align:center; box-shadow:0 4px 10px rgba(0,0,0,0.08); transition:all 0.25s;">
                                 <img src="images/${cat.pic}" alt="${cat.label}" style="width:100%; aspect-ratio:1; object-fit:contain; display:block; pointer-events:none;">
-                                ${takenVals.includes(cat.val) ? `<div style="font-size:11px; font-weight:bold; color:${royCategories.includes(cat.val) ? '#2196F3' : '#FF5722'}; margin-top:4px;">${royCategories.includes(cat.val) ? 'של רועי' : 'של אבא'} ✓</div>` : ''}
+                                ${takenVals.includes(cat.val) ? `<div style="font-size:11px; font-weight:bold; color:${royCategories.includes(cat.val) ? '#2196F3' : '#FF5722'}; margin-top:4px;">${royCategories.includes(cat.val) ? P1() : P2()} ✓</div>` : ''}
                             </div>`).join('')}
                         </div>
                     </div>
@@ -12633,6 +12616,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     if (takenVals.includes(val)) return;
 
                     el.onclick = function() {
+                        if (isSolo() && picker === 'aba' && !robiActing) return;
                         playClickSound();
                         if (picker === 'roy') royCategories.push(val); else abaCategories.push(val);
                         tidyPickIdx++;
@@ -12713,12 +12697,12 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                 if (sb) {
                     sb.innerHTML = `
                         <div class="numwar-score-item aba">
-                            <span>${coopPlayerName || 'אבא יאיר'}:</span>
+                            <span>${P2()}:</span>
                             <span class="numwar-score-val" id="score-aba">${abaScore}</span>
                         </div>
                         <div class="numwar-score-val" style="background:#e8f5e9;color:#2e7d32;font-weight:900;">לסדר: ${itemsPool.length} פריטים</div>
                         <div class="numwar-score-item roy">
-                            <span>${currentPlayerName || 'רועי'}:</span>
+                            <span>${P1()}:</span>
                             <span class="numwar-score-val" id="score-roy">${royScore}</span>
                         </div>
                     `;
@@ -12732,8 +12716,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     <div class="numwar-layout">
                         <!-- Aba Side / Basket (Renders on Right in RTL) -->
                         <div class="numwar-side" id="aba-basket-side" style="padding: 2vmin; border: 4px solid #FF5722; background: rgba(255, 87, 34, 0.05);">
-                            <img class="numwar-avatar" id="tidy-aba-avatar" src="${coopPlayerAvatar || 'images/aba_sunglasses.webp'}" alt="${coopPlayerName || 'אבא יאיר'}">
-                            <div class="numwar-name">הסל של ${coopPlayerName || 'אבא יאיר'}</div>
+                            <img class="numwar-avatar" id="tidy-aba-avatar" src="${P2PIC()}" alt="${P2()}">
+                            <div class="numwar-name">הסל של ${P2()}</div>
                             <div style="font-size:clamp(12px, 2.5vw, 15px); color:#FF5722; font-weight:bold; margin-bottom:1vmin;">${abaBasketTitle}</div>
                             <div class="coop-tidy-basket-items" id="aba-basket-items"></div>
                         </div>
@@ -12745,7 +12729,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                                     <div class="numwar-pendulum-weight">⚖️</div>
                                 </div>
                             </div>
-                            <div class="numwar-arena-title" id="arena-status">${currentPlayerName || 'רועי'}, בחר פריט ששייך לקבוצה שלך! 🧼</div>
+                            <div class="numwar-arena-title" id="arena-status">${P1()}, בחר פריט ששייך לקבוצה שלך! 🧼</div>
                             
                             <!-- Middle items container -->
                             <div id="tidy-items-container" style="display:flex; flex-wrap:wrap; gap:clamp(12px, 3.5vmin, 24px); justify-content:center; align-items:center; width:100%; margin-top:2vmin;"></div>
@@ -12753,8 +12737,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
 
                         <!-- Roy Side / Basket (Renders on Left in RTL) -->
                         <div class="numwar-side" id="roy-basket-side" style="padding: 2vmin; border: 4px solid #2196F3; background: rgba(33, 150, 243, 0.05);">
-                            <img class="numwar-avatar" id="tidy-roy-avatar" src="${currentPlayerAvatar || 'images/roy_sunglasses.webp'}" alt="${currentPlayerName || 'רועי'}">
-                            <div class="numwar-name">הסל של ${currentPlayerName || 'רועי'}</div>
+                            <img class="numwar-avatar" id="tidy-roy-avatar" src="${P1PIC()}" alt="${P1()}">
+                            <div class="numwar-name">הסל של ${P1()}</div>
                             <div style="font-size:clamp(12px, 2.5vw, 15px); color:#2196F3; font-weight:bold; margin-bottom:1vmin;">${royBasketTitle}</div>
                             <div class="coop-tidy-basket-items" id="roy-basket-items"></div>
                         </div>
@@ -12773,7 +12757,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
 
                 itemsPool.forEach((item, idx) => {
                     var el = D.createElement('div');
-                    el.className = 'coop-tidy-item';
+                    el.className = 'coop-tidy-item'; el.dataset.cat = item.category;
                     el.style.width = 'clamp(75px, 14vmin, 115px)';
                     el.style.height = 'clamp(75px, 14vmin, 115px)';
                     el.innerHTML = `<img src="${item.image}" alt="${item.nameHe || ''}" style="width:85%; height:85%; object-fit:contain;" />`;
@@ -12925,7 +12909,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                                     var pend = get('numwar-pendulum');
                                     if (pend) pend.className = 'numwar-pendulum-arm to-' + currentTurn;
                                     
-                                    let nameStr = currentTurn === 'roy' ? (currentPlayerName || 'רועי') : (coopPlayerName || 'אבא יאיר');
+                                    let nameStr = currentTurn === 'roy' ? P1() : P2();
                                     let categoryStr = currentTurn === 'roy' ? royBasketTitle : abaBasketTitle;
                                     get('arena-status').textContent = `תור ${nameStr} לבחור ${categoryStr}! ⏳`;
                                     
@@ -12940,9 +12924,9 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
                     playErrorSound();
                     let errStr;
                     if (currentTurn === 'roy') {
-                        errStr = `זה מתאים לסל של ${coopPlayerName || 'אבא יאיר'}!`;
+                        errStr = `זה מתאים לסל של ${P2()}!`;
                     } else {
-                        errStr = `זה מתאים לסל של ${currentPlayerName || 'רועי'}!`;
+                        errStr = `זה מתאים לסל של ${P1()}!`;
                     }
                     speakLetter(errStr, 'he');
                 }
@@ -18793,7 +18777,8 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
         const starBtn = el('<button id="u2-stars" aria-label="הפרסים והאוסף שלי" onclick="u2.prizes(true)"><img src="' + PIC('btn_star') + '" alt=""><span id="u2-star-num">0</span></button>');
         const rb = (id, label, pic) => { const b = get(id); b.className = 'u2-round'; b.removeAttribute('style'); b.innerHTML = '<img src="' + PIC(pic) + '" alt="">'; return b; };
         const shelf = rb('toy-shelf-btn', '', 'btn_shelf'), map = rb('toggle-view-btn', '', 'btn_map');
-        [get('hub-header'), starBtn, shelf, map, get('parent-settings-btn')].forEach(x => top.appendChild(x));
+        const who = el('<button id="u2-who" aria-label="החלפת שחקנים" onclick="switchPlayer()"><span class="f"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13l-4-4M20 15H7l4 4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
+        [get('hub-header'), who, starBtn, shelf, map, get('parent-settings-btn')].forEach(x => top.appendChild(x));
         cs.insertBefore(top, cs.firstChild);
         const inner = get('u2-prizes-in'); inner.appendChild(wallet); inner.appendChild(get('collection-strip'));
         const hero = el('<div id="u2-hero"><img id="u2-robi" src="' + PIC('robi_wave') + '" alt="רובי"><button id="u2-bubble"></button><button id="u2-continue" class="u2-big hidden"><img alt=""><span>להמשיך לשחק<small></small></span></button><button id="u2-surprise" class="u2-big"><img src="' + PIC('btn_surprise') + '" alt=""><span>הפתיעו אותי!</span></button></div>');
@@ -18808,6 +18793,7 @@ const sharedData = { categories: { 'fruits': ['🍎','🍌','🍇','🍓','🍉'
 
         u2.refresh = () => {
             const nm = (typeof currentPlayerName !== 'undefined' && currentPlayerName) || 'רועי';
+            who.firstChild.innerHTML = '<img src="' + P1PIC() + '" alt="' + nm + '">' + (coopPlayerName ? '<img src="' + P2PIC() + '" alt="' + coopPlayerName + '">' : '');
             get('u2-bubble').textContent = 'שלום ' + nm + '! ' + LINE;
             try { const i = getTotalDisplay(); get('u2-star-num').textContent = i.full + (i.hasThreeQuarters ? .75 : i.hasHalf ? .5 : i.hasQuarter ? .25 : 0); } catch (e) {}
             const id = store('u2LastGame'), b = get('u2-continue');
