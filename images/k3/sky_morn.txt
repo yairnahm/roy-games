@@ -1,0 +1,5 @@
+file: sky_morn.webp
+tool: ChatGPT
+date: 2027-01-02
+sheet: bottom strip
+prompt: Generate a new image, wide landscape 3:2, split into exactly 2 equal horizontal strips, one above the other, no border, no gap. Each strip is a very wide panorama background for a children's game: only sky and far away distant scenery, the horizon is exactly at the bottom edge of the strip, no ground, no roads, no characters. Bright friendly polished 3D cartoon film style, soft light. No text. TOP STRIP, magical night forest: deep blue starry sky, a big glowing full moon, far away soft blue rows of trees along the bottom. BOTTOM STRIP, calm morning valley: soft golden and light blue sunrise sky, gentle far away round green mountains with light mist along the bottom.

@@ -1,0 +1,5 @@
+file: r_shirt.webp
+tool: ChatGPT
+date: 2027-01-02
+sheet: cell 5 of 4x4 (magenta removed)
+prompt: Create an image, square 1:1, on a completely flat solid pure magenta background (#FF00FF), no shadow on the background. Bright friendly polished 3D cartoon film style for small children. No pink, purple or magenta in the objects. No text, no letters, no numbers, no people. Exactly SIXTEEN separate objects in a neat 4 by 4 grid with wide magenta gaps, every object centered in its cell and about the same size, nothing touching the cell borders. Row 1: a red toy car; a grey stuffed elephant toy; a small tower of colorful building blocks; a blue toy robot. Row 2: a folded blue t-shirt; a pair of red and white striped socks; a yellow raincoat; folded green trousers. Row 3: one closed blue book standing; a stack of three colorful books; an open box of crayons; a wooden paint palette with a brush. Row 4: a big open wooden toy chest, empty, front view; a wide white wardrobe with both doors open and empty hangers, front view; a low wooden bookshelf, empty, front view; a friendly red vacuum cleaner with a hose, side view.
